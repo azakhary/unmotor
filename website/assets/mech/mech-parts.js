@@ -1,6 +1,7 @@
 // The mech itself: rig and every traced part. L / R are the viewer's sides.
 // Coordinates are plate units (see mech-geometry.js): [x, y, depth].
 
+import { toWorld } from './mech-geometry.js';
 import { buildPilot } from './pilot.js';
 
 // name: [parent, pivot, choreography group, explode offset [x, y, z]]
@@ -85,6 +86,77 @@ for (const [k, [hand, p]] of Object.entries(DIGITS)) {
   const g = BONES[hand][2];
   BONES[k] = [hand, p[0], g];
   BONES[k + 'd'] = [k, p[1], g];
+}
+
+// ───────── open elbow: the joint itself is gone. Two short forks face each other
+// across clear air, and the core (radius 71) floats between them.
+const CORE = [1444, 695, 125]; // centre, plate units; nothing solid comes inside radius 95
+const OPEN = [32, 38]; // the pose moves faR by this, so its half is authored that much short
+
+// point around the core: degrees anticlockwise from viewer right, radius, depth offset
+const onCore = (deg, r, lift = 0) => {
+  const a = deg * Math.PI / 180;
+  return [CORE[0] + r * Math.cos(a), CORE[1] - r * Math.sin(a), CORE[2] + lift];
+};
+
+function reactorJoint(b) {
+  const spline = (p, t) => {
+    const u = t * (p.length - 1), i = Math.min(p.length - 2, Math.floor(u)), f = u - i;
+    const q = [p[Math.max(0, i - 1)], p[i], p[i + 1], p[Math.min(p.length - 1, i + 2)]];
+    return q[1].map((_, k) => 0.5 * (2 * q[1][k] + (q[2][k] - q[0][k]) * f
+      + (2 * q[0][k] - 5 * q[1][k] + 4 * q[2][k] - q[3][k]) * f * f + (3 * q[1][k] - q[0][k] - 3 * q[2][k] + q[3][k]) * f * f * f));
+  };
+  const seat = (bone, p) => (bone === 'faR' ? [p[0] - OPEN[0], p[1] - OPEN[1], p[2]] : p);
+  // chamfered plate along a curve of [x, y, z, width]
+  const blade = (bone, mat, path, { h = 6, d = 12, n = 16 } = {}) => {
+    const rows = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, c = spline(path, t), p = spline(path, Math.max(0, t - 0.01)), q = spline(path, Math.min(1, t + 0.01));
+      const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = -(q[1] - p[1]) / l, ny = (q[0] - p[0]) / l;
+      const w = Math.max(1.6, c[3]) / 2, k = Math.min(1, w / 7);
+      rows.push([[-1, 0], [-0.64, 1], [0.58, 0.82], [1, 0]].map(([s, z]) => seat(bone, [c[0] + nx * w * s, c[1] + ny * w * s, c[2] + h * k * z])));
+    }
+    // the curve needs many short facets; its wireframe wants only edges and a few ribs
+    const wires = [b.dots, b.di, b.la, b.lb, b.li], had = wires.map((a) => a.length);
+    b.grid(bone, mat, rows, { d, taper: 0.03 });
+    wires.forEach((a, i) => { a.length = had[i]; });
+    b.edges.clear();
+    const R = rows.map((r) => r.map(toWorld));
+    R.forEach((r, i) => {
+      if (i) { b.line(R[i - 1][0], r[0], 1); b.line(R[i - 1][3], r[3], 1); }
+      if (i % 5 === 0 || i === n) b.line(r[0], r[3], 0);
+    });
+  };
+  const bolt = (bone, [x, y, z], r = 5) => b.lathe(bone, 'reactorGraphite', seat(bone, [x, y, z - 3]), seat(bone, [x, y, z + 5]),
+    [[0, r, 'reactorBrass'], [0.55, r], [0.55, r * 0.62, 'reactorGraphite'], [1, r * 0.5]], 12);
+  // stubby fork end: pinned root, dark tine, light metal on the face turned to the core
+  const tine = (bone, list) => {
+    blade(bone, 'reactorGraphite', list.map(([deg, r, lift, w]) => [...onCore(deg, r, lift), w]), { h: 5, d: 14, n: 10 });
+    blade(bone, 'reactorIvory', list.map(([deg, r, lift, w]) => [...onCore(deg, r - w * 0.3, lift + 5), w * 0.3]), { h: 2, d: 5, n: 10 });
+    const [deg, r, lift, w] = list[0];
+    bolt(bone, onCore(deg, r, lift + 8), w * 0.5);
+  };
+
+  // upper socket: a slim brass yoke rolled out of the shoulder ring, a tine at each end
+  blade('uaR', 'reactorGraphite', [[1246, 592, 70, 6], [1268, 626, 92, 18], [1302, 644, 104, 28], [1337, 640, 108, 31], [1362, 612, 106, 28], [1396, 582, 100, 22], [1430, 572, 92, 5]], { h: 7, d: 34, n: 26 });
+  blade('uaR', 'reactorBrass', [[1250, 592, 122, 3], [1264, 620, 130, 11], [1286, 640, 136, 17], [1314, 648, 138, 21], [1340, 639, 138, 21], [1363, 611, 134, 18], [1392, 587, 128, 12], [1420, 575, 120, 2]], { h: 8, d: 18, n: 28 });
+  blade('uaR', 'reactorGraphite', [[1284, 635, 147, 2], [1311, 646, 149, 4], [1337, 638, 149, 4], [1357, 613, 146, 4], [1380, 592, 140, 2]], { h: 2, d: 5, n: 18 });
+  tine('uaR', [[153, 123, 14, 17], [163, 118, 10, 15], [173, 111, 5, 11], [182, 104, 0, 6]]);
+  tine('uaR', [[113, 124, 4, 16], [104, 119, 4, 14], [95, 111, 2, 10], [87, 104, 0, 6]]);
+
+  // lower socket: the elbow barrel, turned slimmer and set back from the core. A
+  // slightly larger dark twin sits behind it and reads as the inked contour.
+  const A = [1436, 799, 24], Z = [1530, 736, 122], back = ([x, y, z]) => [x, y, z - 34];
+  b.lathe('faR', 'reactorGraphite', back(A), back(Z), [[-0.02, 34], [0.15, 34], [0.15, 30], [0.33, 30], [0.33, 36.5], [0.51, 36.5], [0.51, 31], [0.73, 31], [0.73, 40.5], [0.97, 40.5], [1.01, 35]], 28);
+  b.lathe('faR', 'reactorBrass', A, Z, [
+    [0, 29], [0.03, 31.5], [0.13, 31.5], [0.13, 27.5, 'reactorGraphite'], [0.34, 27.5], [0.34, 34, 'reactorBrass'],
+    [0.41, 34], [0.41, 34.3, 'reactorGraphite'], [0.43, 34.3], [0.43, 34, 'reactorBrass'], [0.5, 34],
+    [0.5, 28.5, 'reactorGraphite'], [0.74, 28.5], [0.74, 38, 'reactorBrass'], [0.8, 38], [0.8, 38.3, 'reactorGraphite'],
+    [0.82, 38.3], [0.82, 38, 'reactorBrass'], [0.95, 38], [0.99, 34], [0.99, 27, 'reactorGraphite'], [1, 27],
+    [1, 24.5, 'reactorBrass'], [1.03, 23], [1.03, 10, 'reactorGraphite'], [1.07, 8.5],
+  ], 28);
+  tine('faR', [[273, 122, -48, 16], [262, 116, -36, 14], [251, 109, -22, 10], [241, 103, -12, 6]]);
+  tine('faR', [[327, 124, -44, 16], [338, 118, -32, 14], [349, 110, -18, 10], [359, 104, -10, 6]]);
 }
 
 export function buildMech(b) {
@@ -237,7 +309,7 @@ export function buildMech(b) {
   C('shR', 'graphite', [1222, 580, 92], [1300, 578, 120], [[0, 50], [0.4, 50], [0.4, 58], [1, 58]], 20);
   C('uaR', 'graphite', [1350, 570, 20], [1338, 582, 120], [[0, 56], [0.9, 56], [1, 46]], 22);
   C('uaR', 'graphite', [1290, 570, 40], [1284, 584, 142], [[0, 50], [0.4, 56], [0.74, 56], [0.74, 48, 'brass'], [0.9, 48], [0.9, 34, 'graphite'], [1, 30]], 24);
-  C('uaR', 'graphite', [1336, 590, 74], [1366, 654, 70], [[0, 50], [0.5, 46], [0.5, 36], [1, 36]], 16);
+  C('uaR', 'graphite', [1336, 590, 74], [1350, 620, 62], [[0, 50], [1, 44]], 16); // stops short of the core
   H('pauR', 'ivory', [
     [1213, 450, 130], [1320, 422, 206], [1392, 490, 206], [1345, 572, 184], [1305, 581, 176], [1235, 543, 146], [1214, 506, 132],
     [1228, 431, 110], [1300, 385, 84], [1355, 363, 70], [1386, 375, 96], [1418, 456, 184], [1346, 402, 186], [1456, 424, 110], [1464, 440, 110], [1440, 476, 130], [1394, 524, 160],
@@ -249,13 +321,9 @@ export function buildMech(b) {
     [[0, 1, 2, 3, 4], [0, 4, 5, 6]], { d: 34, taper: 0.1 });
   H('wingR2', 'red', [[1436, 424, 84], [1462, 419, 76], [1466, 440, 76], [1444, 456, 86]], null, { d: 24 });
 
-  H('uaRs', 'ivory', [[1309, 650, 84], [1365, 603, 90], [1415, 565, 62], [1447, 571, 52], [1475, 622, 50], [1481, 674, 60], [1440, 697, 92], [1402, 743, 102], [1386, 739, 104], [1416, 648, 122]],
-    [[0, 1, 9, 8], [1, 2, 3, 4, 9], [9, 4, 5, 6, 7, 8]], { d: 80 });
-  C('uaR', 'graphite', [1362, 648, 60], [1472, 752, 66], [[0, 32], [0.45, 32], [0.45, 25], [0.6, 25], [0.6, 34], [1, 34]], 14);
-  C('uaR', 'brass', [1400, 628, 44], [1494, 712, 46], [[0, 9], [0.5, 9], [0.5, 6], [1, 6]], 8);
+  reactorJoint(b); // replaces the solid elbow: the two halves meet only through the core
 
-  // ───────── forearm R
-  C('faR', 'brass', [1426, 784, 24], [1520, 721, 122], [[0, 34], [0.14, 34], [0.14, 30, 'graphite'], [0.34, 30], [0.34, 37], [0.5, 37], [0.5, 31], [0.74, 31], [0.74, 41, 'brass'], [0.95, 41], [1, 34]], 22);
+  // ───────── forearm R (its elbow barrel is the lower socket in reactorJoint)
   C('faR', 'graphite', [1480, 766, 70], [1582, 990, 84], [[0, 36], [0.3, 36], [0.3, 28], [0.5, 28], [0.5, 36], [0.62, 36], [0.62, 30], [1, 36]], 14);
   C('faR', 'brass', [1530, 800, 80], [1584, 930, 92], [[0, 11], [0.5, 11], [0.5, 7], [1, 7]], 8);
   G('faRs', 'ivory', [

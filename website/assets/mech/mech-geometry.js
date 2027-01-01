@@ -7,7 +7,8 @@ export const PLATE = 1932;
 export const S = 1000 / PLATE;
 export const MAT = { ivory: 0, graphite: 1, red: 2, brass: 3, glass: 4, leather: 5, vent: 6,
   // 10 and up sit under the canopy glass: same enamels, painted from canopy.webp
-  cIvory: 10, cGraphite: 11, cRed: 12, cBrass: 13, cVisor: 14, cLeather: 15, cSuit: 16, cStrap: 17 };
+  cIvory: 10, cGraphite: 11, cRed: 12, cBrass: 13, cVisor: 14, cLeather: 15, cSuit: 16, cStrap: 17,
+  reactorBrass: 18, reactorGraphite: 19, reactorIvory: 20 };
 export const toWorld = (p) => [(p[0] - PLATE / 2) * S, (PLATE / 2 - p[1]) * S, (p[2] || 0) * S];
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

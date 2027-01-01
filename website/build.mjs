@@ -129,13 +129,13 @@ const labels=[
   ['pilot', 'Humanoit', 'Create the pilot', 'characters', 29, 6, 42, 23, 'Pilot'],
   ['intake', 'Three.js', 'Animate the engine', 'runtime', 72, 6, 61, 16, 'Engine'],
   ['armor', 'Blender', 'Model the armor', 'worlds', 16, 25, 30, 23, 'Armor'],
-  ['sparks', 'NixieFX', 'Power the arc', 'effects', 86, 19.5, 81, 34, 'Plasma arc'],
+  ['sparks', 'NixieFX', 'Ignite the core', 'effects', 86, 19.5, 78, 34, 'Fusion core'],
   ['joint', 'Sculta', 'Shape the joint', 'worlds', 20, 74, 37, 65, 'Knee joint']
 ]
 const artboard=`<figure class="model" id="model" aria-label="Interactive mech assembly">
 <div class="diagram">
-<img id="poster" src="/assets/mech/poster.webp" alt="A helmeted pilot in an ivory and red mech with a wireframe leg and a blue arc at the elbow" width="1300" height="1300">
-<canvas id="mech" aria-label="Animated 3D mech with a pilot under glass and a plasma arc at the elbow. Use the Assemble slider to separate and reconnect its parts."></canvas>
+<img id="poster" src="/assets/mech/poster.webp" alt="A helmeted pilot in an ivory and red mech with a wireframe leg and a glowing fusion core at the elbow" width="1300" height="1300">
+<canvas id="mech" aria-label="Animated 3D mech with a pilot under glass and a fusion core at the elbow. Use the Assemble slider to separate and reconnect its parts."></canvas>
 <svg class="annotations" viewBox="0 0 100 100" aria-hidden="true">
 ${labels.map(([key,,,,x,y,u,v])=>`<g data-point="${key}"><path d="M${x} ${y} H${x+(x<50?4:-4)} L${u} ${v}"/><circle cx="${u}" cy="${v}" r=".52"/></g>`).join('')}
 <g data-point="backend"><path d="M52 82 V70 L49 59"/><circle cx="49" cy="59" r=".52"/></g>

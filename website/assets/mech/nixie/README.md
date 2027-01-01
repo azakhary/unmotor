@@ -1,25 +1,41 @@
-# Coupler Discharge
+# Elbow Sun
 
-Open this folder in [NixieFX](https://nixiefx.com/editor) to edit the power-up on the mech's right elbow. Each effect lasts 2.4 seconds.
+Open this folder in [NixieFX](https://nixiefx.com/editor) to edit the miniature fusion reactor in the mech's right elbow. It simmers, ignites and settles again every five seconds.
 
-- **Coupler Bloom** lights the area behind the arcs with ionised air, blue bounce on the armour and the cyan glow at the contact.
-- **Coupler Sparks** adds the foreground details including charge drawn into the joint, white ignition, the horizontal glint, orange sparks and the hot coupler cap.
+## What NixieFX draws
 
-The [Three.js adapter](../sparks.js) draws the branching plasma between the two effects as tapered ribbons. Edit `PATHS` there to move a branch.
+**Solar Light** (`effects/coupler-bloom.json`) is one sprite per light, alive for the whole cycle.
 
-Both effects use a local origin with the camera looking down the negative Z axis. Distances are in the same 1,932-unit space as the mech artwork.
+- *Warm Air* and *Corona* sit behind the sphere and fade into the page without an edge.
+- *Spill on Upper Arm* and *Spill on Forearm Coupler* warm the air around the hardware.
+- *Ignition Core* sits in front of the sphere and brings the white heat through its surface.
 
-## Timing
+**Solar Eruptions** (`effects/coupler-sparks.json`) holds the short-lived particles.
 
-| Seconds | Beat |
+- *Limb Plasma* swells out of the edge of the sun and sinks back.
+- *Boiling Cells* flash and stretch on its face.
+- *Returning Stream 1 and 2* are currents of fine fire that leave the surface, bend and land on it again.
+- *Ignition Licks* are the longer flares thrown at the peak.
+
+## What the shaders draw
+
+The [Three.js adapter](../sparks.js) draws the translucent sun, broad currents of orange and gold on its surface, and two magnetic loops. Edit `ARCHES` there to move a prominence. The [veils](../veils.js) around the sun, the [heat ripple](../heat-haze.js) and the light on the armour are separate code.
+
+## Space and timing
+
+The origin is the centre of the sun, with +X right, +Y up and the camera looking down the negative Z axis. Distances use the same 1,932-unit space as the mech artwork. The sun has a radius of 71. The two sockets end short of the surface, leaving an air gap. The backlight shows through the thinner edges of the sun. The foreground effects add brighter patches to its face.
+
+| Phase, seconds | Beat |
 | --- | --- |
-| 0 to 0.4 | Charge gathers and short arcs test the plates |
-| 0.4 | Ignition |
-| 0.68 | Held pose, used for reduced motion and the first frame |
-| 1.02 and 1.36 | Two softer voltage swells |
-| 1.5 to 2.4 | Arcs let go and the glow settles |
+| 0 | Simmer |
+| 1.5 to 2.5 | Ignition builds |
+| 2.5 | Peak |
+| 2.5 to 4 | Heat rolls back |
+| 5 | Identical to 0 |
 
-The mech controls the clock. On the assembly slider, the discharge holds its pose at 40%, 73% and 97%. Scrub either way to replay the same seeded particles. The adapter steps the effects at a fixed 60 Hz because their forces depend on step size. If you change a beat, update the matching times in `sparks.js`.
+The mech controls the clock. *Solar Light* starts 0.1 seconds before phase 0 and ends 0.1 seconds after phase 5, and its curves must match at both ends. *Solar Eruptions* plays 1.6 seconds past the cycle so that late flares can land during the next simmer. Start no burst after 5 seconds, and keep lifetimes under 1.6 seconds. The adapter uses fixed 60 Hz steps and a fixed seed. It keeps a single cycle of billboard positions, sizes and colors in memory for the assembly slider. If you add a different renderer such as trails, update the replay code in `sparks.js` to include that geometry.
+
+In NixieFX, *Radial* velocity offsets a particle by its current value times its age. The flares use a straight line from a positive value to just below zero, which carries them out and back.
 
 ## Check an edit
 

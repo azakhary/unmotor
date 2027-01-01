@@ -14,7 +14,7 @@ to the games and artwork. The MIT grant does not cover these screenshots.
 Mech details
 The pilot in website/assets/mech/pilot.js adapts the MIT-licensed Humanoit
 Anime face surface. The file includes the source link and license notice.
-The sparks use the MIT-licensed nixie-fx runtime. Its license is included
+The elbow plasma uses the MIT-licensed nixie-fx runtime. Its license is included
 in assets/mech/nixie-fx-license.txt in both published builds.
 
 Third-party components

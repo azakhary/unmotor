@@ -1,6 +1,8 @@
 // mountMech(canvas, onTarget?) -> { setAssembly(v|null), setPaused(bool), dispose() }
 import * as THREE from 'three';
-import { createSparks } from './sparks.js';
+import { createVeils } from './veils.js';
+import { createHeatHaze } from './heat-haze.js';
+import { createSparks, RADIUS as SUN_RADIUS } from './sparks.js';
 import { Builder, S, PLATE, MAT, toWorld } from './mech-geometry.js';
 import { BONES, DIGITS, buildMech } from './mech-parts.js';
 
@@ -51,19 +53,19 @@ float wired(float w,float s){ return smoothstep(s,s+.07,w*1.07); }
 const BODY_VS = HEAD + SKIN + /* glsl */`
 in vec3 position; in vec3 normal; in vec3 smoothN; in vec4 info;
 uniform float uShell; uniform float uMode;
-out vec3 vRest; out vec3 vN0; out vec3 vN; flat out vec2 vId; out float vSweep; flat out vec2 vState;
+out vec3 vScene; out vec3 vRest; out vec3 vN0; out vec3 vN; flat out vec2 vId; out float vSweep; flat out vec2 vState;
 void main(){
   int b=int(info.x+.5); mat4 M=boneM(b); vec4 p=boneP(b);
   float w=wired(p.x,info.w);
   // the crew is always modelled in the round, so its contour never switches off
   vec3 q=position+smoothN*uShell*max(max(p.y,w),step(9.5,info.z)*.7);
-  vRest=position; vN0=normal; vN=mat3(M)*normal; vId=info.yz; vSweep=info.w; vState=p.xy;
+  vScene=(M*vec4(position,1.)).xyz; vRest=position; vN0=normal; vN=mat3(M)*normal; vId=info.yz; vSweep=info.w; vState=p.xy;
   gl_Position=projectionMatrix*(M*vec4(q,1.));
 }`;
 
 const BODY_FS = HEAD + /* glsl */`
-in vec3 vRest; in vec3 vN0; in vec3 vN; flat in vec2 vId; in float vSweep; flat in vec2 vState;
-uniform float uHeat; uniform sampler2D uPaint; uniform sampler2D uIds; uniform sampler2D uField; uniform sampler2D uCrew; uniform float uCrewOn; uniform float uShell; uniform float uMode;
+in vec3 vScene; in vec3 vRest; in vec3 vN0; in vec3 vN; flat in vec2 vId; in float vSweep; flat in vec2 vState;
+uniform vec4 uCore; uniform float uHeat; uniform sampler2D uPaint; uniform sampler2D uIds; uniform sampler2D uField; uniform sampler2D uCrew; uniform float uCrewOn; uniform float uShell; uniform float uMode;
 layout(location=0) out vec4 o;
 const vec3 L=vec3(-.42,.70,.58);
 bool mine(vec2 uv){ return abs(dot(texture(uIds,uv).rg,vec2(255.,65280.))-vId.x)<.5; }
@@ -121,6 +123,7 @@ void main(){
   float dist=texture(uField,uv).r*32., grow=open*44.-dist;
   float edge=clamp((paint.a-.5)/max(fwidth(paint.a),.001)+.5,0.,1.);
   float cut=max(edge,step(.0005,open)*clamp(grow/max(fwidth(uv.x)*2048.,.5)+.5,0.,1.));
+  if(vId.y>17.5) cut=1.;
   if(cut<.04) discard;
   if(uShell>0.){ o=vec4(mix(ink,vec3(.2),w),cut); return; }
   if(!gl_FrontFacing){ o=vec4(mix(ink,vec3(.80,.80,.785),w),cut); return; }
@@ -131,7 +134,19 @@ void main(){
   float lit=seen?smoothstep(.0,.16,n0.z-.06*vState.y+(1.-vState.y)):0.;
   float relight=1.+.34*(dot(n,L)-dot(n0,L));
   vec3 base=enamel(vId.y,n), albedo=paint.rgb;
-  if(vId.y>9.5){
+  if(vId.y>17.5){
+    float d=dot(n,L);
+    vec3 metal=vId.y<18.5?vec3(.63,.46,.335):(vId.y<19.5?vec3(.28,.25,.24):vec3(.95,.93,.88));
+    float spec=pow(max(0.,dot(n,normalize(L+vec3(0.,0.,1.)))),16.);
+    base=metal*(.4+.37*smoothstep(-.26,-.2,d)+.25*smoothstep(.48,.51,d))+.30*spec;
+    // Two soft studio reflections follow the facets of the metal socket.
+    vec3 reflected=reflect(vec3(0.,0.,-1.),n);
+    float strip=dot(reflected,normalize(vec3(-.35,.74,.56)));
+    float windowLight=smoothstep(.82,.98,strip)+.7*smoothstep(.93,.99,-strip);
+    float edge=pow(1.-abs(n.z),3.);
+    base+=vec3(1.,.94,.86)*(.34*windowLight+.17*edge);
+    lit=0.;
+  }else if(vId.y>9.5){
     vec2 cv=(uv*2048.-vec2(700.,345.))/400.;
     albedo=texture(uCrew,cv).rgb;
     lit*=uCrewOn*step(0.,min(cv.x,cv.y))*step(max(cv.x,cv.y),1.);
@@ -148,6 +163,12 @@ void main(){
     float glow=uHeat*(.25+.75*smoothstep(.0,.68,n.z));
     col+=vec3(1.,.35,.08)*glow;
   }
+  // View-space emitter follows the real joint, including during the arm relay.
+  vec3 delta=uCore.xyz-vScene;
+  float proximity=1.-smoothstep(28.,115.,length(delta));
+  float facing=max(0.,dot(n,normalize(delta)));
+  float bounce=proximity*uCore.w*(.12+.75*facing+.19*pow(1.-abs(n.z),2.));
+  col+=bounce*vec3(1.,.41,.07)*(1.-.45*col);
   vec3 paper=vec3(.985,.982,.968)*(.885+.115*smoothstep(-.1,.75,dot(n,L)));
   if(vId.y>.5&&vId.y<1.5) paper*=.95;
   col=mix(col,paper,w);
@@ -291,6 +312,8 @@ export function mountMech(canvas, onTarget) {
     node.rotation.order = 'YXZ';
     const rest = p.clone();
     if (parent) { rest.sub(rig0(parent)); }
+    // Open the elbow without shifting the reference UVs of the forearm or hand.
+    if (name === 'faR') { rest.x += 32 * S; rest.y -= 38 * S; }
     return {
       name, node, pivot: p, rest, parent: parent ? index[parent] : -1, g: GROUPS.indexOf(group),
       off: off ? [off[0] * S, -off[1] * S, off[2] * S] : null, inv: new THREE.Matrix4().makeTranslation(-p.x, -p.y, -p.z),
@@ -419,7 +442,7 @@ export function mountMech(canvas, onTarget) {
   const ids = new THREE.WebGLRenderTarget(1024, 1024, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
   const blank = new THREE.DataTexture(new Uint8Array([200, 195, 185, 255]), 1, 1);
   blank.needsUpdate = true;
-  const shared = { uHeat: { value: 0 }, uBones: { value: boneTex }, uPaint: { value: blank }, uField: { value: blank }, uCrew: { value: blank }, uCrewOn: { value: 0 }, uIds: { value: ids.texture }, uPx: { value: 1000 }, uWidth: { value: 1 } };
+  const shared = { uCore: { value: new THREE.Vector4() }, uHeat: { value: 0 }, uBones: { value: boneTex }, uPaint: { value: blank }, uField: { value: blank }, uCrew: { value: blank }, uCrewOn: { value: 0 }, uIds: { value: ids.texture }, uPx: { value: 1000 }, uWidth: { value: 1 } };
   const raw = (vs, fs, uniforms, extra) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: vs, fragmentShader: fs, uniforms: { ...shared, ...uniforms }, blending: THREE.NoBlending, ...extra });
   const over = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.DoubleSide };
   const fillMat = raw(BODY_VS, BODY_FS, { uShell: { value: 0 }, uMode: { value: 0 } }, { side: THREE.DoubleSide, alphaToCoverage: true });
@@ -447,15 +470,19 @@ export function mountMech(canvas, onTarget) {
   scene.add(windowPane);
 
   const sparks = createSparks(THREE, camera);
-  sparks.group.position.copy(localPoint('faR', [1518, 722, 130]));
-  sparks.group.scale.setScalar(S);
-  R.faR.add(sparks.group);
+  const veils = createVeils(THREE);
+  const heatHaze = createHeatHaze(THREE);
+  const reactor = new THREE.Group();
+  reactor.position.copy(localPoint('uaR', [1444, 695, 125]));
+  reactor.add(sparks.group, veils.group);
+  R.uaR.add(reactor);
+  const center = new THREE.Vector3();
 
   const targets = {
     pilot: [R.seat, localPoint('seat', [826, 458, 100])], // just left of the helmet
     intake: [R.podR, localPoint('podR', [1184, 344, -35])],
     armor: [R.pauL, localPoint('pauL', [564, 492, 90])],
-    sparks: [sparks.group, new THREE.Vector3(30, 64, 0)],
+    sparks: [R.uaR, localPoint('uaR', [1504, 651, 125])],
     backend: [R.pelvis, localPoint('pelvis', [940, 1152, 145])],
     joint: [R.thL, localPoint('thL', [709, 1240, 148])],
   };
@@ -578,16 +605,38 @@ export function mountMech(canvas, onTarget) {
     if (v !== lastSent) { lastSent = v; canvas.dispatchEvent(new CustomEvent('assembly', { detail: v })); }
   }
 
+  // Preserve the visible fire when switching clocks, just like the joints.
+  let phase = 0, power = 0, phaseOffset = 0, startPower = 0;
+  function fireTime(mode) {
+    // Ease the final four seconds so five cycles fit the 24 second idle loop.
+    return mode === null ? (time + 2.1 + smooth((time-20)/4)) % 5
+      : 5 * smooth((shown - .42) / .58);
+  }
+
   function draw() {
     if (dead || !ready) return;
-    sparks.update(time, manual === null ? null : shown);
+
     shared.uHeat.value = manual === null ? .28 + .16 * Math.cos(time * TAU / 3) : .4 * smooth((shown-.88)/.12);
     pose(); report();
+    const progress = ease(blend);
+    phase = (fireTime(manual) + phaseOffset * (1 - progress) + 5) % 5;
+    power = mix(startPower, manual === null ? 1 : smooth((shown-.38)/.14), progress);
+    reactor.visible = power > .001;
+    reactor.scale.setScalar(S * power);
+    reactor.updateMatrixWorld(true);
+    if (reactor.visible) {
+      sparks.update(phase);
+      veils.update(phase);
+    }
+    center.setFromMatrixPosition(reactor.matrixWorld);
+    const flare = (.5-.5*Math.cos(phase*TAU/5))**3;
+    shared.uCore.value.set(center.x, center.y, center.z-1000, power*(.45+flare*.69));
     if (onTarget) for (const [name, [object, point]] of pins) {
       target.copy(point).applyMatrix4(object.matrixWorld).project(camera);
       onTarget(name, (1 + target.x) * 50, (1 - target.y) * 50);
     }
     renderer.render(scene, camera);
+    if (reactor.visible) heatHaze.draw(renderer, center.project(camera), size, SUN_RADIUS * camera.zoom * power * size / PLATE, phase);
   }
 
   // what the painting saw from the registered viewpoint, as part ids
@@ -688,6 +737,9 @@ export function mountMech(canvas, onTarget) {
       if ((next === null) !== (manual === null)) {
         from.set(now); blend = snap ? 1 : 0;
         if (next !== null) shown = next;
+        const delta = phase - fireTime(next);
+        phaseOffset = delta - 5 * Math.round(delta / 5);
+        startPower = power;
       }
       manual = next; lastSent = -1;
       if (snap && next !== null) shown = next;
@@ -709,7 +761,7 @@ export function mountMech(canvas, onTarget) {
       if (shared.uPaint.value !== blank) { shared.uPaint.value.dispose(); shared.uField.value.dispose(); }
       if (shared.uCrew.value !== blank) shared.uCrew.value.dispose();
       blank.dispose(); boneTex.dispose(); ids.dispose();
-      sparks.dispose();
+      sparks.dispose(); veils.dispose(); heatHaze.dispose();
       pane.dispose(); paneMat.dispose();
       renderer.dispose();
     },

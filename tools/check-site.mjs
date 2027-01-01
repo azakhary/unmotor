@@ -39,7 +39,7 @@ for(const file of ['LICENSE','NOTICE.txt','website/build.mjs','website/assets/me
 }
 assert(!manifest.some(f=>/(^|\/)(node_modules|dist|\.env|\.git)(\/|$)/.test(f)))
 const standalone=execFileSync('unzip',['-Z1',path.join(root,'mech.zip')],{encoding:'utf8'}).trim().split('\n')
-for(const file of ['pilot.js','canopy.webp','showcase.css','sparks.js','nixie/vfx-editor.prj','nixie/effects/coupler-sparks.json','nixie/effects/coupler-bloom.json']){
+for(const file of ['pilot.js','canopy.webp','showcase.css','sparks.js','veils.js','heat-haze.js','nixie/vfx-editor.prj','nixie/effects/coupler-sparks.json','nixie/effects/coupler-bloom.json']){
   assert(manifest.includes('website/assets/mech/'+file),'Source ZIP missing '+file)
   assert(standalone.includes('assets/mech/'+file),'Mech ZIP missing '+file)
 }
