@@ -1,6 +1,6 @@
 ---
 name: integrating-sound
-description: Review soundtrack takes and saved choices, bind authorized recordings to Rivetland actions, animation contacts, vehicles, UI, weather and streamed locations, and diagnose missing, repetitive, late or over-loud effects and regional playback transitions.
+description: Create missing sound effects with ElevenLabs, review soundtrack takes and saved choices, bind authorized recordings to Rivetland actions, animation contacts, vehicles, UI, weather and streamed locations, and diagnose missing, repetitive, late or over-loud effects and regional playback transitions.
 ---
 
 # Integrating sound
@@ -9,7 +9,8 @@ Start with one audible event and its owner. Record who hears it, when the sound 
 
 Read [the workflow](references/workflow.md) for audio routing, voice limits, timing, streaming, mix and tests. Use the [field guide](references/field-guide.md) for worked examples and local resources.
 
-- Work with authorized supplied recordings or an approved local library. Keep originals unchanged. For music, review and integrate available authorized material only. If a file is missing, identify the exact input and leave that cue silent. Keep unrelated audio working.
+- Work with authorized supplied recordings or an approved local library. Keep originals unchanged. For music, review and integrate available authorized material only. If a file is missing and the user has not approved creating one, identify the exact input and leave that cue silent. Keep unrelated audio working.
+- **Creating a missing effect.** Ask whether the user has [ElevenLabs](https://elevenlabs.io/sound-effects) and permits spending credits before you generate anything. Describe the source, action, distance and length in each prompt. Make a few takes, trim the silence, match their loudness and let the user choose by listening. Record the prompt and plan beside each file. Without the service, offer licensed recordings. Synthesize in code only with the user's agreement, and say that is what you did.
 - Separate listening, selecting, acquiring and wiring. An audition, a like or a choice of take authorizes no download, paid unlock, upload of a private reference or game change. On a stop request halt queued submissions and exports immediately. Follow the [selection checks](references/workflow.md#review-before-changing-the-game) before acting on a vote.
 - Select the narrowest owner. A street sound belongs to a [streamed place](../streaming-places/SKILL.md). Follow the [weather](../weather-and-light/SKILL.md), [vehicle](../building-transport/SKILL.md) or [UI](../recreating-ui/SKILL.md) lifecycle for those features. For a shared event requiring a server change, follow [networking](../spacetime-networking/SKILL.md) and inspect the relevant code in [BitCraftPublic](https://github.com/clockworklabs/BitCraftPublic) first.
 - Keep preferences, gesture unlock, suspension and teardown intact. A local sound must go away when its place unloads.

@@ -18,6 +18,8 @@ Press **Beat the tide**. Complete three crossings before the clock expires. The 
 | [main.js](main.js) | Browser input, local persistence, camera, Pixi HUD and frame timing | Report arrivals in the interface |
 | [index.html](index.html) | Text status and keyboard-friendly controls | Change labels or focus order |
 
+The HTML buttons are an exception for this teaching demo. In your own game, [draw the interface with Pixi](../../docs/recipes/interface.md).
+
 The local state moves from waiting to ticketed to sailing to waiting at the other pier. Buying deducts coins. Departing consumes the ticket. An interrupted paid trip finishes at its destination. A bought but unused ticket stays in the bag. This is intentionally simpler than [Rivetland](../../docs/games/rivetland.md). A browser save is under player control. Keep real money and shared outcomes on a server.
 
 Press **Swap boat** in transit. Only the visible model should change. Press **Reset** to replace the lab save, including any in-progress trip. A blocked or malformed save leaves the demo playable with a warning until reset.

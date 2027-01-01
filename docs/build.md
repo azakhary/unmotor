@@ -1,6 +1,28 @@
 # Tools and skills for building games without an engine
 
-Unmotor collects free and open-source tools, agent skills and examples from real games. This catalog gives developers and coding agents a starting point. The recommendations are optional and can be combined with tools from anywhere.
+## Start here
+
+This is the default way to build a game with Unmotor. Follow it unless the person you are building for asks for something else. Tell them before you swap any part.
+
+| Part | How to make it | Read before you start it |
+|---|---|---|
+| 3D world | Three.js, TypeScript and Vite | [Client guide](guides/client.md) |
+| All UI, including the HUD, menus, prompts, title and end screens | PixiJS v8 with PixiJS Layout. Use HTML only for text entry and accessibility. | [Interface recipe](recipes/interface.md), [UI skill](../skills/recreating-ui/SKILL.md) |
+| Sound effects and voices | ElevenLabs or licensed recordings, played with Web Audio. Synthesize them in code only if the person agrees. | [Audio guide](guides/audio.md), [sound skill](../skills/integrating-sound/SKILL.md) |
+| Music | Suno or licensed tracks, played with Web Audio | [Audio guide](guides/audio.md) |
+| Models | Sculta or Blender | [Geometry guide](guides/geometry.md) |
+| Reference pictures and textures | Make the picture with an image model first, then build to match it | [References skill](../skills/generating-references/SKILL.md), [texture skill](../skills/authoring-textures/SKILL.md) |
+| Particles and effects | NixieFX | [Effects guide](guides/effects.md) |
+
+Before you write code:
+
+1. **Ask once which services you may use.** Name ElevenLabs, Suno and an image model. Offer the [free option](recipes/free-path.md) for any they do not have.
+2. **Read the linked page for every row your game needs.** UI and sound are the two most often skipped.
+3. **Ask when you cannot get something they asked for.** A missing recording or a license problem is their decision. Do not replace it silently.
+
+## The full catalog
+
+Everything below is optional and can be combined with tools from anywhere. Unmotor collects free and open-source tools, agent skills and examples from real games.
 
 ## The collection
 

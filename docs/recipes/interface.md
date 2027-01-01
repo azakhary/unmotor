@@ -1,6 +1,6 @@
 # Put a Pixi HUD above a Three world
 
-Choose this when players need crisp text and stable buttons while the 3D scene changes resolution. The [harbor](../../examples/harbor/main.js) draws the balance with Pixi. HTML supplies the three accessible action buttons.
+Choose this when players need crisp text and stable buttons while the 3D scene changes resolution. The [harbor](../../examples/harbor/main.js) draws the balance with Pixi. HTML supplies its action buttons so the lesson works with a keyboard and screen reader. That is an exception for a small teaching demo. In a game, draw the whole interface in Pixi and use HTML for text entry and accessibility.
 
 1. Put the two canvases in the same CSS rectangle. Start Three first. Create Pixi with transparent background, automatic ticking disabled and a separate logical resolution. Use one owner for resize and time.
 2. Put menus into named containers. Enable [Pixi Layout](https://layout.pixijs.io/docs/guides/guide/quick-start/) only on widgets that need flex-style alignment. A world label projected from a camera has its own positioning rules.
