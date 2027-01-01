@@ -1,6 +1,6 @@
 # A short brief for a coding agent
 
-When someone asks you to make a game, [build the game they describe](../build.md). When they ask whether Unmotor fits, find out what they want to make and where they plan to ship it. Use the closest example below.
+The [resource catalog](../build.md) groups tools, skills and examples by task. The sample prompts below explore how those choices might fit a new game, a team or an existing title.
 
 ## Example for a new game
 

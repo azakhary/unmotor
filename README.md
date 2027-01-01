@@ -1,14 +1,14 @@
 # Unmotor
 
-**[The game dev stack for the engineless era.](https://unmotor.dev/)** Build a browser game without Unity or Unreal. This guide teaches your coding agent to connect free, open-source tools in your own project.
+**[The game dev stack for the engineless era.](https://unmotor.dev/)** Unmotor is a [catalog of tools, skills and examples](docs/build.md) for building games without Unity or Unreal.
 
 > **[Rivetland Mega Skills for your coding agent](https://github.com/azakhary/mmorpg-mega-skillbox)**
 >
-> Give your agent this collection of 27 game development skills. Ask it to pick the skill for your next task, whether that’s building a city, animating a character or tracking down a slow frame. Each skill points to worked examples and related tasks.
+> The [skill map](docs/guides/skill-map.md) links to 27 game development skills, from building a city to animating a character or tracking down a slow frame. Each skill points to worked examples and related tasks.
 
 You own the game code and choose which tools to keep. The [free path](docs/recipes/free-path.md) requires no engine seats or royalties. AI services, hosting and optional tools can have separate costs.
 
-Start with Blender for models, Three.js for the world and PixiJS for the interface. Give your agent the [project brief](docs/decisions/agent-brief.md) and a description of your game. Ask for the smallest playable scene, the files that connect those tools and one test you can repeat. Add a custom editor only when you know what a designer needs to change.
+One example combines [Blender models](docs/guides/geometry.md), a [Three.js world](docs/guides/client.md) and a [PixiJS interface](docs/recipes/interface.md). Each part can be used on its own or with tools outside this collection.
 
 Anyone can propose a tool or challenge a recommendation with a reproducible example. Maintainers review each proposal and choose which entries to feature on the website.
 
@@ -18,7 +18,7 @@ See how we use these pieces in [Rivetland](docs/games/rivetland.md), [Everybody 
 
 ## Give your agent a prompt
 
-Copy one sentence into your chat. For a build, add your game idea underneath.
+Copy either prompt into your chat. For a build, add your game idea underneath.
 
 **Ask your LLM**
 
@@ -26,7 +26,7 @@ Copy one sentence into your chat. For a build, add your game idea underneath.
 
 **Build your game**
 
-> Use Unmotor (https://unmotor.dev/build.md) to pick the tools, install any skills you need and build a playable version of the game I describe below.
+> Help me build the game below without a game engine. For reference, https://unmotor.dev/build.md lists open-source tools, agent skills and examples.
 
 For example, “I’m a tiny dragon delivering mail between moving airships. I want to steer with one thumb and land on deck before the ship disappears into a cloud.”
 

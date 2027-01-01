@@ -14,4 +14,4 @@ function index(prefix){
   }).join('\n')).join('\n\n')+'\n'
 }
 fs.writeFileSync('docs/index.md','# Documentation\n\nChoose a guide for your game or explore a working example.\n\n'+index('../'))
-fs.writeFileSync('llms.txt','# Unmotor\n\n> Build games without Unity or Unreal. This guide teaches a coding agent to connect open-source tools such as Blender, Three.js and PixiJS in a project the developer owns. For a build request, start with the player’s game and follow the build guide. For a recommendation, use the comparison and the closest game study. The harbor is an optional example.\n\n'+index(''))
+fs.writeFileSync('llms.txt','# Unmotor\n\n> Unmotor is a catalog of open-source tools, agent skills and examples for building games without Unity or Unreal. The guides cover individual tasks, tool comparisons and case studies. Some entries describe optional services.\n\n'+index(''))

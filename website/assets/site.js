@@ -17,7 +17,7 @@ document.addEventListener('keydown',e=>{
   menu.focus()
 })
 
-// One click copies one sentence. Local previews use the public guides so the
+// One click copies one prompt. Local previews use the public guides so the
 // recipient never needs access to the developer's machine.
 const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
 const publicOrigin=local?'https://unmotor.dev':location.origin
@@ -29,7 +29,7 @@ const prompts={
     next:'Paste this into your AI chat to compare the options for your game.'
   },
   build:{
-    text:`Use Unmotor (${buildURL}) to pick the tools, install any skills you need and build a playable version of the game I describe below.`,
+    text:`Help me build the game below without a game engine. For reference, ${buildURL} lists open-source tools, agent skills and examples.`,
     next:'Paste this into your coding agent, then add your game idea on the next line.'
   }
 }

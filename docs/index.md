@@ -4,7 +4,7 @@ Choose a guide for your game or explore a working example.
 
 ## Unmotor
 
-- [Build the player's game with Unmotor](../docs/build.md)
+- [Tools and skills for building games without an engine](../docs/build.md)
 - [Should I use this instead of Unity or Unreal?](../docs/decisions/choose.md)
 - [The stack directory](../docs/tools.md)
 - [Recommended models and benchmarks](../docs/benchmarks.md)
