@@ -493,6 +493,42 @@ export function mountMech(canvas, onTarget) {
   };
   const pins = Object.entries(targets), target = new THREE.Vector3();
 
+  // Clip the two backend leaders against the moving lower-leg outlines.
+  // Reuse the wireframe edges and the skin matrices, without reading GPU pixels.
+  const shins = { node: [], spacetime: [] };
+  if (onTarget) for (let i = 0; i < B.li.length / 4; i++) {
+    const name = names[B.li[i * 4]];
+    if (/^(sn|ft|kn)/.test(name)) shins[name[2] === 'L' ? 'node' : 'spacetime'].push(i);
+  }
+  const edgeMatrix = new THREE.Matrix4(), edgeA = new THREE.Vector3(), edgeB = new THREE.Vector3();
+  function legSpan(key, x, y, endX, endY, gap) {
+    const slope = (endY - y) / (endX - x);
+    const scale = 100 * camera.zoom / (camera.right - camera.left);
+    let lo = Infinity, hi = -Infinity, lastBone = -1;
+    // Intersect a narrow band around the leader so a near-tangent corner
+    // also gets breathing room. The orthographic camera looks down -Z.
+    const band = gap * .65;
+    for (const i of shins[key]) {
+      const bone = B.li[i * 4];
+      if (bone !== lastBone) {
+        edgeMatrix.fromArray(boneData, bone * 20);
+        lastBone = bone;
+      }
+      edgeA.fromArray(B.la, i * 3).applyMatrix4(edgeMatrix);
+      edgeB.fromArray(B.lb, i * 3).applyMatrix4(edgeMatrix);
+      const ax = 50 + scale * edgeA.x, ay = 50 - scale * edgeA.y;
+      const bx = 50 + scale * edgeB.x, by = 50 - scale * edgeB.y;
+      const a = ay - y - slope * (ax - x), b = by - y - slope * (bx - x);
+      if (Math.min(a,b) > band || Math.max(a,b) < -band) continue;
+      const t0 = a === b ? 0 : clamp01((-band-a)/(b-a));
+      const t1 = a === b ? 1 : clamp01((band-a)/(b-a));
+      const u = mix(ax,bx,t0), v = mix(ax,bx,t1);
+      lo = Math.min(lo, u, v);
+      hi = Math.max(hi, u, v);
+    }
+    return lo < hi ? [lo-gap, hi+gap] : null;
+  }
+
   // ── state
   const E = new Float32Array(GROUPS.length), W = new Float32Array(GROUPS.length);
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -638,7 +674,7 @@ export function mountMech(canvas, onTarget) {
     shared.uCore.value.set(center.x, center.y, center.z-1000, power*(.45+flare*.69));
     if (onTarget) for (const [name, [object, point]] of pins) {
       target.copy(point).applyMatrix4(object.matrixWorld).project(camera);
-      onTarget(name, (1 + target.x) * 50, (1 - target.y) * 50);
+      onTarget(name, (1 + target.x) * 50, (1 - target.y) * 50, name === 'backend' ? legSpan : undefined);
     }
     renderer.render(scene, camera);
     if (reactor.visible) heatHaze.draw(renderer, center.project(camera), size, SUN_RADIUS * camera.zoom * power * size / PLATE, phase);

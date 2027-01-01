@@ -378,8 +378,9 @@ textarea{display:block;resize:vertical}
  /* Six pairs of labels surround the square canvas, with the health bar above. */
  .diagram{
   --step:max(65px,12.5vw);
+  --shift:max(0px,1.5 * var(--step) - 15.5vw);
   width:66vw;
-  margin-block:calc(3 * var(--step) - 33vw + 72px) calc(3 * var(--step) - 33vw + 6px);
+  margin-block:calc(3 * var(--step) - 33vw + 72px + var(--shift)) calc(3 * var(--step) - 33vw + 6px - var(--shift));
  }
 }
 @media(max-width:400px){

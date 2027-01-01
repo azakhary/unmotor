@@ -8,8 +8,8 @@
    The opaque poster needs cuts at the two shins instead. */
 .ready .branches {z-index:-1}
 .model:not(.ready) .branches {
-  clip-path:polygon(-10% 150%, -10% 0, 32% 0, 32% 85%, 40% 85%, 40% 0,
-    58% 0, 58% 85%, 76% 85%, 76% 0, 110% 0, 110% 150%);
+  clip-path:polygon(-20% 150%, -20% 0, 28% 0, 28% 92%, 41% 92%, 41% 0,
+    67% 0, 67% 92%, 81% 92%, 81% 0, 120% 0, 120% 150%);
 }
 .annotations path {
   fill:none; stroke:#292927; stroke-width:1; vector-effect:non-scaling-stroke;
@@ -29,6 +29,8 @@
 .callout.left {right:calc(100% - var(--edge));text-align:right}
 .callout.right {left:calc(100% - var(--edge))}
 .callout strong {font-weight:750}
+[data-tool="node"] strong {align-self:flex-end}
+[data-tool="spacetime"] strong {align-self:flex-start}
 .callout span {font-weight:500; color:var(--soft); font-size:clamp(11px,2.05cqw,14px); line-height:1.25; letter-spacing:-.015em}
 .callout:is(:hover,:focus-visible) strong {color:#b52d1c; text-decoration:underline; text-underline-offset:3px}
 .annotations .highlight path {stroke:var(--hull); stroke-width:1.6}
@@ -62,10 +64,10 @@
 }
 /* Reserve a full row for each pair even when the canvas is very small. */
 @media (max-width:590px) {
-  .diagram .callout {font-size:clamp(12px,3.2vw,14px); top:calc(50% + var(--row) * var(--step))}
+  .diagram .callout {font-size:clamp(12px,3.2vw,14px); top:calc(50% + var(--row) * var(--step) - var(--shift))}
   .diagram [data-tool="arm"] {right:90%}
   .diagram .callout span:not(.health) {font-size:clamp(10.5px,2.85vw,12px)}
-  .diagram .hud {top:auto; max-width:none; bottom:calc(50% + 3 * var(--step))}
+  .diagram .hud {top:auto; max-width:none; bottom:calc(50% + 3 * var(--step) + var(--shift))}
   .diagram .hud .health {width:clamp(112px,33vw,150px)}
   .annotations circle {r:.92px}
   .diagram:not(.positioned) .annotations {visibility:hidden}

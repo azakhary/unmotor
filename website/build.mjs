@@ -156,10 +156,10 @@ const artboard=`<figure class="model" id="model" aria-label="Interactive mech as
 <canvas id="mech" aria-label="Animated 3D mech with a pilot under glass and a fusion core at the elbow. Use the Assemble slider to separate and reconnect its parts."></canvas>
 <svg class="annotations" viewBox="0 0 100 100" aria-hidden="true">
 ${labels.map(([key,,,,x,y,u,v])=>`<g data-point="${key}"><path d="M${x} ${y} H${x+(x<50?4:-4)} L${u} ${v}"/><circle cx="${u}" cy="${v}" r=".52"/></g>`).join('')}
-<g data-point="backend"><path d="M49 60 V76"/><circle cx="49" cy="60" r=".52"/></g>
+<g data-point="backend"><path d="M49 60 V78"/><circle cx="49" cy="60" r=".52"/></g>
 </svg>
 <svg class="annotations branches" viewBox="0 0 100 100" aria-hidden="true">
-${backendLabels.map(([key,,,,x,y])=>`<g data-point="${key}"><path d="M${x} ${y} H${x+(x<50?4:-4)} L${x<50?30:70} 76 H49"/></g>`).join('')}
+${backendLabels.map(([key,,,,x])=>`<g data-point="${key}"><path d="M${x<50?13:90} 85 L${x<50?45:55} 78 H49"/></g>`).join('')}
 </svg>
 <a class="callout hud" href="/stack/ui/">
   <span class="health" aria-hidden="true"><b>HP</b><i></i><b>80</b></span>

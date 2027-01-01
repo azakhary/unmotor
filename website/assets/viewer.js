@@ -49,7 +49,7 @@ function trackLabels(){
   for(const label of diagram.querySelectorAll('[data-tool]')){
     const key=label.dataset.tool
     const group=diagram.querySelector('[data-point="'+key+'"]')
-    const pin={label,...point(group)}
+    const pin={key,label,...point(group)}
     for(const event of ['mouseenter','mouseleave','focus','blur']){
       label.addEventListener(event,()=>{
         group.classList.toggle('highlight',label.matches(':hover,:focus-visible'))
@@ -60,10 +60,26 @@ function trackLabels(){
     pins.set(key,pin)
   }
 
-  // Both backend labels join one vertical stem, halfway down to the ground.
+  // Start above each title. Keep the same diagonal on both sides of the
+  // shin, then turn horizontally in the clear space between the legs.
+  let legSpan
   function connect(x,y){
-    junction.path.setAttribute('d','M'+x+' '+y+' V76')
-    for(const branch of branches)branch.path.setAttribute('d',branch.stem+' H'+x)
+    const joinY=78
+    junction.path.setAttribute('d','M'+x+' '+y+' V'+joinY)
+    for(const branch of branches){
+      const {left,startX,startY,gap}=branch
+      const bend=left?45:55
+      const top=Math.min(startY,87)
+      const span=legSpan?.(branch.key,startX,top,bend,joinY,gap)
+      const at=u=>u+' '+(top+(joinY-top)*(u-startX)/(bend-startX))
+      let route='M'+startX+' '+startY
+      if(top<startY)route+=' V'+top
+      if(span){
+        const [outer,inner]=left?span:[span[1],span[0]]
+        route+=' L'+at(outer)+' M'+at(inner)
+      }
+      branch.path.setAttribute('d',route+' L'+bend+' '+joinY+' H'+x)
+    }
   }
   // The text can extend beyond the square on a phone. Only measure on resize.
   const place=()=>{
@@ -72,23 +88,32 @@ function trackLabels(){
     const scale=100/board.width
     for(const pin of pins.values()){
       const left=pin.label.classList.contains('left')
+      if(!pin.dot){
+        const title=pin.label.querySelector('strong').getBoundingClientRect()
+        pin.left=left
+        pin.startX=(title.left+title.width/2-board.left)*scale
+        pin.startY=(title.top-5-board.top)*scale
+        pin.gap=Math.max(.88,3.5*scale)
+        continue
+      }
       const rect=pin.label.getBoundingClientRect()
       const x=((left?rect.right:rect.left)-board.left)*scale
       const y=(rect.top+rect.height/2-board.top)*scale
       pin.stem='M'+x+' '+y+' H'+(x+(left?4:-4))
-      if(pin.dot)pin.path.setAttribute('d',pin.stem+' L'+pin.dot.getAttribute('cx')+' '+pin.dot.getAttribute('cy'))
-      else pin.stem+=left?' L30 76':' L70 76'
+      pin.path.setAttribute('d',pin.stem+' L'+pin.dot.getAttribute('cx')+' '+pin.dot.getAttribute('cy'))
     }
     connect(junction.dot.getAttribute('cx'),junction.dot.getAttribute('cy'))
     diagram.classList.add('positioned')
   }
   place()
   new ResizeObserver(place).observe(diagram)
-  return (name,x,y)=>{
+  document.fonts.ready.then(place)
+  return (name,x,y,span)=>{
     const pin=name==='backend'?junction:pins.get(name)
     if(!pin)return
     const u=x.toFixed(2), v=y.toFixed(2)
-    if(pin.u===u && pin.v===v)return
+    if(span)legSpan=span
+    if(!span && pin.u===u && pin.v===v)return
     pin.u=u;pin.v=v
     if(pin===junction)connect(u,v)
     else pin.path.setAttribute('d',pin.stem+' L'+u+' '+v)
