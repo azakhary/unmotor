@@ -12,6 +12,6 @@ These projects have separate codebases. Their local bases were `96fc29e`, `da7eb
 
 ## What you can reproduce here
 
-Run the [harbor](../examples/harbor/README.md) with just Node and a WebGL2 browser. The fare, recovery and boat-change tests are included. The [public skill repository](https://github.com/azakhary/mmorpg-mega-skillbox) has [five exercises](../docs/guides/skills.md) independent of the private game. Match those results before adapting the workflow.
+Run the [harbor](../examples/harbor/README.md) with just Node and a WebGL2 browser. The fare, recovery and boat-change tests are included. The [skills folder](../skills/README.md) has [five exercises](../docs/guides/skills.md) independent of the private game. Match those results before adapting the workflow.
 
 Use the [comparison protocol](../docs/decisions/measurement.md) before making a speed or cost claim. Licensing examples use public terms, which can change. Verify the agreement for your release.

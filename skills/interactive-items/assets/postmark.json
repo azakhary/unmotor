@@ -1,0 +1,12 @@
+{
+  "postmark": {
+    "right": "anyone",
+    "reach": 1.1,
+    "front": true,
+    "placements": { "yard.post-press": { "turn": 1, "half": [0.45, 0.35] } },
+    "words": {
+      "use": "Choose a postmark", "leave": "Step away", "thing": "Mail press",
+      "taken": "Press in use", "refused": "You cannot use this press"
+    }
+  }
+}

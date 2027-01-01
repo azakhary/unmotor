@@ -1,0 +1,17 @@
+{
+  "columnStops": [
+    0,
+    0.58,
+    1
+  ],
+  "rowStops": [
+    0,
+    1
+  ],
+  "cells": [
+    "search",
+    "check"
+  ],
+  "fit": 32,
+  "canvas": 40
+}

@@ -1,0 +1,7 @@
+{
+  "assets": [
+    {"alias":"well","path":"well/surface.9.png","kind":"panel","pixelsPerUnit":2},
+    {"alias":"ribbon","path":"well/texture.png","kind":"band","insets":[18,12,18,12],"pixelsPerUnit":2},
+    {"alias":"food","path":"food.png","kind":"fixed","pixelsPerUnit":4}
+  ]
+}

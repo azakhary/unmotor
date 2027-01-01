@@ -1,0 +1,4 @@
+[
+  {"alias": "progression/food", "slot": "upgrade cost", "file": "food.png"},
+  {"alias": "currencies/gem", "slot": "shortage cost", "file": "gem.png"}
+]

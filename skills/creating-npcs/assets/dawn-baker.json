@@ -1,0 +1,24 @@
+{
+  "name": "Dawn baker",
+  "job": "baker",
+  "sex": "man",
+  "build": { "weight": 0.55, "belly": 0.7, "cheeks": 0.25, "nose": 0.15 },
+  "frame": { "height": 0.98, "head": 1.03 },
+  "stoop": 0.04,
+  "looks": { "head": "npc-round", "nose": "npc-long" },
+  "browKind": "thick",
+  "eyeKind": "laughing",
+  "mouthKind": "warm",
+  "smile": 0.2,
+  "hair": { "style": "short-crop", "colour": "#593B28" },
+  "beard": { "style": "moustache" },
+  "eyes": "#6A5740",
+  "skin": { "tone": 0.15, "warmth": 0.35 },
+  "clothes": [
+    { "id": "man-plain-shirt", "colours": { "main": "#B9CEE1" } },
+    { "id": "man-bib-apron", "colours": { "main": "#F5E6C8", "strap": "#933A32" } },
+    { "id": "man-plain-trousers", "colours": { "main": "#515968", "trim": "#464553" } },
+    { "id": "man-leather-shoes", "colours": { "main": "#664631" } },
+    { "id": "man-baker-cap", "colours": { "main": "#F5E6C8" } }
+  ]
+}

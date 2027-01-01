@@ -1,0 +1,8 @@
+[
+  { "person": "main", "body": { "calfForm": 0 }, "pose": "standing", "view": "knees", "surface": "shape", "turn": 0 },
+  { "person": "main", "body": { "calfForm": 1 }, "pose": "standing", "view": "knees", "surface": "shape", "turn": 0 },
+  { "person": "main", "body": { "calfForm": 0 }, "pose": "standing", "view": "knees", "surface": "shape", "turn": 180 },
+  { "person": "main", "body": { "calfForm": 1 }, "pose": "standing", "view": "knees", "surface": "shape", "turn": 180 },
+  { "person": "man", "body": { "masculine": 1, "buff": 0 }, "pose": "standing", "view": "torso", "surface": "painted", "turn": 35 },
+  { "person": "man", "body": { "masculine": 1, "buff": 1 }, "pose": "standing", "view": "torso", "surface": "painted", "turn": 35 }
+]

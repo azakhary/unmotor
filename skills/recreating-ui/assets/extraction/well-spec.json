@@ -1,0 +1,17 @@
+{
+  "rect": [
+    0,
+    0,
+    329,
+    66
+  ],
+  "side": "left",
+  "cap": 18,
+  "fixedInsets": [
+    18,
+    12,
+    18,
+    12
+  ],
+  "matteTolerance": 7
+}

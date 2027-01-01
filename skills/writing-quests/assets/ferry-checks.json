@@ -1,0 +1,6 @@
+[
+  {"at":2,"earlier":1,"required":false,"note":"Meet the ferryman first. He has a reason to send a stranger to the bench."},
+  {"at":1,"earlier":2,"required":false,"note":"A sister should be able to ask before the tickets are found."},
+  {"at":3,"earlier":1,"required":true,"note":"Somebody has explained the problem to the ferryman."},
+  {"at":3,"earlier":2,"required":true,"note":"The inspector knows where the blanks are."}
+]

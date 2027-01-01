@@ -28,7 +28,6 @@ ImageMagick
 Kling
 Lighthouse
 meshoptimizer
-MMORPG Mega Skillbox
 Mystral Native
 Nano Banana
 NativeScript Canvas
@@ -68,6 +67,7 @@ ThreeBlood
 ThreeNative
 Tripo
 TypeScript
+Unmotor Skills
 uWebSockets.js
 Vite
 Vitest

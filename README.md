@@ -2,9 +2,9 @@
 
 **[The game dev stack for the engineless era.](https://unmotor.dev/)** Unmotor is a [catalog of tools, skills and examples](docs/build.md) for building games without Unity or Unreal.
 
-> **[Rivetland Mega Skills for your coding agent](https://github.com/azakhary/mmorpg-mega-skillbox)**
+> **[Unmotor skills for your coding agent](https://github.com/azakhary/unmotor/tree/main/skills)**
 >
-> The [skill map](docs/guides/skill-map.md) links to 27 game development skills, from building a city to animating a character or tracking down a slow frame. Each skill points to worked examples and related tasks.
+> The [skill map](docs/guides/skill-map.md) covers 27 Rivetland workflows, from building a city to animating a character or tracking down a slow frame. Start with [skills/README.md](skills/README.md) and keep the scripts, examples and references alongside each `SKILL.md`.
 
 You own the game code and choose which tools to keep. The [free path](docs/recipes/free-path.md) requires no engine seats or royalties. AI services, hosting and optional tools can have separate costs.
 
@@ -45,7 +45,7 @@ Developers can [run the website](https://github.com/azakhary/unmotor/blob/main/w
 | Music, voices and sound effects | Web Audio for playback. Optional services include [Suno](https://suno.com/) and [ElevenLabs](https://elevenlabs.io/). | [Create a soundtrack, voice a character and play effects](docs/guides/audio.md) |
 | Multiplayer | Node.js and [Colyseus](https://github.com/colyseus/colyseus) or [SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) | [Rooms](docs/guides/networking.md) and [persistent worlds](docs/guides/persistent-worlds.md) |
 | Mobile | [Capacitor](https://github.com/ionic-team/capacitor) | [Native services and store builds](docs/guides/shipping.md) |
-| Agent knowledge | [Rivetland Mega Skills](https://github.com/azakhary/mmorpg-mega-skillbox) | [Find a workflow by task](docs/guides/skill-map.md) |
+| Agent knowledge | [Unmotor skills](skills/README.md) | [Find a workflow by task](docs/guides/skill-map.md) |
 | Teams | [Wagglet](https://wagglet.com/) | [Brief, assign, deliver and review](docs/guides/team.md) |
 
 **Engineless means the game owns the runtime.** Build the small editor your designer needs and let the agent edit the same underlying data. The renderer, assets, services and team workflow can change independently when they share a tested interface. Swapping a boat is easy. Swapping a physics engine still requires work.

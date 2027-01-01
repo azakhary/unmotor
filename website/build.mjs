@@ -18,7 +18,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const md=new MarkdownIt()
 const icon=n=>read('node_modules/lucide-static/icons/'+n+'.svg').replace('<svg','<svg aria-hidden="true"')
 const arrow=icon('arrow-right')
-const slug=f=>({'README.md':'overview','docs/index.md':'index','examples/harbor/README.md':'harbor','evidence/README.md':'evidence'}[f]||path.basename(f,'.md').toLowerCase())
+const slug=f=>({'README.md':'overview','docs/index.md':'index','examples/harbor/README.md':'harbor','evidence/README.md':'evidence','skills/README.md':'skill-pack'}[f]||path.basename(f,'.md').toLowerCase())
 const url=id=>id==='index'?'/docs/':'/docs/'+id+'/'
 // Select public source explicitly. Never walk a parent workspace or include generated output.
 const docs={}, meta={}
@@ -27,6 +27,8 @@ const files=fs.globSync([
   'Dockerfile','Caddyfile','.dockerignore','railway.json',
   '.github/pull_request_template.md','.github/workflows/*.yml','package.json','package-lock.json',
   'docs/**/*.md','evidence/*.{txt,md}','examples/harbor/*.{md,js,json,html}','tools/*.{mjs,js}',
+  'skills/{README,COMMON-MISTAKES}.md','skills/*/SKILL.md',
+  'skills/*/{assets,references,scripts,tests}/**/*.{json,md,mjs,py,toml,ts}',
   'website/{.gitignore,README.md,package.json,package-lock.json,selected-tools.txt}',
   'website/*.mjs','website/assets/**/*.{js,css,svg,webp,md}',
   'website/assets/mech/nixie/**/*.{json,prj}'
@@ -55,6 +57,8 @@ for(const file of ['three.core.js','three.module.js'])fs.copyFileSync(root+'/nod
 fs.copyFileSync(root+'/node_modules/three/LICENSE',dist+'/assets/three-license.txt')
 fs.copyFileSync('node_modules/lucide-static/LICENSE',dist+'/assets/lucide-license.txt')
 for(const f of files.filter(f=>f.endsWith('.md')&&!f.startsWith('.github/')&&!f.startsWith('website/'))){
+  // Publish the index as a guide. Each skill keeps its own SKILL.md and relative paths.
+  if(f.startsWith('skills/') && f!=='skills/README.md')continue
   const id=slug(f)
   if(docs[id])throw Error('Duplicate slug '+id)
   docs[id]=read(root+'/'+f)
@@ -67,6 +71,8 @@ for(const f of files)if(!f.startsWith('website/'))save('source/'+f,fs.readFileSy
 const clean=(text,f,html=false)=>text.replace(/\]\((?!http|#)([^)]+)\)/g,(_,ref)=>{
   const file=path.normalize(path.join(path.dirname(f),ref))
   if(file==='llms.txt')return ']('+(html?'':origin)+'/llms.txt)'
+  // Readers get rendered files on GitHub. Agent briefs link to the raw source below.
+  if(html && file.startsWith('skills/') && file!=='skills/README.md')return '](https://github.com/azakhary/unmotor/blob/main/'+file+')'
   return ']('+(html?'':origin)+(file.endsWith('.md')?html?url(slug(file)):'/source/'+file:'/source/'+file)+')'
 })
 const download='[Download the source ZIP]('+origin+'/unmotor.zip) · [Play the harbor]('+origin+'/play/)'

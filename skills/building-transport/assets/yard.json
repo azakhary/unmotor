@@ -1,0 +1,5 @@
+{
+  "placements": [
+    {"id":"yard.mail-stand","asset":"yard.courier","x":20,"z":30,"yaw":1.5707963267948966,"scale":1}
+  ]
+}

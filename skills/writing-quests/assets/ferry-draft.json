@@ -1,0 +1,31 @@
+{
+  "quests": [
+    {
+      "id": 1, "name": "One Way", "giver": 11, "end": 12, "requires": 0, "level": 1,
+      "offer": "I punched both ends. My sister's on the far bank with half a return ticket. Would you tell the ferryman?",
+      "waiting": "Try the lower steps. He ties up there when the river's low.",
+      "goal": "Tell the ferryman at the lower steps about the punched ticket.",
+      "objectives": [{"kind":"talk","target":12,"count":1,"label":"Explain the double punch"}],
+      "thanks": "I can let her on. Getting her past the inspector's another matter.",
+      "xp": 20, "pennies": 0, "rewards": []
+    },
+    {
+      "id": 2, "name": "The Dry Seat", "giver": 12, "end": 13, "requires": 0, "level": 1,
+      "offer": "The inspector wants the dry seat again. Lift the cushion on the bench by the ramp. Show him what he's been sitting on.",
+      "waiting": "Bench by the ramp. He's in the ticket booth just above it.",
+      "goal": "Lift the bench cushion by the ramp and report to the inspector in the ticket booth.",
+      "objectives": [{"kind":"use","target":21,"count":1,"label":"Lift the cushion","doneLabel":"A bundle of blank return tickets."}],
+      "thanks": "Well. That's where I put those.",
+      "xp": 35, "pennies": 4, "rewards": []
+    },
+    {
+      "id": 3, "name": "A Clean Half", "giver": 13, "end": 12, "requires": 2, "after":[1], "level": 1,
+      "offer": "Both ends punched, you say? Take a fresh return to the ferryman. If anybody asks, I issued it yesterday.",
+      "waiting": "Down the ramp. He'll be at the lower steps.",
+      "goal": "Bring the replacement ticket to the ferryman at the lower steps.",
+      "objectives": [{"kind":"talk","target":12,"count":1,"label":"Hand over the replacement"}],
+      "thanks": "Yesterday? Fine. I'll remember to take her across this morning.",
+      "xp": 20, "pennies": 0, "rewards": []
+    }
+  ]
+}

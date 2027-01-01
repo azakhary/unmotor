@@ -1,0 +1,51 @@
+[
+  {
+    "id": "btn-close",
+    "family": "buttons",
+    "name": "Close button (red)",
+    "src": "source.png",
+    "bbox": [
+      0,
+      0,
+      171,
+      83
+    ],
+    "clean": [
+      30,
+      61
+    ],
+    "ignore": [
+      [
+        60,
+        8,
+        112,
+        74
+      ]
+    ],
+    "used_in": [
+      "sample dialog"
+    ],
+    "spec": {
+      "radius": 26.25,
+      "outline": {
+        "t": 5.25,
+        "color": "#0a0807"
+      },
+      "rim": {
+        "top": 16.0,
+        "side": 0,
+        "bottom": 12.5,
+        "top_color": "#f76d6f",
+        "side_color": "#da2431",
+        "bottom_color": "#c12328"
+      },
+      "face": {
+        "color": "#ec2e33"
+      },
+      "face_radius": 9.5,
+      "shape": "rrect"
+    },
+    "ring": 14,
+    "notes": "Synthetic crop. Exclude the central glyph from the fit and keep it separate at runtime."
+  }
+]

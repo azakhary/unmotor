@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 const groups=[
- ['Unmotor',['docs/build.md','docs/decisions/choose.md','docs/tools.md','docs/benchmarks.md','docs/decisions/engineless.md','docs/decisions/agent-brief.md','README.md']],
+ ['Unmotor',['docs/build.md','skills/README.md','docs/decisions/choose.md','docs/tools.md','docs/benchmarks.md','docs/decisions/engineless.md','docs/decisions/agent-brief.md','README.md']],
  ['Harbor example',['examples/harbor/README.md','docs/quickstart.md']],
  ['Real games',['docs/games/rivetland.md','docs/games/everybody-through.md','docs/games/repopulation.md','evidence/README.md','evidence/agent-trial.md']],
  ['Guides',fs.readdirSync('docs/guides').filter(f=>f.endsWith('.md')).map(f=>'docs/guides/'+f)],

@@ -1,0 +1,8 @@
+[
+  {"at":18,"earlier":7,"required":true,"note":"The orchard job precedes the tin. Eating its reward is optional."},
+  {"at":17,"earlier":18,"required":false,"note":"Allow a soup visitor who has never read the tin posting."},
+  {"at":706,"earlier":17,"required":false,"note":"A level-four walk-in can carry the hamper without ordering soup."},
+  {"at":900,"earlier":706,"required":false,"note":"Rusk needs an opening that also works for arrivals without the hamper."},
+  {"at":902,"earlier":18,"required":false,"note":"Let the city teach its own seed story without a rinse at the spring."},
+  {"at":903,"earlier":900,"required":true,"note":"At the quay, the player has settled the tin count. Marit still needs to hear what happened."}
+]

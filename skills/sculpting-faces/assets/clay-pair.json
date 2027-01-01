@@ -1,0 +1,18 @@
+{
+  "reference": {
+    "outerL": [80, 120], "innerL": [140, 120], "innerR": [260, 120], "outerR": [320, 120],
+    "lidTopL": [110, 111], "lidBottomL": [110, 128], "browL": [110, 85], "pupilL": [110, 120],
+    "lidTopR": [290, 111], "lidBottomR": [290, 128], "browR": [290, 85], "pupilR": [290, 120],
+    "noseL": [174, 204], "noseR": [226, 204], "jawL": [84, 255], "jawR": [316, 255],
+    "noseBase": [200, 207], "lipTop": [200, 227], "lipBottom": [200, 250],
+    "cornerL": [155, 237], "seam": [200, 237], "cornerR": [245, 237], "chin": [200, 320]
+  },
+  "candidate": {
+    "outerL": [200, 300], "innerL": [320, 300], "innerR": [560, 300], "outerR": [680, 300],
+    "lidTopL": [260, 282], "lidBottomL": [260, 316], "browL": [260, 230], "pupilL": [260, 300],
+    "lidTopR": [620, 282], "lidBottomR": [620, 316], "browR": [620, 230], "pupilR": [620, 300],
+    "noseL": [388, 468], "noseR": [492, 468], "jawL": [208, 570], "jawR": [672, 570],
+    "noseBase": [440, 474], "lipTop": [440, 514], "lipBottom": [440, 560],
+    "cornerL": [350, 534], "seam": [440, 546], "cornerR": [530, 534], "chin": [440, 700]
+  }
+}

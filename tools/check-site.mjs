@@ -34,6 +34,19 @@ for(const file of ['ask.md','build.md','llms.txt','llms-full.txt',...globSync('a
   assert(!read(file).includes('__ORIGIN__'),file+' has an unresolved URL')
 }
 const manifest=execFileSync('unzip',['-Z1',path.join(root,'unmotor.zip')],{encoding:'utf8'}).trim().split('\n')
+const skills=globSync('skills/*/SKILL.md')
+assert(skills.length>0,'No skills found')
+assert(read('llms.txt').includes('/source/skills/README.md'),'Agent index needs the skills README')
+const map=read('docs/skill-map/index.html')
+const brief=read('ask/stack-agents.md')
+for(const file of skills){
+  assert(map.includes('href="https://github.com/azakhary/unmotor/blob/main/'+file+'"'),'Missing from skill map: '+file)
+  assert(brief.includes('/source/'+file+')'),'Missing from agent guide: '+file)
+}
+for(const file of ['skills/README.md','skills/COMMON-MISTAKES.md',...skills]){
+  assert(manifest.includes(file),'Missing from download: '+file)
+  assert.equal(read('source/'+file),readFileSync(file,'utf8'),'Skill source differs: '+file)
+}
 for(const file of ['LICENSE','NOTICE.txt','website/build.mjs','website/assets/mech/mech.js','examples/harbor/route.json','docs/tools.md']){
   assert(manifest.includes(file),'Missing from download: '+file)
 }

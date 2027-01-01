@@ -42,7 +42,6 @@ We ran [135 checks across three games](../evidence/README.md) and [tested a codi
 | [Kling](https://kling.ai/) | Test how a character moves between two approved poses. | Service | — |
 | [Lighthouse](https://github.com/GoogleChrome/lighthouse) | Audit the loading page before a player reaches the first scene. | OSS | — |
 | [meshoptimizer](https://github.com/zeux/meshoptimizer) | Simplify distant meshes and compress geometry for streaming. | OSS | [Rivetland](games/rivetland.md) |
-| [MMORPG Mega Skillbox](https://github.com/azakhary/mmorpg-mega-skillbox) | Give an agent a workflow for terrain, NPCs, combat or quests. Check reuse rights. | Reference | [Skills](guides/skill-map.md) |
 | [Mystral Native](https://github.com/mystralengine/mystralnative) | Prototype a native JavaScript graphics host and check browser API gaps. | OSS | [Trial](guides/native.md) |
 | [Nano Banana](https://ai.google.dev/gemini-api/docs/image-generation) | Explore variations on an original prop before modeling it. | Service | [Skills](guides/skill-map.md) |
 | [NativeScript Canvas](https://github.com/NativeScript/canvas) | Try an existing WebGL scene on a native mobile canvas. | OSS | [Trial](guides/native.md) |
@@ -66,7 +65,7 @@ We ran [135 checks across three games](../evidence/README.md) and [tested a codi
 | [Rapier](https://github.com/dimforge/rapier) | Add character collision or rigid bodies to a fixed simulation step. | OSS | [Site](https://rapier.rs/) · [Guide](guides/production.md) |
 | [React Native WebGPU](https://github.com/wcandillon/react-native-webgpu) | Test a GPU-heavy scene on native mobile surfaces. | OSS | [Trial](guides/native.md) |
 | [Recast Navigation JS](https://github.com/isaac-mason/recast-navigation-js) | Bake walkable surfaces and route NPCs around obstacles. | OSS | [Guide](guides/production.md) |
-| [RGB to XYZ](https://github.com/azakhary/mmorpg-mega-skillbox/blob/main/human-mocap/SKILL.md) | Follow the human mocap recipe from reference video to a retargeted clip. | Workflow | [Skills](guides/skill-map.md) |
+| [RGB to XYZ](https://github.com/azakhary/unmotor/blob/main/skills/human-mocap/SKILL.md) | Follow the human mocap recipe from reference video to a retargeted clip. | Workflow | [Skills](guides/skill-map.md) |
 | [Runpod](https://www.runpod.io/) | Rent a GPU for a motion solve after checking cost and upload permissions. | Service | — |
 | [Rust](https://github.com/rust-lang/rust) | Implement authoritative simulation and persistence in a server module. | OSS | [Rivetland](games/rivetland.md) |
 | [Sculta](https://github.com/wrong-nebula/sculta) | Give an AI agent a way to create and edit 3D models with code. | OSS v0.6.0 | [Guide](guides/geometry.md) |
@@ -82,6 +81,7 @@ We ran [135 checks across three games](../evidence/README.md) and [tested a codi
 | [ThreeNative](https://github.com/ThreeNativeHQ/threenative-engine) | Test a native host for a Three.js scene against the browser build. | OSS | [Trial](guides/native.md) |
 | [Tripo](https://www.tripo3d.ai/) | Draft a 3D prop from a reference, then inspect scale, topology and rights. | Service | — |
 | [TypeScript](https://github.com/microsoft/TypeScript) | Share typed commands, scene data and events across client and server. | OSS | [Guide](guides/client.md) |
+| [Unmotor Skills](https://github.com/azakhary/unmotor/tree/main/skills) | Choose from 27 Rivetland workflows for terrain, NPCs, combat, quests and more. | Reference | [Skills](guides/skill-map.md) |
 | [uWebSockets.js](https://github.com/uNetworking/uWebSockets.js) | Benchmark high fan-out WebSocket updates on Node.js. | OSS | [Guide](guides/networking.md) |
 | [Vite](https://github.com/vitejs/vite) | Run a local browser prototype and build it for static hosting. | OSS | [Starter](quickstart.md) |
 | [Vitest](https://github.com/vitest-dev/vitest) | Test combat rules and save migrations without launching the renderer. | OSS | — |

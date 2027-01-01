@@ -1,0 +1,10 @@
+{
+  "label": "Synthetic coordinates for two grazing patches, with one out-of-zone point",
+  "units": "yd",
+  "origin": [48.92,41.61],
+  "scale": [34.7083,23.1458],
+  "speed": 7,
+  "bounds": [43,25,59,53],
+  "group": 7,
+  "pins": [[46,39],[45,39.3],[47,39.4],[46.5,40.1],[45.4,40.5],[46.1,41.2],[47.1,41.4],[51,44.5],[52.3,45.2],[70,46]]
+}

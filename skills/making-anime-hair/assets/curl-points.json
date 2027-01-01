@@ -1,0 +1,12 @@
+{
+  "frame": "bust",
+  "even": true,
+  "pair": "BS",
+  "points": [
+    {"label": "leave ear", "primary": [335, 432], "side": [480, 434], "check": [45, 364, 433]},
+    {"label": "swell", "primary": [311, 482], "side": [463, 482], "check": [45, 335, 481]},
+    {"label": "turn", "primary": [307, 521], "side": [478, 520], "check": [45, 342, 521]},
+    {"label": "curl", "primary": [318, 546], "side": [501, 545], "check": [45, 367, 546]},
+    {"label": "end", "primary": [347, 552], "side": [526, 551], "check": [45, 405, 551]}
+  ]
+}

@@ -1,0 +1,8 @@
+# Isolated fixture. Merge the keys into the existing tables when adapting.
+return_after_seconds = 30
+[areas]
+yard = [0, 0, 80, 60]
+[models]
+"yard.courier" = { controller = "scooter", cockpit = "scooter", front = "+x", length = 1.82, width = 0.60, height = 1.32 }
+[homes.yard]
+mail = { model = "yard.courier", placement = "yard.mail-stand" }

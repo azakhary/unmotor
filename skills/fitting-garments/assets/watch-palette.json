@@ -1,0 +1,12 @@
+{
+  "sex": "woman",
+  "hair": {"style": "plain-bob", "colour": "#332c32"},
+  "clothes": [
+    {"id": "watch-coat", "colours": {"hood": "#7c2c30", "wine": "#702833"}},
+    {"id": "watch-trousers"},
+    {"id": "watch-boots"},
+    {"id": "watch-plate", "colours": {"glow": "#48e58a"}},
+    {"id": "watch-bracers"},
+    {"id": "watch-greaves"}
+  ]
+}

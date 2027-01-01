@@ -1,0 +1,24 @@
+---
+name: authoring-vfx
+description: Build, retime or diagnose Three.js combat effects in NixieFX from an approved Muse video or gameplay reference. Covers Character FX Lab live editing, weapon trails, hit flashes, dash and sprint, place effects, Knock's falling bell, Wide Swing's golden ring, synchronized video comparisons and shader rehearsal.
+---
+
+# Turn a reference into a playable effect
+
+For smoke, portals, forge sparks, holograms and distortion, use [the place or surface workflow](references/workflow.md#effects-attached-to-a-place-or-surface). Use the same Claude handoff and first-use checks.
+
+1. **Identify the action.** Trace the actual character’s key or button → skill ID → move → clip → effect. Use `src/adventure/loadout.ts`, `src/creatures/hunt.ts`, `src/player/gestures.ts`, then `src/vfx/skills/index.ts` or `data/character-fx.json`. Check the current loadout before replacing anything. If several moves fit, show the candidates and resolve which one changes. Keep the existing look recoverable.
+2. **Get the approved take.** Use supplied footage when it covers the move. For a missing effect, show real motion examples with timecodes and what each contributes. Honor any selection step before using [generating references](../generating-references/SKILL.md) to build a study with the game’s own character. For a batch, compare the clips together at game pace before building. Record the chosen take, speed, corrections and unchanged parts. Track concept, generation, lab and wiring decisions separately.
+3. **For every new effect, give a Claude agent the actual approved reference to build from.** Send the original full video, numbered frames, [artist brief](assets/artist-brief.md), move mapping and shared timing contract. Have Claude identify the decisive frames and break them into materials, emitters and motion before building. If Claude or permission to share the source is unavailable, prepare the packet locally and report the missing handoff. An existing effect’s timing fix can stay with its owner. Give [human mocap](../human-mocap/SKILL.md) the same original and beat map for new body work.
+4. **Build the editable look in NixieFX.** [Prove one difficult layer in the lab](references/workflow.md#check-the-editor-and-lab-together) before committing to a design. Follow the [authoring workflow](references/workflow.md) for cues, shows, rendering and checks. The game owns placement, targeting and cast time. See [Knock and Wide Swing](references/bell-and-sword.md) for measured examples.
+5. **Show motion.** Compare every frame through the event. Deliver [synchronized video](references/field-guide.md#make-the-comparison-film) at game speed, **RESULT left, REF right**, with the same camera, pose, scale and sequence. Include adjacent contact frames, the held shape, breakup and discrepancies. After visual approval, preserve the look and proceed only with requested integration. Report sources, real fight evidence and first-use measurements separately.
+
+## Common mistakes
+
+- **Replacing the other circular attack.** Wide Swing is skill 2, `line` → `skill-sunwheel`, R by default. Clear the Room is 6, `storm`. F defaults to Knock. The basic combo and Whirl use separate bindings. Approval of the colour or speed cannot resolve an ambiguous target. Test the intended key and the untouched neighbor.
+- **Making five variations of one ring.** Give each move a distinct silhouette, material, wind-up, ground response and breakup. Keep ordinary hits gold. Try a palette change on a copy of the named move. Check the [layer breakdowns](references/workflow.md#diagnose-a-cheap-looking-effect) before adding particles.
+- **Showing a still, stale build or slow preview.** The lab starts at 0.5×. Select 1×, check the Live revision, and show a timed film when playback stutters. A good sheet from one angle can conceal a reversed arc or rain-like ticks behind the runner.
+- **Shipping a look that only exists in game code.** Reopen the saved project, edit and restore a parameter, and verify both changes on the character. If the editor cannot reproduce a layer, show the gap and resolve the tool choice before switching. For a migration, [compare the approved version](references/workflow.md#proof) and report even small differences when exact fidelity matters.
+- **Calling the first hit smooth after a warm replay.** Rehearse every layer through a real draw during loading. Measure first contact and overlap as well as repeats. A stable program count can coexist with upload stalls. See [performance profiling](../profiling-performance/SKILL.md).
+
+Keep damage, stun and hit selection independent of visible particles. Route gameplay changes to [combat and progression](../combat-and-progression/SKILL.md). Before implementing SpacetimeDB changes use [networking](../spacetime-networking/SKILL.md) and inspect the relevant code in [BitCraftPublic](https://github.com/clockworklabs/BitCraftPublic) first.

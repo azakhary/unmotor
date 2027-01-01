@@ -1,0 +1,11 @@
+[
+  {"at":48003,"earlier":48001,"required":true,"note":"The print follows the source of the stones."},
+  {"at":48003,"earlier":48002,"required":true,"note":"Freight evidence is also required. Review crew eligibility separately."},
+  {"at":48043,"earlier":907,"required":true,"note":"A returning Watch member may need the letter before receiving this offer."},
+  {"at":48043,"earlier":48001,"required":true,"note":"Transitive evidence through the Watch job."},
+  {"at":48042,"earlier":48003,"required":false,"note":"An offer may precede appointment. Verify the later step gate for Ilse in code."},
+  {"at":48045,"earlier":48044,"required":true,"note":"Kipp's salvage offer follows refusal. Check the separate mutual exclusion with payment."},
+  {"at":48045,"earlier":48046,"required":false,"note":"Payment must never be needed for salvage. Verify in the decision handler that paying actually closes this path."},
+  {"at":48049,"earlier":48048,"required":false,"note":"Either city may be visited first."},
+  {"at":48048,"earlier":48049,"required":false,"note":"Both invitations remain independent."}
+]
