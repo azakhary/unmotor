@@ -1,6 +1,12 @@
 # Unmotor
 
-**The game dev stack for the engineless era.** Build a browser game without Unity or Unreal. This guide teaches your coding agent to connect free, open-source tools in your own project. You own the game code and choose which tools to keep. The [free path](docs/recipes/free-path.md) requires no engine seats or royalties. AI services, hosting and optional tools can have separate costs.
+**The game dev stack for the engineless era.** Build a browser game without Unity or Unreal. This guide teaches your coding agent to connect free, open-source tools in your own project.
+
+> **[Start here with your coding agent → Rivetland Mega Skills](https://github.com/azakhary/mmorpg-mega-skillbox)**
+>
+> Give your agent this collection of 27 game development skills. Ask it to pick the skill for your next task, whether that’s building a city, animating a character or tracking down a slow frame. Each skill points to worked examples and related tasks.
+
+You own the game code and choose which tools to keep. The [free path](docs/recipes/free-path.md) requires no engine seats or royalties. AI services, hosting and optional tools can have separate costs.
 
 Start with Blender for models, Three.js for the world and PixiJS for the interface. Give your agent the [project brief](docs/decisions/agent-brief.md) and a description of your game. Ask for the smallest playable scene, the files that connect those tools and one test you can repeat. Add a custom editor only when you know what a designer needs to change.
 
@@ -51,7 +57,7 @@ Try [Beat the tide](docs/recipes/first-game.md). Change the countdown and judge 
 | Motion, sound and particles | [NixieFX](https://nixiefx.com/), animation clips and Web Audio | [A synchronized impact](docs/recipes/impact.md) |
 | Multiplayer | Node.js and [Colyseus](https://github.com/colyseus/colyseus) or [SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) | [Rooms](docs/guides/networking.md) and [persistent worlds](docs/guides/persistent-worlds.md) |
 | Mobile | [Capacitor](https://github.com/ionic-team/capacitor) | [Native services and store builds](docs/guides/shipping.md) |
-| Agent knowledge | [MMORPG Mega Skillbox](https://github.com/azakhary/mmorpg-mega-skillbox) | [Find a workflow by task](docs/guides/skill-map.md) |
+| Agent knowledge | [Rivetland Mega Skills](https://github.com/azakhary/mmorpg-mega-skillbox) | [Find a workflow by task](docs/guides/skill-map.md) |
 | Teams | [Wagglet](https://wagglet.com/) | [Brief, assign, deliver and review](docs/guides/team.md) |
 
 **Engineless means the game owns the runtime.** Build the small editor your designer needs and let the agent edit the same underlying data. The renderer, assets, services and team workflow can change independently when they share a tested interface. Swapping a boat is easy. Swapping a physics engine still requires work.
