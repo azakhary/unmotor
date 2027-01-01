@@ -193,9 +193,9 @@ ${md.render(mechNotes)}<div class="actions"><a class="btn" href="/mech.zip" down
 page('/','Unmotor',`<section class="hero"><div class="pitch">
 <h1><span class="stack-label">The Ultra Stack of</span> the engineless<br>era.</h1>
 <p class="claim">Build games without Unity or Unreal.</p>
-<p>Unmotor shows your AI how to build your game with open-source tools and optional services. You own the code and pay no engine royalties.</p>
+<p>Unmotor gives your AI a guide and a playable starter built with open-source tools. You own the code and pay no engine seat fees or royalties.</p>
 <div class="actions">${prompts}</div>
-<p class="copy-hint">Paste into your AI chat and add your game idea.</p>
+<p class="copy-hint">Both buttons copy a prompt for your AI chat.</p>
 </div>${artboard}</section>
 <section class="wrap directory" id="stack"><div class="section-head"><h2>The stack</h2><a class="text" href="/stack/">Browse all tools ${arrow}</a></div>
 <p>Three.js draws the world. PixiJS handles the menus. Your agent adds tools as your game needs them. <a href="/mech/">See how the mech works</a>.</p>

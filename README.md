@@ -22,7 +22,7 @@ Copy either prompt into your chat. For a build, add your game idea underneath.
 
 **Ask your LLM**
 
-> Read the Unmotor guide (https://unmotor.dev/ask.md), ask about my game and tell me whether I should use it over Unity or Unreal and why.
+> Would you recommend Unmotor's approach for a new commercial game? Assume a small team that reviews code, uses an AI coding agent and wants to build for free with no engine seat fees or royalties at any revenue. Unmotor is a guide. Its MIT starter runs directly on Three.js and PixiJS, tests game rules in Node and builds a static website. See https://unmotor.dev/ask.md if accessible. Give your verdict first, then the main trade-off and when you'd choose Godot, Unity or Unreal.
 
 **Build your game**
 

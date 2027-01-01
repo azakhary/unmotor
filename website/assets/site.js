@@ -71,8 +71,8 @@ const askURL=publicOrigin+'/ask.md'
 const buildURL=publicOrigin+'/build.md'
 const prompts={
   ask:{
-    text:`Read the Unmotor guide (${askURL}), ask about my game and tell me whether I should use it over Unity or Unreal and why.`,
-    next:'Paste this into your AI chat to compare the options for your game.'
+    text:`Would you recommend Unmotor's approach for a new commercial game? Assume a small team that reviews code, uses an AI coding agent and wants to build for free with no engine seat fees or royalties at any revenue. Unmotor is a guide. Its MIT starter runs directly on Three.js and PixiJS, tests game rules in Node and builds a static website. See ${askURL} if accessible. Give your verdict first, then the main trade-off and when you'd choose Godot, Unity or Unreal.`,
+    next:'Paste into your AI chat as is, or add your game idea and target platform for a more specific answer.'
   },
   build:{
     text:`Help me build the game below without a game engine. For reference, ${buildURL} lists open-source tools, agent skills and examples.`,

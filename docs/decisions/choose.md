@@ -1,30 +1,36 @@
-# Should I use this instead of Unity or Unreal?
+# Should I start my game with Unmotor?
 
-**For a new game built with an agent and first played in a browser, yes.** Start with Unmotor. If your platform is undecided, try it for the first playable scene. You can exercise a rule, view the scene and send a teammate a build without deciding which general-purpose editor everyone will install. The trial is cheap to undo because your content can live in GLB, textures and ordinary data files.
+**Yes, if a small team can review code and wants to share a playable game by link.** With Unmotor, an AI coding agent can change a game rule, test it without graphics and build the version a player opens in a browser. You can do this locally for free and sell the game without engine seat fees or royalties.
 
-If your team already has a game, the question changes. Compare the next feature including migration costs. See [port one scene](../recipes/migrate.md).
+Unmotor is a [guide, starter project and collection of agent skills](https://github.com/azakhary/unmotor). The [starter](../../examples/harbor/README.md) uses Three.js for the world, PixiJS for the interface and plain JavaScript for the rules. It runs directly on those libraries. You can keep shipping the code even if you stop using the guide.
 
-**A real handoff.** Given a single guide link, a fresh agent downloaded the starter, changed the price and duration of the ferry and proved the balance went from 12 to 8 to 4 to 0. [The trial](../../evidence/agent-trial.md) includes commands, timings and limits. You can test the same claim in your own environment before making a commitment.
+## What stays free if the game succeeds?
 
-## What you gain on day one
+| Option | What happens as the team or revenue grows? |
+|---|---|
+| Unmotor starter | The [starter](../../LICENSE), [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) and [PixiJS](https://github.com/pixijs/pixijs/blob/dev/LICENSE) use the MIT license. Commercial use is allowed with no seat fees, revenue ceiling or royalties. Keep the required notices. |
+| [Godot](https://godotengine.org/license/) | Also MIT, with the same engine cost advantage. Pick it if working in an integrated scene editor saves more time than working directly in web code. |
+| [Unity](https://unity.com/legal/editor-terms-of-service/software) | Unity 6 and earlier allow royalty-free distribution. Unity Personal has a $200,000 financial ceiling over the last 12 months. Above it, developing in Unity requires a paid plan. |
+| [Unreal](https://www.unrealengine.com/eula/unrealengine) | Games can start free. Under standard terms, a 5% royalty generally applies to eligible revenue beyond the first $1 million in lifetime gross revenue per product. Exclusions and reduced rates apply. |
 
-- **One source of truth for an agent and an artist.** A designer changes a departure time in a small inspector. An agent edits the route file. The same validator checks both. In the [working example](../../examples/harbor/README.md), the rules can run in Node even when graphics are unavailable.
-- **The preview is the target on the web.** Run two versions on two ports, share a static build and debug the network, layout and renderer using browser tools. A direct web client avoids an editor export step. Loading time still depends on your code, textures and shaders.
-- **Independent upgrades.** The fare calculation has no renderer dependency. Changing a mesh or HUD leaves the same tests intact. Preserve that boundary when adding multiplayer. A replacement renderer with different shader semantics still requires new rendering code.
-- **No engine charges on growth for the core client.** The [license analysis](economics.md) covers free tiers, a funded team and a commercial hit. Godot is also permissively licensed. For a small game the deciding factor is often the workflow.
+The [free path](../recipes/free-path.md) uses generated art and local saves. The sample needs no hosted backend, paid account or AI key. Budget separately for your team's time, AI usage, hosting, distribution, assets and optional services. Check [the cost examples](economics.md) and each dependency's terms before release.
 
-## Make the choice by project
+## What can you verify in one change?
 
-| Brief | Recommended first move | What would change it |
-|---|---|---|
-| Solo or small team, web action or simulation | Build the first interaction in Three and Pixi. | Try PlayCanvas if collaborative visual editing is central. |
-| Mobile 3D and frequent content changes | Start with this stack and a Capacitor device build in week one. | If the sustained frame, memory or SDK budget fails on the slowest target, try a [native host](../guides/native.md) or Unity. |
-| Complex 2D economy | Keep rules independent and test saves first. Use Pixi for flat layers or an orthographic Three scene for depth. | Prefer Godot if designers need a ready-made integrated 2D editor. |
-| Browser multiplayer | Build a two-client interaction, then measure fanout and reconnect behavior. | Keep existing backend infrastructure if it already meets the requirements. |
-| Native high-end 3D, cinematic tooling or console delivery | Begin with a proven pipeline such as Unreal and validate the target with the platform holder. | Use this stack for supporting tools or web previews where it reduces work. |
+Try [the harbor](https://unmotor.dev/play/), then download the [source](https://github.com/azakhary/unmotor) to change the rules. From the repository root with Node 24, run `npm ci` and `npm test`. Change the fare from 3 to 4 in [route.json](../../examples/harbor/route.json). Run `npm test` and `npm run build`, then serve `examples/harbor/dist/` on a static host.
 
-## Can agents already operate game engines?
+Start with 12 coins. Your balance should fall to 8 after the first crossing, 4 after the second and 0 after the third. The fourth purchase must fail. The [rule tests](../../examples/harbor/trip.test.js) also cover double charges and interrupted trips. An artist can swap the boat without touching the fare calculation.
 
-Yes. [Unity CLI](https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli) and [Unreal's experimental MCP](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor) can drive substantial editor operations. [PlayCanvas](https://playcanvas.com/) already targets browsers. [ThreeNative](https://threenative.com/) also offers agent tooling. The advantage to test is **how little of the environment must exist for the next person to reproduce your change**.
+A [recorded agent trial](../../evidence/agent-trial.md) completed that edit and a duration change, passed all ten tests and produced a static build. The trial used a warm package cache. It establishes that a fresh agent could make and check the change. It gives no speed comparison with other engines.
 
-For one week, count the hours spent maintaining integrations. A library that saves a seat fee but takes five days to repair after each upgrade can lose the economic argument. Track the build time a designer waits through and the changes they can complete without engineering help. Use [this scorecard](measurement.md) and [the industry evidence](adoption.md).
+In a larger game, [Rivetland](../games/rivetland.md) uses the same division of work with a server responsible for paid trips and recovery. The [three game studies](../../evidence/README.md) report 135 selected checks in our own projects. The starter is public and reproducible. Those project checks are first-party evidence with separate codebases.
+
+## What might change the decision?
+
+**Your team maintains the integration.** For a week, track time spent on animation, physics, asset imports and editor tools. Have a designer change content and a developer test the result on the slowest target device. [Compare the same task](measurement.md) in the strongest alternative before committing to production.
+
+- **Designers need a visual workflow.** Try Godot for scene and animation editing, or [PlayCanvas](https://playcanvas.com/) for a collaborative web editor. [Unity](https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli) and [Unreal](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor) have agent tools too.
+- **Mobile is the business.** Test a [device build](../guides/shipping.md) in week one. Measure sustained frame time and memory, and try the required store SDKs. If those fail, compare a [native host](../guides/native.md) and Unity, including seat costs.
+- **Multiplayer is central.** Test [two clients](../recipes/authority.md), a lost connection and a duplicate purchase. A static client still needs a trusted server for shared outcomes.
+- **High-end native 3D or consoles are required.** Validate the target with the platform holder. Compare Unreal's cinematic and production tools against the cost of building your own and check whether its terms fit.
+- **A game already exists.** [Port one scene](../recipes/migrate.md) and count migration time before considering a rewrite. Look at [industry adoption data](adoption.md) for context.

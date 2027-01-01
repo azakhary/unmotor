@@ -23,9 +23,19 @@ for(const page of pages){
     assert(existsSync(path.join(root,file,file.endsWith('/')?'index.html':'')),page+' links to '+file)
   }
 }
+// README readers and visitors should ask the same question, even without link access.
+const question=read('source/README.md').match(/\*\*Ask your LLM\*\*\n+> (.+)/)?.[1]
+assert(question?.includes('https://unmotor.dev/ask.md'),'README needs the public Ask prompt')
+const siteQuestion=read('assets/site.js').match(/ask:\s*\{\s*text:`([^`]+)`/)?.[1]
+assert.equal(siteQuestion?.replace('${askURL}','https://unmotor.dev/ask.md'),question,'Ask prompt differs from README')
 for(const file of ['ask.md','build.md']){
   const links=Array.from(read(file).matchAll(/\]\(([^)]+)\)/g),m=>new URL(m[1],'https://example.org').pathname)
   assert(links.includes('/llms.txt'),file+' needs a link to the guide index')
+  if(file==='ask.md'){
+    for(const target of ['/source/LICENSE','/source/examples/harbor/trip.test.js','/source/evidence/agent-trial.md']){
+      assert(links.includes(target) && existsSync(path.join(root,target)),'Missing Ask evidence: '+target)
+    }
+  }
   if(file==='build.md'){
     assert(links.includes('/source/docs/guides/skill-map.md'),'build.md needs a link to the skill map')
   }

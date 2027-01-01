@@ -36,7 +36,7 @@ To reproduce the production server locally, run `docker build --build-arg SITE_O
 
 ## Copying prompts
 
-**Ask your LLM** copies a question linking to `/ask.md`. **Build your game** shares the resource catalog at `/build.md` as context for a game idea. The two Markdown files come from [the comparison](../docs/decisions/choose.md) and [the catalog](../docs/build.md). Each page also advertises a more detailed topic guide in its HTML.
+**Ask your LLM** copies a self-contained question about starting a commercial game without engine seat fees or royalties. Keep the team assumptions and the starter description in the prompt so it also works when a chat cannot fetch `/ask.md`. Keep the prompt in the root README in sync with the button. **Build your game** shares the resource catalog at `/build.md` as context for a game idea. The two Markdown files come from [the comparison](../docs/decisions/choose.md) and [the catalog](../docs/build.md). Each page also advertises a more detailed topic guide in its HTML.
 
 Local previews point to the published guides at [unmotor.dev](https://unmotor.dev/). If clipboard access fails, the dialog selects the prompt for manual copying. Nothing is sent to a model by the website.
 

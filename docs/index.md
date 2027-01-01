@@ -6,7 +6,7 @@ Choose a guide for your game or explore a working example.
 
 - [Tools and skills for building games without an engine](../docs/build.md)
 - [Rivetland • Mega Skills](../skills/README.md)
-- [Should I use this instead of Unity or Unreal?](../docs/decisions/choose.md)
+- [Should I start my game with Unmotor?](../docs/decisions/choose.md)
 - [The stack directory](../docs/tools.md)
 - [Recommended models and benchmarks](../docs/benchmarks.md)
 - [Why the stack works](../docs/decisions/engineless.md)

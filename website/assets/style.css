@@ -270,7 +270,7 @@ input:not([type=radio],[type=range],[type=checkbox]),textarea{width:100%;min-wid
 ::placeholder{color:var(--soft);opacity:1}
 textarea{display:block;resize:vertical}
 #find{flex:0 1 420px;min-height:50px}
-#question{field-sizing:content;min-height:6em;max-height:39dvh;overflow-wrap:anywhere;resize:none;border:1px solid var(--line);border-radius:0;background:var(--foam)}
+#question{field-sizing:content;min-height:6em;max-height:min(56dvh,92dvh - 18rem);overflow-wrap:anywhere;resize:none;border:1px solid var(--line);border-radius:0;background:var(--foam)}
 #copy{width:100%;margin-top:16px}
 
 @media(max-width:1150px){
