@@ -138,7 +138,9 @@ const artboard=`<figure class="model" id="model" aria-label="Interactive mech as
 <canvas id="mech" aria-label="Animated 3D mech with a pilot under glass and a plasma arc at the elbow. Use the Assemble slider to separate and reconnect its parts."></canvas>
 <svg class="annotations" viewBox="0 0 100 100" aria-hidden="true">
 ${labels.map(([key,,,,x,y,u,v])=>`<g data-point="${key}"><path d="M${x} ${y} H${x+(x<50?4:-4)} L${u} ${v}"/><circle cx="${u}" cy="${v}" r=".52"/></g>`).join('')}
+<g data-point="backend"><path d="M52 82 V70 L49 59"/><circle cx="49" cy="59" r=".52"/></g>
 </svg>
+<a class="callout backend" data-tool="backend" href="/stack/multiplayer/"><strong>Backend</strong><span>Node.js<br>SpacetimeDB</span></a>
 ${labels.map(([key,tool,task,topic,x,y,,,part])=>`<a class="callout ${x<50?'left':'right'}" data-tool="${key}" href="/stack/${topic}/" style="${x<50?'right:'+ (100-x):'left:'+x}%;top:${y}%"><strong>${tool}</strong><span>${task}</span><span class="part">${part}</span></a>`).join('')}
 </div>
 <figcaption class="control" hidden><button type="button" id="motion" aria-label="Pause animation" title="Pause animation">${icon('pause')}${icon('play')}</button>

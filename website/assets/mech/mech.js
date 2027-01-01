@@ -456,6 +456,7 @@ export function mountMech(canvas, onTarget) {
     intake: [R.podR, localPoint('podR', [1184, 344, -35])],
     armor: [R.pauL, localPoint('pauL', [564, 492, 90])],
     sparks: [sparks.group, new THREE.Vector3(30, 64, 0)],
+    backend: [R.pelvis, localPoint('pelvis', [940, 1152, 145])],
     joint: [R.thL, localPoint('thL', [709, 1240, 148])],
   };
   const pins = Object.entries(targets), target = new THREE.Vector3();

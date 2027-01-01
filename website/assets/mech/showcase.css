@@ -37,3 +37,11 @@
   .diagram .callout {font-size:12px;gap:2px}
   .annotations circle {r:.68px}
 }
+
+.diagram .callout.backend {
+  top:82%;left:52%;transform:translateX(-50%);text-align:center;
+}
+.callout.backend span {display:block;line-height:1.25}
+@container (max-width:520px) {
+  .diagram .callout.backend {gap:1px;min-height:0}
+}

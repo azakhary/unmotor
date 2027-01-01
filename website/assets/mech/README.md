@@ -8,6 +8,7 @@ A small project can have its own editor. On this page that editor has one contro
 - **Blender** and **Sculta** are two ways to model pieces like the shoulder plate and knee joint. The geometry in this demo is generated in [JavaScript](mech-parts.js).
 - **Three.js** draws the mech and moves each joint. The website tracks the projected position of the parts so the callouts move with them.
 - **NixieFX** supplies the [glow](nixie/effects/coupler-bloom.json) and [sparks](nixie/effects/coupler-sparks.json) at the elbow. Open [the project](nixie/vfx-editor.prj) with both files in its effects folder. The [Three.js integration](sparks.js) adds branching plasma ribbons and synchronizes the whole discharge with the forearm.
+- **Backend** points to the pelvis. Node.js and SpacetimeDB are options for a multiplayer game. This demo runs entirely in the browser.
 
 ## Run the model locally
 
