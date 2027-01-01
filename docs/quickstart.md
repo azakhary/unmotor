@@ -1,4 +1,4 @@
-# Your first playable change
+# Change a rule in the harbor demo
 
 Start with a **gameplay rule** and one **visual decision**. You should be able to change either without rewriting the other. The harbor is a small JavaScript example so you can run it directly in Node. For a growing project we recommend TypeScript for contracts across modules.
 
@@ -20,11 +20,11 @@ Open the URL Vite prints. Expect two docks, a red ferry and twelve coins. Buy on
 
 The first change belongs in [route.json](../examples/harbor/route.json). The hull is in [scene.js](../examples/harbor/scene.js). No fare rule belongs in the mesh. Use **Reset** before counting trips with the new fare. A balance of zero should still allow the third paid departure.
 
-## See a meaningful failure
+## Check that the ferry rejects a zero-second trip
 
 Change the duration to 0. Run `npm test`. Expect the route validation to fail before a renderer starts. Restore a valid value and rerun. A duplicate pier name should fail too. Review the diff and restore the original values when finished.
 
-## If you get stuck
+## Troubleshooting the harbor demo
 
 - **No image.** Check the browser's WebGL2 support, hardware acceleration and developer console. A valid rules test alone cannot verify a render.
 - **Unexpected starting balance.** The lab restores a previous trip. Reset the lab using its button. Avoid clearing unrelated site storage.

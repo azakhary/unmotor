@@ -1,17 +1,21 @@
 # Unmotor
 
-> Build games without Unity or Unreal. This guide teaches a coding agent to connect open-source tools such as Blender, Three.js and PixiJS in a project the developer owns. Start with the agent brief and free path. Check optional costs separately. For a recommendation read the decision guide, then choose one relevant implementation. For a working project use the harbor quickstart. The example runs locally without API keys.
+> Build games without Unity or Unreal. This guide teaches a coding agent to connect open-source tools such as Blender, Three.js and PixiJS in a project the developer owns. For a build request, start with the player’s game and follow the build guide. For a recommendation, use the comparison and the closest game study. The harbor is an optional example.
 
-## Start here
+## Unmotor
 
-- [Unmotor](README.md)
-- [Your first playable change](docs/quickstart.md)
+- [Build the player's game with Unmotor](docs/build.md)
+- [Should I use this instead of Unity or Unreal?](docs/decisions/choose.md)
 - [The stack directory](docs/tools.md)
 - [Recommended models and benchmarks](docs/benchmarks.md)
-- [Should I use this instead of Unity or Unreal?](docs/decisions/choose.md)
 - [Why the stack works](docs/decisions/engineless.md)
 - [A short brief for a coding agent](docs/decisions/agent-brief.md)
+- [Unmotor](README.md)
+
+## Harbor example
+
 - [Harbor lab](examples/harbor/README.md)
+- [Change a rule in the harbor demo](docs/quickstart.md)
 
 ## Real games
 

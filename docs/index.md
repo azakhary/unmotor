@@ -1,17 +1,21 @@
 # Documentation
 
-Choose a job below. For your first edit, start with the harbor. For a technology decision, start with the comparison and the project closest to yours.
+Choose a guide for your game or explore a working example.
 
-## Start here
+## Unmotor
 
-- [Unmotor](../README.md)
-- [Your first playable change](../docs/quickstart.md)
+- [Build the player's game with Unmotor](../docs/build.md)
+- [Should I use this instead of Unity or Unreal?](../docs/decisions/choose.md)
 - [The stack directory](../docs/tools.md)
 - [Recommended models and benchmarks](../docs/benchmarks.md)
-- [Should I use this instead of Unity or Unreal?](../docs/decisions/choose.md)
 - [Why the stack works](../docs/decisions/engineless.md)
 - [A short brief for a coding agent](../docs/decisions/agent-brief.md)
+- [Unmotor](../README.md)
+
+## Harbor example
+
 - [Harbor lab](../examples/harbor/README.md)
+- [Change a rule in the harbor demo](../docs/quickstart.md)
 
 ## Real games
 

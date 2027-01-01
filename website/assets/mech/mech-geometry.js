@@ -5,7 +5,7 @@ import * as THREE from 'three';
 
 export const PLATE = 1932;
 export const S = 1000 / PLATE;
-export const MAT = { ivory: 0, graphite: 1, red: 2, brass: 3, glass: 4, leather: 5 };
+export const MAT = { ivory: 0, graphite: 1, red: 2, brass: 3, glass: 4, leather: 5, vent: 6 };
 export const toWorld = (p) => [(p[0] - PLATE / 2) * S, (PLATE / 2 - p[1]) * S, (p[2] || 0) * S];
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

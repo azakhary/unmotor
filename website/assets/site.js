@@ -17,56 +17,49 @@ document.addEventListener('keydown',e=>{
   menu.focus()
 })
 
-// Each page has its own Markdown brief, with links into the complete guide.
-const guideURL=new URL(document.body.dataset.brief,location.href).href
-const intro='Use this Unmotor guide to answer my question.\n'+guideURL
-question.value=intro+'\n\n'+question.value
+// One click copies one sentence. Local previews use the public guides so the
+// recipient never needs access to the developer's machine.
 const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
-const include=$('#include'), notice=$('#notice'), manual=$('#manual'), copy=$('#copy')
-$('#local').hidden=!local
-let guide
-function loadGuide(){
-  return guide??=fetch(guideURL).then(r=>{
-    if(!r.ok)throw Error()
-    return r.text()
-  }).catch(()=>{guide=undefined;return ''})
+const raw='https://raw.githubusercontent.com/azakhary/unmotor/main/docs/'
+const askURL=local?raw+'decisions/choose.md':location.origin+'/ask.md'
+const buildURL=local?raw+'build.md':location.origin+'/build.md'
+const prompts={
+  ask:{
+    text:`Read the Unmotor guide (${askURL}), ask about my game and tell me whether I should use it over Unity or Unreal and why.`,
+    next:'Paste this into your AI chat to compare the options for your game.'
+  },
+  build:{
+    text:`Use Unmotor (${buildURL}) to pick the tools, install any skills you need and build a playable version of the game I describe below.`,
+    next:'Paste this into your coding agent, then add your game idea on the next line.'
+  }
 }
-function resetCopy(){
-  notice.textContent=''
-  manual.hidden=true
+const heading=$('#asktitle'),next=$('#next'),copy=$('#copy')
+async function copyPrompt(){
+  heading.textContent='Copying prompt…'
+  try{
+    await navigator.clipboard.writeText(question.value)
+    heading.textContent='Prompt copied'
+    copy.querySelector('span').textContent='Copy again'
+  }catch{
+    heading.textContent='Copy this prompt'
+    copy.querySelector('span').textContent='Copy prompt'
+    question.focus()
+    question.select()
+  }
 }
-question.oninput=include.onchange=resetCopy
-document.querySelectorAll('[data-ask]').forEach(btn=>btn.onclick=()=>{
-  setMenu(false)
-  resetCopy()
-  if(local && include.checked)loadGuide()
-  dialog.showModal()
+document.querySelectorAll('[data-prompt]').forEach(button=>{
+  button.onclick=()=>{
+    const prompt=prompts[button.dataset.prompt]
+    setMenu(false)
+    question.value=prompt.text
+    next.textContent=prompt.next
+    dialog.showModal()
+    copyPrompt()
+  }
 })
 $('#close').onclick=()=>dialog.close()
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
-copy.onclick=async()=>{
-  resetCopy()
-  const text=question.value.trim()
-  let prompt=text.includes(guideURL)?text:intro+'\n\n'+text
-  if(local && include.checked){
-    const content=await loadGuide()
-    if(!content){
-      notice.textContent='Couldn’t load the guide text. Try again or uncheck the box to copy just the prompt and link.'
-      return
-    }
-    prompt+='\n\nThe guide is included below so you can read it without opening the local link.\n\n'+content
-  }
-  try{
-    await navigator.clipboard.writeText(prompt)
-    notice.textContent='Prompt copied. Paste it into your chat.'
-  }catch{
-    manual.value=prompt
-    manual.hidden=false
-    manual.focus()
-    manual.select()
-    notice.textContent='Clipboard access is blocked. Copy the selected prompt below.'
-  }
-}
+copy.onclick=copyPrompt
 
 // Documentation search
 const filter=$('#find')

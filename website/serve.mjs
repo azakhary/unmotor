@@ -13,7 +13,7 @@ createServer(async(req,res)=>{
     if(!target.startsWith(root+path.sep))throw Error()
     const ext=path.extname(target).slice(1)
     let body=await readFile(target)
-    if(key.startsWith('/ask/')||key==='/llms.txt'||key==='/llms-full.txt')body=Buffer.from(body.toString().replaceAll('](/','](http://'+host+'/'))
+    if(key.startsWith('/ask/')||key==='/build.md'||key==='/ask.md'||key==='/llms.txt'||key==='/llms-full.txt')body=Buffer.from(body.toString().replaceAll('](/','](http://'+host+'/'))
     const mime=types[ext]||(key.endsWith('/LICENSE')?'text/plain':'application/octet-stream')
     res.writeHead(200,{'Content-Type':mime+(mime.startsWith('text/')?'; charset=utf-8':''),'Content-Length':body.length,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'})
     res.end(body)

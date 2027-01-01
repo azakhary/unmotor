@@ -1,6 +1,6 @@
 # Build without paid services
 
-Use the local [quickstart](../quickstart.md). The harbor uses generated geometry, local storage, system text and two browser graphics libraries. After dependencies are installed it has no model, account or hosted backend requirement. Keep the lockfile and retain third-party notices when distributing software.
+Use generated geometry, local storage, system text and browser graphics libraries to make the first scene of your game. The [harbor demo](../quickstart.md) is one example. After dependencies are installed it has no model, account or hosted backend requirement. Keep the lockfile and retain third-party notices when distributing software.
 
 ## What to reach for next
 

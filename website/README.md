@@ -34,8 +34,10 @@ To reproduce the production server locally, run `docker build --build-arg SITE_O
 - Change the homepage and page templates in [build.mjs](build.mjs), short explanations in [topics.mjs](topics.mjs) and styling in [assets/style.css](assets/style.css).
 - [The mech guide](assets/mech/README.md) covers the slider, rig and projected paint. Drag from one end to the other, then return to the same middle position. The pose should match. Play resumes the loop. The source archive and standalone mech archive include license notices.
 
-## Ask your LLM
+## Copying prompts
 
-The copy button includes the editable question and current page’s Markdown guide URL. On localhost it includes the guide text by default so hosted chats can read it. The browser never sends a message to another service.
+**Ask your LLM** copies a question linking to `/ask.md`. **Build your game** copies a request linking to `/build.md`. Paste the latter into a coding agent and describe your game underneath. These two guides come from [the comparison](../docs/decisions/choose.md) and [the build guide](../docs/build.md). Each page also advertises a more detailed topic guide in its HTML.
+
+Local previews point to the published GitHub guides. If clipboard access fails, the dialog selects the sentence for manual copying. Nothing is sent to a model by the website.
 
 The fare experiment uses the harbor’s own rules with temporary state. The default fare in the downloadable project remains unchanged. Game capture rights and third-party notices are described in [NOTICE.txt](../NOTICE.txt).

@@ -2,7 +2,7 @@
 
 **The game dev stack for the engineless era.** Build a browser game without Unity or Unreal. This guide teaches your coding agent to connect free, open-source tools in your own project.
 
-> **[Start here with your coding agent → Rivetland Mega Skills](https://github.com/azakhary/mmorpg-mega-skillbox)**
+> **[Rivetland Mega Skills for your coding agent](https://github.com/azakhary/mmorpg-mega-skillbox)**
 >
 > Give your agent this collection of 27 game development skills. Ask it to pick the skill for your next task, whether that’s building a city, animating a character or tracking down a slow frame. Each skill points to worked examples and related tasks.
 
@@ -14,37 +14,23 @@ Anyone can propose a tool or challenge a recommendation with a reproducible exam
 
 See how we use these pieces in [Rivetland](docs/games/rivetland.md), [Everybody Through](docs/games/everybody-through.md) and [Repopulation](docs/games/repopulation.md).
 
-[Browse all tools](docs/tools.md) · [Recommended models and benchmarks](docs/benchmarks.md) · [Recommend a tool](CONTRIBUTING.md) · [Why engineless?](docs/decisions/engineless.md) · [Start here](docs/quickstart.md) · [Choose a stack](docs/decisions/choose.md) · [Documentation](docs/index.md) · [Agent reading guide](llms.txt) · [Evidence](evidence/README.md)
+[Browse all tools](docs/tools.md) · [Recommended models and benchmarks](docs/benchmarks.md) · [Recommend a tool](CONTRIBUTING.md) · [Why engineless?](docs/decisions/engineless.md) · [Choose a stack](docs/decisions/choose.md) · [Documentation](docs/index.md) · [Agent reading guide](llms.txt) · [Evidence](evidence/README.md)
 
-## Run the website
+## Give your agent a prompt
 
-The [website source](https://github.com/azakhary/unmotor/tree/main/website), game and guides live together. Use Node 24, npm and the `zip` command. From the repository root run
+Copy one sentence into your chat. For a build, add your game idea underneath.
 
-```sh
-npm ci
-npm --prefix website ci
-npm run site
-```
+**Ask your LLM**
 
-Open [the local preview](http://127.0.0.1:4178/). Drag **Assemble** to take apart the Three.js mech. Open **The stack** to browse the tools or **Models** to see the benchmark briefs. [Website instructions](https://github.com/azakhary/unmotor/blob/main/website/README.md) cover static builds and directory edits.
+> Read the Unmotor guide (https://raw.githubusercontent.com/azakhary/unmotor/main/docs/decisions/choose.md), ask about my game and tell me whether I should use it over Unity or Unreal and why.
 
-## Try a change
+**Build your game**
 
-Use Node 24 and npm. From the repository root, run the following.
+> Use Unmotor (https://raw.githubusercontent.com/azakhary/unmotor/main/docs/build.md) to pick the tools, install any skills you need and build a playable version of the game I describe below.
 
-```sh
-npm ci
-npm test
-npm run dev
-```
+For example, “I’m a tiny dragon delivering mail between moving airships. I want to steer with one thumb and land on deck before the ship disappears into a cloud.”
 
-Open the address Vite prints. Buy a ticket, sail to the opposite pier and swap the boat. Change the crossing time in [route.json](examples/harbor/route.json). Run the checks again. The [tiny harbor](examples/harbor/README.md) uses Three.js and PixiJS and works without a model account, database or editor. Its local trip rules illustrate a small piece of Rivetland's design. The MMO runs an authoritative server.
-
-[See the single-link agent trial](evidence/agent-trial.md) for an independent edit and its exact checks.
-
-## No coding experience?
-
-Try [Beat the tide](docs/recipes/first-game.md). Change the countdown and judge the result by playing both versions. You can start with a visual check and keep the original project intact.
+Developers can [run the website](https://github.com/azakhary/unmotor/blob/main/website/README.md), [edit the harbor demo](docs/quickstart.md) or [review a recorded agent session](evidence/agent-trial.md).
 
 ## What belongs in the stack?
 

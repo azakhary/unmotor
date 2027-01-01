@@ -15,7 +15,7 @@ Timing started after the agent read the guide. This is a single demonstration of
 
 ## Repeat the exercise
 
-Give a new agent the link from **Ask your LLM** and the following brief.
+Give a new agent the [source repository](https://github.com/azakhary/unmotor) and the following brief.
 
 > Download the source archive to a new working directory. Test the sample unchanged. Set the fare to four and the duration to two seconds. Show three successful crossings from twelve coins and a refused fourth purchase. Report your environment and what you could not check.
 

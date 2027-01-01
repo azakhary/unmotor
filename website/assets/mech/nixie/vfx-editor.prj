@@ -1,0 +1,16 @@
+{
+  "app": "vfx-editor",
+  "kind": "project",
+  "version": 2,
+  "id": "unmotor-coupler",
+  "name": "Unmotor Elbow",
+  "settings": {
+    "effectDataPath": "effects",
+    "outputPath": "out/vfx",
+    "assetRootPath": "assets",
+    "allowExternalOutput": false,
+    "lastEffectFile": "coupler-sparks.json"
+  },
+  "updatedAt": "2027-01-01T11:49:09.173Z",
+  "createdAt": "2027-01-01T11:49:09.173Z"
+}

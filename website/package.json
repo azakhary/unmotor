@@ -12,8 +12,11 @@
     "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
     "@fontsource-variable/space-grotesk": "^6.0.2",
     "@fontsource/anton": "^6.0.2",
+    "esbuild": "0.28.2",
     "lucide-static": "^1.98.0",
-    "markdown-it": "^15.3.0"
+    "markdown-it": "^15.3.0",
+    "nixie-fx": "0.1.28",
+    "three": "0.187.0"
   },
   "license": "MIT",
   "repository": {

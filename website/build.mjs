@@ -1,3 +1,4 @@
+import {build} from 'esbuild'
 import {renderBenchmarks} from './benchmarks.mjs'
 import {renderDirectory} from './directory.mjs'
 import fs from 'node:fs'
@@ -27,10 +28,21 @@ const files=fs.globSync([
   '.github/pull_request_template.md','.github/workflows/*.yml','package.json','package-lock.json',
   'docs/**/*.md','evidence/*.{txt,md}','examples/harbor/*.{md,js,json,html}','tools/*.{mjs,js}',
   'website/{.gitignore,README.md,package.json,package-lock.json,selected-tools.txt}',
-  'website/*.mjs','website/assets/**/*.{js,css,svg,webp,md}'
+  'website/*.mjs','website/assets/**/*.{js,css,svg,webp,md}',
+  'website/assets/mech/nixie/**/*.{json,prj}'
 ],{cwd:root}).filter(f=>fs.lstatSync(path.join(root,f)).isFile()).sort()
 fs.rmSync(dist,{recursive:true,force:true})
 fs.cpSync('assets',dist+'/assets',{recursive:true})
+// The standalone ZIP and website share one Three.js module via their import maps.
+// Bundle Nixie and any Three add-ons, keeping only the bare renderer import external.
+await build({
+  entryPoints:['assets/mech/sparks.js'],bundle:true,minify:true,format:'esm',
+  outfile:dist+'/assets/mech/sparks.js',
+  plugins:[{name:'shared-three',setup(builder){
+    builder.onResolve({filter:/^three$/},()=>({path:'three',external:true}))
+  }}]
+})
+fs.copyFileSync('node_modules/nixie-fx/LICENSE',dist+'/assets/mech/nixie-fx-license.txt')
 for(const [name,src] of Object.entries({body:'-variable/plus-jakarta-sans',display:'/anton'})){
   const base='node_modules/@fontsource'+src
   const font=fs.readdirSync(base+'/files').find(v=>/-latin-(wght|400)-normal.woff2$/.test(v))
@@ -52,33 +64,40 @@ execFileSync('zip',['-q',path.resolve(dist,'unmotor.zip'),...files],{cwd:root})
 for(const f of files)if(!f.startsWith('website/'))save('source/'+f,fs.readFileSync(root+'/'+f))
 const clean=(text,f,html=false)=>text.replace(/\]\((?!http|#)([^)]+)\)/g,(_,ref)=>{
   const file=path.normalize(path.join(path.dirname(f),ref))
+  if(file==='llms.txt')return ']('+(html?'':origin)+'/llms.txt)'
   return ']('+(html?'':origin)+(file.endsWith('.md')?html?url(slug(file)):'/source/'+file:'/source/'+file)+')'
 })
 const download='[Download the source ZIP]('+origin+'/unmotor.zip) · [Play the harbor]('+origin+'/play/)'
 const rawDoc=id=>clean(docs[id],meta[id].f).replace('Download the source and extract it.', '[Download the source ZIP]('+origin+'/unmotor.zip) and extract it.')
-const primary=['overview','choose','first-game','evidence','agent-trial']
+const primary=['build','choose','skill-map','overview','evidence']
 const pack=ids=>[...new Set(ids)].map(rawDoc).join('\n\n---\n\n')
 save('llms-full.txt',pack([...primary,...Object.keys(docs)]))
 save('llms.txt',clean(read(root+'/llms.txt'),'llms.txt')+'\n[Full guide]('+origin+'/llms-full.txt)\n')
 const groups=read(root+'/llms.txt').split('\n## ').slice(1).map(s=>[s.split('\n')[0],[...s.matchAll(/\]\(([^)]+)\)/g)].map(m=>slug(m[1]))])
 
 const logo='<a class="brand" href="/" aria-label="Unmotor home">Unmotor</a>'
-const buildGame='<a class="btn primary" href="/docs/quickstart/">Build your next game with the stack '+arrow+'</a>'
-const ask='<button type="button" class="btn ask" data-ask>Ask your LLM</button>'
-function page(route,title,body,ids,question){
+// Two small entry points for chats. Keep the longer topic guides discoverable via rel=alternate.
+for(const [mode,id] of [['build','build'],['ask','choose']]){
+  save(mode+'.md',rawDoc(id)+'\n\n[All Unmotor guides]('+origin+'/llms.txt) · [Full text]('+origin+'/llms-full.txt)\n')
+}
+const promptButton=(mode,label,style)=>`<button type="button" class="btn ${style}" data-prompt="${mode}" title="Copy prompt" aria-haspopup="dialog">${icon('copy')}${label}</button>`
+const buildGame=promptButton('build','Build your game','primary')
+const ask=promptButton('ask','Ask your LLM','ask')
+const prompts=`<div class="prompt-pair">${buildGame}${ask}</div>`
+function page(route,title,body,ids){
   const brief='/ask/'+(route.slice(1,-1).replaceAll('/','-')||'start')+'.md'
   const tabTitle=route==='/'?'Unmotor · The game dev stack for the engineless era':title+' · Unmotor'
   save(brief,'# '+title+'\n\n'+download+(route==='/'||route==='/mech/'||route==='/stack/runtime/'?' · [Study the homepage mech]('+origin+'/assets/mech/README.md) · [Download the standalone mech]('+origin+'/mech.zip)':'')+'\n\n[Browse the complete guide]('+origin+'/llms.txt) · [All chapters in one file]('+origin+'/llms-full.txt)\n\n'+pack([...ids,...primary]))
   save(route+'index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(tabTitle)}</title><link rel="icon" href="/assets/logo.svg"><meta name="theme-color" content="#f6f5f0"><link rel="preload" as="font" href="/assets/body.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css"><link rel="alternate" type="text/markdown" href="${brief}">${route==='/'?'<script type="importmap">{"imports":{"three":"/assets/three.module.js"}}</script><script type="module" src="/assets/viewer.js"></script>':''}<script defer src="/assets/site.js"></script></head>
-<body data-brief="${brief}"><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<nav id="nav" aria-label="Main"><a href="/stack/">The stack</a><a href="/benchmarks/">Models</a><a href="/games/">Games</a><a href="/compare/">Why engineless?</a><a href="/docs/">Docs</a></nav>${ask}<button type="button" aria-label="Menu" id="toggle" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div></header>
+<body data-brief="${brief}"><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar">${logo}<nav id="nav" aria-label="Main"><a href="/stack/">The stack</a><a href="/benchmarks/">Models</a><a href="/games/">Games</a><a href="/compare/">Why engineless?</a><a href="/stack/#contribute">Contribute</a></nav>${route==='/'?'<a class="project-link" href="https://github.com/azakhary/unmotor">GitHub '+icon('arrow-up-right')+'</a>':prompts}<button type="button" aria-label="Menu" id="toggle" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div></header>
 <main id="main" tabindex="-1">${body}</main>
 <footer><div class="wrap"><div class="bottom">${logo}<a href="https://github.com/azakhary/unmotor">GitHub</a><a href="/stack/">All tools</a><a href="/docs/">Documentation</a><a href="/play/">Play the harbor</a><a href="/llms.txt">llms.txt</a><a href="/unmotor.zip" download>Download the source</a></div><p><a href="/source/LICENSE">MIT license</a> · <a href="/NOTICE.txt">Notices</a> · The mech uses original AI-assisted artwork. Rivetland and Everybody Through images are development captures.</p></div></footer>
-<dialog id="handoff" aria-labelledby="asktitle"><section><button type="button" id="close" aria-label="Close">${icon('x')}</button><h2 id="asktitle">Ask your LLM</h2>
-<label for="question">Edit the prompt if you like, then copy it into your chat.</label>
-<textarea rows="7" id="question" aria-label="Prompt with guide link" spellcheck="false">${esc(question)}</textarea>
-<label id="local" hidden><input type="checkbox" id="include" checked>Include the guide text for chats that can’t open local links</label>
-<button type="button" id="copy" class="btn">${icon('copy')}Copy prompt</button>
-<p id="notice" role="status"></p><textarea hidden readonly id="manual" aria-label="Prompt to copy"></textarea>
+<dialog id="handoff" aria-labelledby="asktitle" aria-describedby="next"><section>
+<button type="button" id="close" aria-label="Close">${icon('x')}</button>
+<h2 id="asktitle" role="status"></h2>
+<p id="next"></p>
+<textarea id="question" aria-label="Prompt with guide link" rows="5" readonly spellcheck="false"></textarea>
+<button type="button" id="copy" class="btn">${icon('copy')}<span></span></button>
 </section></dialog>
 </body></html>`)
 }
@@ -104,28 +123,30 @@ const byId=Object.fromEntries(topics.map(t=>[t[0],t]))
 if(shelves.flatMap(s=>s[1]).sort().join()!==Object.keys(byId).sort().join())throw Error('Every topic needs one shelf')
 const folder=shelves.map(([name,ids])=>`<div class="shelf"><h3>${name}</h3><ul>${ids.map(id=>`<li><a href="/stack/${id}/"><b>${esc(byId[id][2])}</b><span>${esc(byId[id][3])}</span></a></li>`).join('')}</ul></div>`).join('')
 const otherGames=cases.slice(1).map(([id,name,type,text])=>`<a class="game" href="/docs/${id}/"><h3>${name}</h3><p>${type}. ${text}</p>${arrow}</a>`).join('')
-const baseQuestion='I want to make a game with a coding agent. Should I use Unmotor over Unity or Unreal? Explain the tradeoffs and give me a first playable step.'
-const demoQuestion='Download the source archive into a new working directory and run the harbor tests unchanged. In examples/harbor/route.json, change fare from 3 to 4 and crossingMs from 3600 to 2000. Starting with 12 coins, show me three successful crossings and a refused fourth purchase. Run the tests again. Report your environment and anything you could not check. Then ask me about my own game and suggest the first rule we should make testable.'
-const homeQuestion='How can I build my game without Unity or Unreal? Ask about my game and target devices first. Then show how to connect free, open-source tools, flag any costs and propose a first playable test.'
+// Label placement and non-WebGL targets are percentages of the poster.
+// Live targets follow projected bones in viewer.js.
+const labels=[
+  ['pilot', 'Humanoit', 'Create the pilot', 'characters', 29, 6, 45, 28, 'Pilot'],
+  ['intake', 'Three.js', 'Animate the engine', 'runtime', 72, 6, 60, 22, 'Engine'],
+  ['armor', 'Blender', 'Model the armor', 'worlds', 16, 25, 30, 28, 'Armor'],
+  ['sparks', 'NixieFX', 'Add sparks', 'effects', 85, 28, 76, 40, 'Sparks'],
+  ['joint', 'Sculta', 'Shape the joint', 'worlds', 20, 74, 37, 65, 'Knee joint']
+]
 const artboard=`<figure class="model" id="model" aria-label="Interactive mech assembly">
 <div class="diagram">
 <img id="poster" src="/assets/mech/poster.webp" alt="An ivory and red mech with a wireframe forearm and leg" width="1300" height="1300">
-<canvas id="mech" aria-label="Animated 3D mech. Use the Assemble slider to separate and reconnect its parts."></canvas>
-<svg class="leaders" viewBox="0 0 100 100" aria-hidden="true">
-  <g class="blender"><path d="M34 10 H38 L44 17"/><circle cx="44" cy="17" r=".37"/></g>
-  <g class="three"><path d="M90 29 H86 L79 36"/><circle cx="79" cy="36" r=".37"/></g>
-  <g class="fx"><path d="M22 76 H26 L32 69"/><circle cx="32" cy="69" r=".37"/></g>
+<canvas id="mech" aria-label="Animated 3D mech with a pilot and sparks at the elbow. Use the Assemble slider to separate and reconnect its parts."></canvas>
+<svg class="annotations" viewBox="0 0 100 100" aria-hidden="true">
+${labels.map(([key,,,,x,y,u,v])=>`<g data-point="${key}"><path d="M${x} ${y} H${x+(x<50?4:-4)} L${u} ${v}"/><circle cx="${u}" cy="${v}" r=".52"/></g>`).join('')}
 </svg>
-<a class="pin blender" href="/stack/worlds/" aria-label="Blender, world and model guide">Blender</a>
-<a class="pin three" href="/stack/runtime/" aria-label="Three.js, game runtime guide">Three.js</a>
-<a class="pin fx" href="/stack/effects/" aria-label="NixieFX, visual effects guide">NixieFX</a>
+${labels.map(([key,tool,task,topic,x,y,,,part])=>`<a class="callout ${x<50?'left':'right'}" data-tool="${key}" href="/stack/${topic}/" style="${x<50?'right:'+ (100-x):'left:'+x}%;top:${y}%"><strong>${tool}</strong><span>${task}</span><span class="part">${part}</span></a>`).join('')}
 </div>
 <figcaption class="control" hidden><button type="button" id="motion" aria-label="Pause animation" title="Pause animation">${icon('pause')}${icon('play')}</button>
 <label for="assembly">Assemble</label>
 <input type="range" id="assembly" min="0" max="1000" step="1" value="700" aria-valuetext="70% assembled">
 </figcaption></figure>`
 // Bundle the same rig, slider and materials for a local, dependency-free handoff.
-const standalone=artboard.replace(/<svg class="leaders"[\s\S]*?<\/a>\n<\/div>/,'</div>').replace('src="/assets/', 'src="./assets/')
+const standalone=artboard.replace(/<svg class="annotations"[\s\S]*?<\/div>/,'</div>').replace('src="/assets/', 'src="./assets/')
 save('index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Assemble the mech</title>
 <link rel="stylesheet" href="./assets/style.css">
@@ -136,23 +157,25 @@ execFileSync('zip',['-qr','mech.zip','index.html','LICENSE','NOTICE.txt',...['me
 const mechNotes=read('assets/mech/README.md').replace(/\]\(([^)]+)\)/g,(_,link)=>']('+path.posix.resolve('/assets/mech',link)+')')
 page('/mech/','How the homepage mech works',`<div class="wrap reading"><aside><a class="back" href="/">Home</a><h2>Mech assembly</h2><a href="/stack/runtime/">Three.js</a><a href="/stack/worlds/">Worlds and models</a></aside>
 <article><div class="meta"><a class="back" href="/">See it in motion</a><a href="/assets/mech/README.md">View as Markdown</a></div>
-${md.render(mechNotes)}<div class="actions"><a class="btn" href="/mech.zip" download>Download the mech ${arrow}</a>${ask}</div></article></div>`,['client','geometry'],'Download mech.zip from the guide, extract it into a fresh folder and serve it locally. Show me where to change the forearm timing. Keep the manual slider reversible and check the result from both directions.')
+${md.render(mechNotes)}<div class="actions"><a class="btn" href="/mech.zip" download>Download the mech ${arrow}</a>${ask}</div></article></div>`,['client','geometry'])
 page('/','Unmotor',`<section class="hero"><div class="pitch">
 <h1>The engineless<br>era.</h1>
 <p class="claim">Build games without Unity or Unreal.</p>
-<p>Give your AI agent this guide. It shows how to connect free, open-source tools into a game you own, with no engine fees or royalties.</p>
-<div class="actions">${buildGame}<a class="text" href="/stack/">Browse all tools</a></div>
+<p>Unmotor shows your AI how to build your game with free, open-source tools. You own the code and pay no engine royalties.</p>
+<div class="actions">${prompts}</div>
+<p class="copy-hint">Paste into your AI chat and add your game idea.</p>
 </div>${artboard}</section>
 <section class="wrap directory" id="stack"><div class="section-head"><h2>The stack</h2><a class="text" href="/stack/">Browse all tools ${arrow}</a></div>
-<p>Start with Three.js for the world and PixiJS for the interface. Add a tool when your game needs it. <a href="/stack/#contribute">Suggest a tool</a>.</p>
+<p>Three.js draws the world. PixiJS handles the menus. Your agent adds tools as your game needs them. <a href="/mech/">See how the mech works</a>.</p>
 <div class="sheet">${folder}</div><div class="budget"><a class="text" href="/docs/free-path/">Build without paid services</a><span>AI subscriptions, hosting and some optional tools can cost extra.</span></div></section>
-<section class="agent-intro"><div class="wrap"><h2>Teach your agent<br>how the parts fit.</h2><div><p>Try asking your agent to change when the mech’s forearm locks into place. It can trace the slider from the page to the Three.js rig, edit the timing and check that every joint still lines up.</p>
-<div class="actions">${ask}<a class="text" href="/benchmarks/">Recommended models</a><a class="text" href="/docs/agent-brief/">Read the agent brief</a><a class="text" href="/mech/">Study the mech code</a></div></div></div></section>
+<section class="agent-intro"><div class="wrap"><h2>What would you<br>like to play?</h2><div><p>“I’m a tiny dragon delivering mail between moving airships. Let me steer with one thumb and land on deck before the ship disappears into a cloud.”</p>
+<p>Start with an idea like that. Your agent can build the first landing. Play it, then tell it how the flight should feel.</p>
+<div class="actions">${prompts}</div></div></div></section>
 <section class="wrap work"><div class="section-head"><h2>Built with the stack</h2><a href="/games/" class="text">Game studies ${arrow}</a></div>
-<a class="featured" href="/docs/rivetland/"><img loading="lazy" src="/assets/rivetland-canal.webp" alt="Rivetland development capture of Goon City at night" width="1600" height="900"><div><h3>Rivetland</h3><p>A browser MMORPG with a Three.js world, a PixiJS interface and a SpacetimeDB server. See how the client and server agree on what happens when a player disconnects.</p><span class="text">Read the study ${arrow}</span></div></a>
+<a class="featured" href="/docs/rivetland/"><img loading="lazy" src="/assets/rivetland-canal.webp" alt="Rivetland development capture of Goon City at night" width="1600" height="900"><div><h3>Rivetland</h3><p>A browser MMORPG with a Three.js world, a PixiJS interface and a SpacetimeDB server. See what happens when you lose your connection mid-voyage.</p><span class="text">Read the study ${arrow}</span></div></a>
 <div class="others">${otherGames}</div></section>
-<section class="wrap verdict"><h2>Leaving Unity or Unreal?</h2><div><p>Find the tools that replace your current workflow. Try one level in the browser before moving the rest of your game.</p>
-<div class="actions"><a class="btn" href="/docs/migrate/">Migration guide ${arrow}</a><a class="text" href="/compare/">Compare approaches</a></div></div></section>`,['overview','agent-brief','benchmarks','free-path','client','geometry','interface','skill-map','first-game'],homeQuestion)
+<section class="wrap verdict"><h2>What do you build with?</h2><div><p>Found a better way to make a game? Share the tool and a small example. Anyone can propose a change to Unmotor on GitHub.</p>
+<div class="actions"><a class="btn" href="/stack/#contribute">Suggest a tool ${arrow}</a><a class="text" href="https://github.com/azakhary/unmotor/blob/main/CONTRIBUTING.md">How to contribute</a></div></div></section>`,['overview','build','agent-brief','benchmarks','free-path','client','geometry','interface','skill-map'])
 // Crop a detail from one of the site pictures into a 4:3 frame.
 function detail([file,zoom,x,y,caption]){
   const ratio=file.startsWith('mech/') ? 1 : file==='everybody' ? 1080/2340 : file.startsWith('rivetland') ? 16/9 : 4/3
@@ -162,47 +185,37 @@ function detail([file,zoom,x,y,caption]){
 }
 page('/benchmarks/',meta.benchmarks.title,
   renderBenchmarks({markdown:clean(docs.benchmarks,meta.benchmarks.f,true),md,icon,buildGame}),
-  ['benchmarks','measurement'],
-  'Which LLMs and image models does the stack recommend for my game? Explain which benchmark would help me choose. Treat N/A as untested and avoid inferring a winner from the order.')
+  ['benchmarks','measurement'])
 const directory=renderDirectory({
   markdown:docs.tools,selection:read('selected-tools.txt'),md,icon,buildGame,
   links:refs=>clean(refs,'docs/tools.md',true)
 })
-page('/stack/','The stack directory',directory,['tools','benchmarks','free-path','contributing','measurement'],
-  'Ask about the game I want to build. Pick the smallest set of open-source tools from this directory that will work for it. Link each project and explain what connects them. Separate tested examples from ideas to try, and flag any additional costs.')
+page('/stack/','The stack directory',directory,['tools','benchmarks','free-path','contributing','measurement'])
 topics.forEach(([id,picture,name,sub,q,answer,example,ids],n)=>{
   const before=topics[(n+topics.length-1)%topics.length],after=topics[(n+1)%topics.length]
-  page('/stack/'+id+'/',name,`<section class="topic"><div><a class="back" href="/stack/">The stack</a><h1>${q}</h1><p>${answer}</p><p class="tools"><span>We use</span> ${esc(sub)}</p></div>${detail(picture)}</section><section class="wrap reader"><div><h2>In practice</h2><p>${example}</p><div class="actions">${buildGame}${ask}</div></div><div><h2>Go deeper</h2>${linkList(ids)}</div></section><nav class="wrap turn" aria-label="Other topics"><a href="/stack/${before[0]}/"><small>Previous</small>${esc(before[2])}</a><a href="/stack/${after[0]}/"><small>Next</small>${esc(after[2])}</a></nav>`,ids,q+' I’m making a game with an agent. Explain the recommended tools, how they fit together and a small test I can try.')
+  page('/stack/'+id+'/',name,`<section class="topic"><div><a class="back" href="/stack/">The stack</a><h1>${q}</h1><p>${answer}</p><p class="tools"><span>We use</span> ${esc(sub)}</p></div>${detail(picture)}</section><section class="wrap reader"><div><h2>In practice</h2><p>${example}</p><div class="actions">${prompts}</div></div><div><h2>Go deeper</h2>${linkList(ids)}</div></section><nav class="wrap turn" aria-label="Other topics"><a href="/stack/${before[0]}/"><small>Previous</small>${esc(before[2])}</a><a href="/stack/${after[0]}/"><small>Next</small>${esc(after[2])}</a></nav>`,ids)
 })
 const [rivetland]=cases
 page('/games/','Game studies',`<section class="wrap listpage"><h1>Games built this way</h1><p class="lead">One shared world and two mobile games. Open a study to see what runs where, and which checks we ran.</p></section>
 <section class="harder day"><figure><img src="/assets/rivetland-day.webp" width="1600" height="900" alt="The same Goon City canal by day, with brick warehouses, a harbor crane and a moored passenger boat."><figcaption>Goon City in Rivetland. Development capture.</figcaption></figure><div><h2>${rivetland[1]}</h2><p>${rivetland[2]}. ${rivetland[3]}</p><a class="text" href="/docs/rivetland/">Read the study</a><a class="text" href="${rivetland[4]}">Open Rivetland</a></div></section>
 <section class="wrap others" aria-label="Mobile games">${otherGames}</section>
-<section class="wrap elsewhere"><p>Play them: ${cases.slice(1).map(c=>`<a href="${c[4]}">${c[1]} on Google Play</a>`).join(' and ')}.</p><p><a href="/docs/evidence/">Review the test results</a></p><div class="actions">${buildGame}</div></section>`,cases.map(c=>c[0]),'Which of these three games is closest to the one I want to build, and which parts of its stack should I borrow?')
-page('/compare/','Why engineless?',`<section class="wrap listpage"><h1>Why engineless?</h1><p class="lead">For a new browser game with an AI coding agent, we’d choose this stack. Your rules run in a test, your scene runs in the browser, and both live in your repo.</p></section>
+<section class="wrap elsewhere"><p>Play them: ${cases.slice(1).map(c=>`<a href="${c[4]}">${c[1]} on Google Play</a>`).join(' and ')}.</p><p><a href="/docs/evidence/">Review the test results</a></p><div class="actions">${buildGame}</div></section>`,cases.map(c=>c[0]))
+page('/compare/','Why engineless?',`<section class="wrap listpage"><h1>Why engineless?</h1><p class="lead">For a new browser game with an AI coding agent, we’d choose this stack. Describe one scene, have your agent build it, then send a friend a link to play it.</p></section>
 <section class="sides"><div><h2>Start engineless</h2><ul><li>You are starting a new browser or mobile game.</li><li>A coding agent will make many of the edits.</li><li>Someone on the team can review code.</li><li>You want to share a playable build by link.</li></ul></div><div><h2>Keep the engine</h2><ul><li>You have a console delivery to make.</li><li>The game depends on a specific high-end rendering pipeline.</li><li>The project is close to release.</li><li>Your team and content already live in its editor.</li></ul></div></section>
-<section class="wrap reader"><div><h2>What changes?</h2><p>Give two agents different copies of a project. One can tune the movement rules while the other builds a level. Both can run tests and share a playable build without sharing an editor session. The core libraries have no engine seat fees or game royalties.</p><p>You still own integration and upgrades. Hosting, art, AI and some optional tools have their own costs.</p><div class="actions">${buildGame}<a class="text" href="/play/">Play the harbor</a></div></div><div><h2>Check the case</h2>${linkList(['choose','engineless','agent-trial','economics','adoption','measurement','migrate','evidence'])}</div></section>`,['choose','economics','measurement'],baseQuestion)
+<section class="wrap reader"><div><h2>What changes?</h2><p>Give two agents different copies of a project. One can tune the movement rules while the other builds a level. Both can run tests and share a playable build without sharing an editor session. The core libraries have no engine seat fees or game royalties.</p><p>You still own integration and upgrades. Hosting, art, AI and some optional tools have their own costs.</p><div class="actions">${buildGame}<a class="text" href="/play/">Play the harbor</a></div></div><div><h2>Check the case</h2>${linkList(['choose','engineless','agent-trial','economics','adoption','measurement','migrate','evidence'])}</div></section>`,['choose','economics','measurement'])
 page('/play/','Harbor lab',`<section class="lab"><div class="wrap"><div class="labtitle"><h1>Harbor lab</h1><p>Buy a ticket and depart. Switch boats halfway across, or try Beat the tide.</p></div><iframe src="/sample/index.html" title="Playable harbor, buy a ticket and depart"></iframe><p class="labnote">This is the real sample, drawn by Three.js and PixiJS. It keeps its own save. <a download href="/unmotor.zip">Download the project</a> to change the rules, or <a href="/docs/harbor/">read the code guide</a>.</p></div></section><section class="wrap bench" id="bench"><div class="ask-fare"><h2>You have 12 coins. Can you sail four times?</h2>
 <fieldset id="fares" disabled><legend>Change the fare in <a href="/source/examples/harbor/route.json">route.json</a></legend><code aria-hidden="true">"fare":</code>${[3,4].map(n=>`<label><input type="radio" name="fare" value="${n}" autocomplete="off"${n===route.fare?' checked':''}><span>${n}<span class="sr"> coins</span></span></label>`).join('')}</fieldset></div>
 <div class="run"><ol class="tickets" id="tickets">${tickets()}</ol><div class="result"><p id="outcome" role="status">At ${route.fare} coins, you can pay for all four crossings. Try 4.</p><button type="button" class="text" id="again" disabled>Run it again</button></div></div>
 <p class="footnote">Each run starts with 12 coins and uses the sample’s own <a href="/source/examples/harbor/trip.js">trip.js</a>. This exercise leaves your saved game above untouched.</p></section>
-<section class="handoff"><div class="wrap"><div><h2>Give your agent the same change.</h2><p>Ask your agent to raise the fare in <code>route.json</code> and check that <code>trip.js</code> refuses a fourth ticket. The test runs without opening a browser.</p><p>In one recorded session, a fresh agent started from a single link and changed the fare and the crossing time. Three trips left 8, 4 and 0 coins. The fourth purchase was refused, and all ten sample tests passed again.</p>
-<div class="actions"><button type="button" class="btn" data-ask>Get this task for your agent</button><a class="text" href="/docs/agent-trial/">Read the recorded run</a></div></div>
-<figure class="diff"><figcaption>examples/harbor/route.json</figcaption><pre tabindex="0" aria-label="The recorded edit to route.json"><code> {
-<del>-  "fare": 3,</del>
-<del>-  "crossingMs": 3600,</del>
-<ins>+  "fare": 4,</ins>
-<ins>+  "crossingMs": 2000,</ins>
-   "piers": ["Pine Bay", "Sunset Quay"]
- }</code></pre></figure></div></section>
-`,['harbor','first-game','quickstart','agent-trial'],demoQuestion)
-page('/docs/','Documentation',`<section class="wrap listpage"><h1>Documentation</h1><p class="lead">Find a guide or take the whole project, including the playable harbor.</p><div class="actions"><input type="search" id="find" placeholder="Find a guide" aria-label="Find a guide"><a class="btn" href="/unmotor.zip" download>${icon('download')}Download the source</a></div><div class="library">${groups.map(([name,ids])=>'<div class="entries"><h2>'+name+'</h2>'+linkList(ids)+'</div>').join('')}</div><p id="empty" role="status" hidden>No matching titles. Try “game” or “mobile”.</p></section>`,primary,baseQuestion)
+<section class="wrap verdict"><h2>Have your own idea?</h2><div><p>Give your coding agent the build prompt and tell it what you’d like to play.</p><div class="actions">${prompts}</div></div></section>
+`,['harbor','first-game','quickstart','agent-trial'])
+page('/docs/','Documentation',`<section class="wrap listpage"><h1>Documentation</h1><p class="lead">Explore how the tools work together. Your coding agent can read these guides for you.</p><div class="actions"><input type="search" id="find" placeholder="Find a guide" aria-label="Find a guide"><a class="btn" href="/unmotor.zip" download>${icon('download')}Download the source</a></div><div class="library">${groups.map(([name,ids])=>'<div class="entries"><h2>'+name+'</h2>'+linkList(ids)+'</div>').join('')}</div><p id="empty" role="status" hidden>No matching titles. Try “game” or “mobile”.</p></section>`,primary)
 for(const [name,ids] of groups)for(const id of ids){
   const {f,title}=meta[id]
   const text=md.render(clean(docs[id],f,true).replace('Download the source and extract it.', '[Download the source ZIP](/unmotor.zip) and extract it.')).replaceAll('<table>','<div class="table" tabindex="0"><table>').replaceAll('</table>','</table></div>')
   const capture=id==='rivetland'?'<figure class="capture"><img src="/assets/rivetland-day.webp" width="1600" height="900" alt="Goon City canal by day, with brick warehouses and a harbor crane."><figcaption>Goon City in a development build. The picture shows the location only.</figcaption></figure>':''
   const extra=id==='rivetland'?'<a class="text" href="https://rivetland.com/">Visit Rivetland</a>':['quickstart','first-game','harbor'].includes(id)?'<a class="text" href="/play/">Play the harbor</a>':''
-  page(url(id),title,`<div class="wrap reading"><aside><a class="back" href="/docs/">All docs</a><h2>${name}</h2>${ids.map(key=>'<a '+(key===id?'aria-current="page"':'')+' href="'+url(key)+'">'+esc(meta[key].title)+'</a>').join('')}</aside><article><div class="meta"><a class="back" href="/docs/">${name}</a><a href="/source/${f}">View as Markdown</a></div>${capture}${text}<div class="actions">${ask}${extra}${['overview','choose','engineless','tools','evidence','agent-brief','free-path'].includes(id)?buildGame:''}</div></article></div>`,[id],id==='choose'?baseQuestion:'Explain “'+title+'” in the context of my game. What should I implement first, and how can I verify the result?')
+  page(url(id),title,`<div class="wrap reading"><aside><a class="back" href="/docs/">All docs</a><h2>${name}</h2>${ids.map(key=>'<a '+(key===id?'aria-current="page"':'')+' href="'+url(key)+'">'+esc(meta[key].title)+'</a>').join('')}</aside><article><div class="meta"><a class="back" href="/docs/">${name}</a><a href="/source/${f}">View as Markdown</a></div>${capture}${text}<div class="actions">${prompts}${extra}</div></article></div>`,[id])
 }
 fs.cpSync(root+'/examples/harbor/dist',dist+'/sample',{recursive:true})
 if(fs.existsSync('dist'))fs.renameSync('dist','dist-old')

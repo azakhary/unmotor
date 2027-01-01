@@ -11,12 +11,26 @@ for(const page of pages){
   const html=read(page)
   const brief=html.match(/data-brief="([^"]+)"/)?.[1]
   assert(brief && read(brief).includes('/llms-full.txt'),page+' needs an agent guide')
+  for(const action of ['ask','build']){
+    assert.match(html,new RegExp('<button\\b[^>]*\\sdata-prompt="'+action+'"'),page+' needs a '+action+' prompt button')
+  }
+  // The harbor tutorial can remain in documentation lists, never as the build action.
+  for(const [tag] of html.matchAll(/<a\b[^>]*\shref="\/docs\/quickstart\/?"[^>]*>/g)){
+    assert.doesNotMatch(tag,/class="[^"]*\bbtn\b|data-prompt="build"/,page+' still routes a prompt to the harbor tutorial')
+  }
   for(const [,link] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
     const file=decodeURIComponent(link.split(/[?#]/)[0])
     assert(existsSync(path.join(root,file,file.endsWith('/')?'index.html':'')),page+' links to '+file)
   }
 }
-for(const file of ['llms.txt','llms-full.txt',...globSync('ask/*.md',{cwd:root})]){
+for(const file of ['ask.md','build.md']){
+  const links=Array.from(read(file).matchAll(/\]\(([^)]+)\)/g),m=>new URL(m[1],'https://example.org').pathname)
+  assert(links.includes('/llms.txt'),file+' needs a link to the guide index')
+  if(file==='build.md'){
+    assert(links.includes('/source/docs/guides/skill-map.md'),'build.md needs a link to the skill map')
+  }
+}
+for(const file of ['ask.md','build.md','llms.txt','llms-full.txt',...globSync('ask/*.md',{cwd:root})]){
   assert(!read(file).includes('__ORIGIN__'),file+' has an unresolved URL')
 }
 const manifest=execFileSync('unzip',['-Z1',path.join(root,'unmotor.zip')],{encoding:'utf8'}).trim().split('\n')
@@ -24,4 +38,10 @@ for(const file of ['LICENSE','NOTICE.txt','website/build.mjs','website/assets/me
   assert(manifest.includes(file),'Missing from download: '+file)
 }
 assert(!manifest.some(f=>/(^|\/)(node_modules|dist|\.env|\.git)(\/|$)/.test(f)))
+const standalone=execFileSync('unzip',['-Z1',path.join(root,'mech.zip')],{encoding:'utf8'}).trim().split('\n')
+for(const file of ['pilot.js','showcase.css','sparks.js','nixie/vfx-editor.prj','nixie/effects/coupler-sparks.json']){
+  assert(manifest.includes('website/assets/mech/'+file),'Source ZIP missing '+file)
+  assert(standalone.includes('assets/mech/'+file),'Mech ZIP missing '+file)
+}
+assert(standalone.includes('assets/mech/nixie-fx-license.txt'))
 console.log('Checked '+pages.length+' pages, agent handoffs and '+manifest.length+' source files.')

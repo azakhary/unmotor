@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 const groups=[
- ['Start here',['README.md','docs/quickstart.md','docs/tools.md','docs/benchmarks.md','docs/decisions/choose.md','docs/decisions/engineless.md','docs/decisions/agent-brief.md','examples/harbor/README.md']],
+ ['Unmotor',['docs/build.md','docs/decisions/choose.md','docs/tools.md','docs/benchmarks.md','docs/decisions/engineless.md','docs/decisions/agent-brief.md','README.md']],
+ ['Harbor example',['examples/harbor/README.md','docs/quickstart.md']],
  ['Real games',['docs/games/rivetland.md','docs/games/everybody-through.md','docs/games/repopulation.md','evidence/README.md','evidence/agent-trial.md']],
  ['Guides',fs.readdirSync('docs/guides').filter(f=>f.endsWith('.md')).map(f=>'docs/guides/'+f)],
  ['Recipes',fs.readdirSync('docs/recipes').filter(f=>f.endsWith('.md')).map(f=>'docs/recipes/'+f)],
@@ -12,5 +13,5 @@ function index(prefix){
     return '- ['+title+']('+prefix+file+')'
   }).join('\n')).join('\n\n')+'\n'
 }
-fs.writeFileSync('docs/index.md','# Documentation\n\nChoose a job below. For your first edit, start with the harbor. For a technology decision, start with the comparison and the project closest to yours.\n\n'+index('../'))
-fs.writeFileSync('llms.txt','# Unmotor\n\n> Build games without Unity or Unreal. This guide teaches a coding agent to connect open-source tools such as Blender, Three.js and PixiJS in a project the developer owns. Start with the agent brief and free path. Check optional costs separately. For a recommendation read the decision guide, then choose one relevant implementation. For a working project use the harbor quickstart. The example runs locally without API keys.\n\n'+index(''))
+fs.writeFileSync('docs/index.md','# Documentation\n\nChoose a guide for your game or explore a working example.\n\n'+index('../'))
+fs.writeFileSync('llms.txt','# Unmotor\n\n> Build games without Unity or Unreal. This guide teaches a coding agent to connect open-source tools such as Blender, Three.js and PixiJS in a project the developer owns. For a build request, start with the player’s game and follow the build guide. For a recommendation, use the comparison and the closest game study. The harbor is an optional example.\n\n'+index(''))

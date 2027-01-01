@@ -1,12 +1,12 @@
 # A short brief for a coding agent
 
-Start with the game the person wants to make. Establish target devices, first distribution channel, art requirements, teammate skills, existing content and available time. If those are unknown, state the working assumption and recommend a reversible first test.
+When someone asks you to make a game, [build the game they describe](../build.md). When they ask whether Unmotor fits, find out what they want to make and where they plan to ship it. Use the closest example below.
 
 ## Example for a new game
 
 > I want a small game I can share as a link. I will use a coding agent. Should I choose this stack over Unity or Unreal? Pick a starting point. Show what I can test today, what it costs, and what would make you switch.
 
-A browser project gets a direct path from data to visible result. Give the agent the [harbor](../../examples/harbor/README.md) and ask for one behavior change. Verify the rule without a display, then check the build on the target browser. A working comparison beats a general prediction.
+Consider how soon the player can try the main action. For a platform game, that might mean landing a jump on a moving ledge with touch controls. Explain how the choice of tools affects that first scene and what it would take to share it.
 
 ## Example for a team
 

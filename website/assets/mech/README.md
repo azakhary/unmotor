@@ -2,6 +2,13 @@
 
 A small project can have its own editor. On this page that editor has one control. **Assemble** moves from separated components to the finished mech. The play button returns to a narrower cycle for visitors who just want to look.
 
+## What the labels point to
+
+- **Humanoit** supplies the face shape for the [seated pilot](pilot.js). We adapted its procedural Anime face and built a small helmet and flight suit around it.
+- **Blender** and **Sculta** are two ways to model pieces like the shoulder plate and knee joint. The geometry in this demo is generated in [JavaScript](mech-parts.js).
+- **Three.js** draws the mech and moves each joint. The website tracks the projected position of the parts so the callouts move with them.
+- **NixieFX** creates the burst at the elbow. Open [the project](nixie/vfx-editor.prj) in NixieFX with [the effect](nixie/effects/coupler-sparks.json) in its effects folder. The [runtime integration](sparks.js) places the burst on the forearm and synchronizes it with the slider.
+
 ## Run the model locally
 
 Extract the mech ZIP. From the folder containing `index.html`, run `python3 -m http.server 8080 --bind 127.0.0.1` and visit `http://127.0.0.1:8080/`. The archive includes Three.js, the controls and the artwork. Use the arrow keys on the slider to step through the build. Home separates the parts. End locks the last finger into place. Play resumes the loop.

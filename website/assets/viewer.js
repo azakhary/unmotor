@@ -11,7 +11,7 @@ function show(n){
   const percent=Math.round(n*100)
   range.style.setProperty('--progress',n*100+'%')
   range.setAttribute('aria-valuetext',percent+'% assembled')
-  box.classList.toggle('separating',mode==='manual' && n<.49)
+  box.classList.toggle('separating',mode==='manual' && n<.63)
 }
 function sync(){
   box.dataset.mode=mode
@@ -33,11 +33,36 @@ function fallback(){
   control.hidden=true
   canvas.hidden=true
 }
+// The standalone download has no site links or leaders.
+function trackLabels(){
+  const pins=new Map()
+  for(const label of box.querySelectorAll('[data-tool]')){
+    const key=label.dataset.tool
+    const group=box.querySelector('[data-point="'+key+'"]')
+    const path=group.querySelector('path'), dot=group.querySelector('circle')
+    const stem=path.getAttribute('d').split(' L')[0]
+    for(const event of ['mouseenter','mouseleave','focus','blur']){
+      label.addEventListener(event,()=>group.classList.toggle('highlight',label.matches(':hover,:focus-visible')))
+    }
+    pins.set(key,{path,dot,stem})
+  }
+  if(!pins.size)return
+  return (name,x,y)=>{
+    const pin=pins.get(name)
+    if(!pin)return
+    const u=x.toFixed(2), v=y.toFixed(2)
+    if(pin.u===u && pin.v===v)return
+    pin.u=u;pin.v=v
+    pin.path.setAttribute('d',pin.stem+' L'+u+' '+v)
+    pin.dot.setAttribute('cx',u)
+    pin.dot.setAttribute('cy',v)
+  }
+}
 async function start(){
   const {mountMech}=await import('./mech/mech.js')
   const reveal=()=>{canvas.hidden=false;box.classList.add('ready');control.hidden=false}
   canvas.addEventListener('assembly',reveal,{once:true})
-  api=await mountMech(canvas)
+  api=await mountMech(canvas, trackLabels())
   canvas.addEventListener('assembly',e=>{
     if(mode==='manual')return
     range.valueAsNumber=Math.round(1000*e.detail)
@@ -50,8 +75,9 @@ async function start(){
   motion.onclick=()=>{
     if(mode==='auto')mode='paused'
     else{
-      if(mode==='manual')api.setAssembly(null)
+      const resumeFromSlider=mode==='manual'
       mode='auto'
+      if(resumeFromSlider)api.setAssembly(null)
       box.classList.remove('separating')
     }
     sync()
