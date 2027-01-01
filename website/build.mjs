@@ -191,7 +191,7 @@ page('/mech/','How the homepage mech works',`<div class="wrap reading"><aside><a
 <article><div class="meta"><a class="back" href="/">See it in motion</a><a href="/assets/mech/README.md">View as Markdown</a></div>
 ${md.render(mechNotes)}<div class="actions"><a class="btn" href="/mech.zip" download>Download the mech ${arrow}</a>${ask}</div></article></div>`,['client','geometry'])
 page('/','Unmotor',`<section class="hero"><div class="pitch">
-<h1>The engineless<br>era.</h1>
+<h1><span class="stack-label">The Ultra Stack of</span> the engineless<br>era.</h1>
 <p class="claim">Build games without Unity or Unreal.</p>
 <p>Unmotor shows your AI how to build your game with open-source tools and optional services. You own the code and pay no engine royalties.</p>
 <div class="actions">${prompts}</div>
