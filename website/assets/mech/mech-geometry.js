@@ -5,7 +5,9 @@ import * as THREE from 'three';
 
 export const PLATE = 1932;
 export const S = 1000 / PLATE;
-export const MAT = { ivory: 0, graphite: 1, red: 2, brass: 3, glass: 4, leather: 5, vent: 6 };
+export const MAT = { ivory: 0, graphite: 1, red: 2, brass: 3, glass: 4, leather: 5, vent: 6,
+  // 10 and up sit under the canopy glass: same enamels, painted from canopy.webp
+  cIvory: 10, cGraphite: 11, cRed: 12, cBrass: 13, cVisor: 14, cLeather: 15, cSuit: 16, cStrap: 17 };
 export const toWorld = (p) => [(p[0] - PLATE / 2) * S, (PLATE / 2 - p[1]) * S, (p[2] || 0) * S];
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -214,6 +216,41 @@ export class Builder {
         else this.tri(c, b, a, o2, o2, o2, rings[e][3]);
       }
     }
+  }
+
+  // smooth closed lattice: rows of plate points, each row a ring. `mat` is a
+  // name or (row, column) -> name | null, where null leaves an opening.
+  form(bone, rows, mat, { every = 2 } = {}) {
+    this.begin(bone);
+    const P = rows.map((r) => r.map(toWorld)), n = P[0].length, c = mean(P.flat());
+    const acc = P.map((r) => r.map(() => [0, 0, 0])), faces = [];
+    let facing = 0;
+    for (let i = 0; i < P.length - 1; i++) for (let j = 0; j < n; j++) {
+      const k = (j + 1) % n, q = [P[i][j], P[i][k], P[i + 1][k], P[i + 1][j]];
+      const f = cross(sub(q[2], q[0]), sub(q[3], q[1]));
+      facing += dot(f, sub(mean(q), c));
+      for (const [a, b] of [[i, j], [i, k], [i + 1, k], [i + 1, j]]) acc[a][b] = add(acc[a][b], f);
+      const m = typeof mat === 'string' ? mat : mat(i, j);
+      if (m) faces.push([i, j, k, MAT[m]]);
+    }
+    const sign = facing < 0 ? -1 : 1;
+    // a ring collapsed to a pole shares one normal
+    const N = acc.map((r, i) => {
+      const pole = Math.hypot(...sub(P[i][0], P[i][n >> 1])) < 1e-3;
+      const all = r.reduce((a, b) => add(a, b), [0, 0, 0]);
+      return r.map((v) => norm((pole ? all : v).map((x) => x * sign)));
+    });
+    const put = (a, b, d, m) => {
+      const [A, B, D] = sign > 0 ? [a, b, d] : [a, d, b];
+      if (Math.hypot(...cross(sub(P[b[0]][b[1]], P[a[0]][a[1]]), sub(P[d[0]][d[1]], P[a[0]][a[1]]))) < 1e-5) return;
+      this.tri(P[A[0]][A[1]], P[B[0]][B[1]], P[D[0]][D[1]], N[A[0]][A[1]], N[B[0]][B[1]], N[D[0]][D[1]], m);
+    };
+    for (const [i, j, k, m] of faces) {
+      put([i, j], [i, k], [i + 1, k], m); put([i, j], [i + 1, k], [i + 1, j], m);
+      if (j % every === 0) this.line(P[i][j], P[i + 1][j], 0);
+      this.line(P[i][j], P[i][k], 0);
+    }
+    this.end();
   }
 
   // turned part: profile [[t, radius, material?]...] along p0 -> p1

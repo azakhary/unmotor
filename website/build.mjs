@@ -126,16 +126,16 @@ const otherGames=cases.slice(1).map(([id,name,type,text])=>`<a class="game" href
 // Label placement and non-WebGL targets are percentages of the poster.
 // Live targets follow projected bones in viewer.js.
 const labels=[
-  ['pilot', 'Humanoit', 'Create the pilot', 'characters', 29, 6, 45, 28, 'Pilot'],
-  ['intake', 'Three.js', 'Animate the engine', 'runtime', 72, 6, 60, 22, 'Engine'],
-  ['armor', 'Blender', 'Model the armor', 'worlds', 16, 25, 30, 28, 'Armor'],
-  ['sparks', 'NixieFX', 'Add sparks', 'effects', 85, 28, 76, 40, 'Sparks'],
+  ['pilot', 'Humanoit', 'Create the pilot', 'characters', 29, 6, 42, 23, 'Pilot'],
+  ['intake', 'Three.js', 'Animate the engine', 'runtime', 72, 6, 61, 16, 'Engine'],
+  ['armor', 'Blender', 'Model the armor', 'worlds', 16, 25, 30, 23, 'Armor'],
+  ['sparks', 'NixieFX', 'Power the arc', 'effects', 86, 19.5, 81, 34, 'Plasma arc'],
   ['joint', 'Sculta', 'Shape the joint', 'worlds', 20, 74, 37, 65, 'Knee joint']
 ]
 const artboard=`<figure class="model" id="model" aria-label="Interactive mech assembly">
 <div class="diagram">
-<img id="poster" src="/assets/mech/poster.webp" alt="An ivory and red mech with a wireframe forearm and leg" width="1300" height="1300">
-<canvas id="mech" aria-label="Animated 3D mech with a pilot and sparks at the elbow. Use the Assemble slider to separate and reconnect its parts."></canvas>
+<img id="poster" src="/assets/mech/poster.webp" alt="A helmeted pilot in an ivory and red mech with a wireframe leg and a blue arc at the elbow" width="1300" height="1300">
+<canvas id="mech" aria-label="Animated 3D mech with a pilot under glass and a plasma arc at the elbow. Use the Assemble slider to separate and reconnect its parts."></canvas>
 <svg class="annotations" viewBox="0 0 100 100" aria-hidden="true">
 ${labels.map(([key,,,,x,y,u,v])=>`<g data-point="${key}"><path d="M${x} ${y} H${x+(x<50?4:-4)} L${u} ${v}"/><circle cx="${u}" cy="${v}" r=".52"/></g>`).join('')}
 </svg>

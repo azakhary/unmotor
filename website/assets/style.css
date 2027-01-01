@@ -76,7 +76,6 @@ header{position:sticky;top:0;z-index:10;background:var(--foam);border-bottom:1px
 .model{position:relative;width:100%;display:grid;align-content:center;justify-items:center;align-self:stretch;user-select:none}
 .diagram{width:min(100%,max(573px,calc(100svh - var(--bar) - 10px)),51vw);aspect-ratio:1;position:relative;isolation:isolate;background:var(--foam)}
 #mech,#poster{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
-#poster{mix-blend-mode:multiply}
 .ready #poster{visibility:hidden}
 .control{display:flex;align-items:center;gap:13px;position:absolute;bottom:clamp(18px,2vw,46px);right:5%;height:42px;background:#f6f5f0eb;border:1px solid #17171340;padding:0 15px 0 0;border-radius:4px;font-size:14px;letter-spacing:-.035em}
 #motion{display:grid;place-items:center;width:42px;height:100%;border-right:1px solid var(--line)}

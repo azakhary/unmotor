@@ -4,10 +4,10 @@ A small project can have its own editor. On this page that editor has one contro
 
 ## What the labels point to
 
-- **Humanoit** supplies the face shape for the [seated pilot](pilot.js). We adapted its procedural Anime face and built a small helmet and flight suit around it.
+- **Humanoit** supplies the face shape for the [seated pilot](pilot.js). The helmet and respirator cover the adapted Anime face. The pilot, seat and console share the hull’s geometry builder, shader and assembly rig. The canopy glass has its own translucent pass so its reflections move over the pilot.
 - **Blender** and **Sculta** are two ways to model pieces like the shoulder plate and knee joint. The geometry in this demo is generated in [JavaScript](mech-parts.js).
 - **Three.js** draws the mech and moves each joint. The website tracks the projected position of the parts so the callouts move with them.
-- **NixieFX** creates the burst at the elbow. Open [the project](nixie/vfx-editor.prj) in NixieFX with [the effect](nixie/effects/coupler-sparks.json) in its effects folder. The [runtime integration](sparks.js) places the burst on the forearm and synchronizes it with the slider.
+- **NixieFX** supplies the [glow](nixie/effects/coupler-bloom.json) and [sparks](nixie/effects/coupler-sparks.json) at the elbow. Open [the project](nixie/vfx-editor.prj) with both files in its effects folder. The [Three.js integration](sparks.js) adds branching plasma ribbons and synchronizes the whole discharge with the forearm.
 
 ## Run the model locally
 
@@ -17,7 +17,7 @@ Extract the mech ZIP. From the folder containing `index.html`, run `python3 -m h
 
 1. Look up the forearm in [mech-parts.js](mech-parts.js). The rig describes its parent, pivot and offset. The builder attaches several separate surfaces to that rig node.
 2. Read [mech-geometry.js](mech-geometry.js). It turns points and faces into solid panels, rounded joints and cables. The thin wireframe comes from visible modeling edges.
-3. In [mech.js](mech.js), look for `RELAY` for the idle timing and `BUILD` for the slider sequence. Follow the pose into the shaders. The [paint reference](mech.webp) supplies details from the intended camera angle. The shader uses part IDs to keep painted surfaces attached and supplies material shading where separation exposes new surfaces.
+3. In [mech.js](mech.js), look for `RELAY` for the idle timing and `BUILD` for the slider sequence. Follow the pose into the shaders. The [hull paint](mech.webp) and [cockpit paint](canopy.webp) supply details from the intended camera angle. To see the underlying volumes, try hiding the paint by setting the shader’s `lit` value to zero before it mixes the two colors. The shader uses part IDs to keep painted surfaces attached and supplies material shading where separation exposes new surfaces.
 4. [viewer.js](../viewer.js) connects the canvas to the HTML controls. The renderer exposes `setAssembly(number)` for scrubbing, `setAssembly(null)` for automatic motion, `setPaused(boolean)` and `dispose()`.
 
 ## Try a change with a coding agent

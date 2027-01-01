@@ -2,7 +2,8 @@ Unmotor
 Copyright (c) 2027 Unmotor contributors
 
 The MIT license in LICENSE covers the project's original code, documentation
-and mech example, including its AI-assisted paint and poster.
+and mech example, including its AI-assisted hull and cockpit paint and the
+rendered poster.
 
 Game screenshots
 The website/assets/rivetland-*.webp and website/assets/everybody.webp files

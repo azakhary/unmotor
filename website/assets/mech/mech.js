@@ -1,6 +1,5 @@
 // mountMech(canvas, onTarget?) -> { setAssembly(v|null), setPaused(bool), dispose() }
 import * as THREE from 'three';
-import { createPilot } from './pilot.js';
 import { createSparks } from './sparks.js';
 import { Builder, S, PLATE, MAT, toWorld } from './mech-geometry.js';
 import { BONES, DIGITS, buildMech } from './mech-parts.js';
@@ -28,7 +27,7 @@ const BUILD = [
   // the third number holds a bare frame in wire until its armour has closed over it
   [0.00, 'root pelvis', 0.32], [0.02, 'torso', 0.68], [0.05, 'thL thR', 0.42], [0.08, 'snL snR', 0.50], [0.11, 'ftL ftR', 0.52],
   [0.13, 'shL shR', 0.66], [0.16, 'uaL uaR', 0.68], [0.19, 'faL faR', 0.72], [0.20, 'skirtL skirtR'],
-  [0.23, 'thLs thRs'], [0.26, 'thLp thRp capR'], [0.29, 'knL knR'], [0.32, 'snLs snRs'], [0.34, 'snLp snRp'], [0.37, 'ftLs ftRs'],
+  [0.23, 'thLs thRs'], [0.26, 'thLp thRp capR'], [0.29, 'knL knR'], [0.30, 'seat'], [0.32, 'snLs snRs'], [0.34, 'snLp snRp'], [0.37, 'ftLs ftRs'],
   [0.36, 'pack jet'], [0.39, 'cheekL flankR'], [0.42, 'cowlL cowlR'], [0.45, 'nose'], [0.47, 'chin'], [0.49, 'hood'], [0.52, 'glass'],
   [0.46, 'uaLs uaRs'], [0.49, 'pauL pauR'], [0.52, 'wingL2 wingR2'], [0.54, 'wingL1 wingR1'], [0.55, 'podL podR'],
   [0.52, 'faLs faRs'], [0.55, 'faLb faRb'], [0.56, 'haL haR'],
@@ -56,21 +55,34 @@ out vec3 vRest; out vec3 vN0; out vec3 vN; flat out vec2 vId; out float vSweep; 
 void main(){
   int b=int(info.x+.5); mat4 M=boneM(b); vec4 p=boneP(b);
   float w=wired(p.x,info.w);
-  vec3 q=position+smoothN*uShell*max(p.y,w);
-  if(uMode<0.) q.z+=56.; // clearance for the windshield above the instrument panel
+  // the crew is always modelled in the round, so its contour never switches off
+  vec3 q=position+smoothN*uShell*max(max(p.y,w),step(9.5,info.z)*.7);
   vRest=position; vN0=normal; vN=mat3(M)*normal; vId=info.yz; vSweep=info.w; vState=p.xy;
   gl_Position=projectionMatrix*(M*vec4(q,1.));
 }`;
 
 const BODY_FS = HEAD + /* glsl */`
 in vec3 vRest; in vec3 vN0; in vec3 vN; flat in vec2 vId; in float vSweep; flat in vec2 vState;
-uniform float uHeat; uniform sampler2D uPaint; uniform sampler2D uIds; uniform sampler2D uField; uniform float uShell; uniform float uMode;
+uniform float uHeat; uniform sampler2D uPaint; uniform sampler2D uIds; uniform sampler2D uField; uniform sampler2D uCrew; uniform float uCrewOn; uniform float uShell; uniform float uMode;
 layout(location=0) out vec4 o;
 const vec3 L=vec3(-.42,.70,.58);
-bool mine(vec2 uv){ return abs(texture(uIds,uv).r*255.-vId.x)<.5; }
+bool mine(vec2 uv){ return abs(dot(texture(uIds,uv).rg,vec2(255.,65280.))-vId.x)<.5; }
 vec3 enamel(float m,vec3 n){
   float l=dot(normalize(n),L);
   float a=smoothstep(.02,.07,l), b=smoothstep(.52,.57,l);
+  if(m>9.5){ // crew and cockpit, in the shade of the canopy
+    m-=10.;
+    if(m>6.5) return mix(mix(vec3(.10,.095,.09),vec3(.17,.16,.15),a),vec3(.27,.25,.23),b);
+    if(m>5.5) return mix(mix(vec3(.27,.25,.21),vec3(.46,.43,.36),a),vec3(.60,.56,.47),b);
+    if(m>4.5) return mix(mix(vec3(.15,.12,.105),vec3(.265,.205,.17),a),vec3(.36,.285,.235),b);
+    if(m>3.5){
+      n=normalize(n);
+      float sky=smoothstep(.30,.34,n.y)*(1.-smoothstep(.50,.54,n.y));
+      float amber=smoothstep(-.42,-.36,n.y)*(1.-smoothstep(-.14,-.08,n.y))*smoothstep(-.16,-.06,n.x)*(1.-smoothstep(.30,.40,n.x));
+      return mix(mix(vec3(.055,.055,.065),vec3(.25,.29,.33),sky*.7),vec3(.82,.47,.17),amber*.75);
+    }
+    if(m>.5&&m<1.5) return mix(mix(vec3(.095,.10,.115),vec3(.165,.17,.19),a),vec3(.29,.30,.325),b);
+  }
   if(m>5.5)m=1.;
   if(m<.5) return mix(mix(vec3(.60,.575,.545),vec3(.775,.755,.72),a),vec3(.885,.87,.835),b);
   if(m<1.5) return mix(mix(vec3(.15,.15,.16),vec3(.25,.25,.265),a),vec3(.39,.39,.41),b);
@@ -82,14 +94,21 @@ vec3 enamel(float m,vec3 n){
 void main(){
   vec2 uv=vec2(vRest.x,-vRest.y)/1000.+.5;
   vec4 paint=texture(uPaint,uv);
-  if(uMode>.5){ if(paint.a<.5) discard; o=vec4(vId.x/255.,0.,0.,1.); return; }
+  // part ids take two bytes; the pane is clear, so the painting sees through it
+  if(uMode>.5){ if(paint.a<.5||vId.y==4.) discard; o=vec4(mod(vId.x,256.)/255.,floor(vId.x/256.)/255.,0.,1.); return; }
   // The cockpit gets a separate, translucent pass so the real pilot remains visible.
   if(vId.y==4.){
     if(uMode<0.) {
       if(!gl_FrontFacing)discard;
-      float band=1.-smoothstep(.001,.006,abs(uv.y-.26+.65*(uv.x-.423)));
-      float alpha=.055+.45*band;
-      o=vec4(mix(vec3(.18,.25,.32),vec3(.86,.95,1.),band)*alpha,alpha);
+      // hard-edged studio reflections that slide over the facets as they turn
+      vec3 g=normalize(vN);
+      float s=uv.y+.9*uv.x-.632+.10*(g.x-normalize(vN0).x), aa=fwidth(s);
+      float band=.55*smoothstep(-aa,aa,.0085-abs(s))+.45*smoothstep(-aa,aa,.0016-abs(s-.0125));
+      float h=uv.y-.2552+.10*(g.y-normalize(vN0).y), ha=fwidth(h);
+      band+=.8*smoothstep(-ha,ha,.0011-abs(h))*smoothstep(.395,.412,uv.x)*(1.-smoothstep(.424,.447,uv.x));
+      float rim=pow(1.-abs(g.z),3.);
+      float alpha=(.035+.55*band+.25*rim)*(1.-.75*smoothstep(vSweep,vSweep+.07,vState.x*1.07));
+      o=vec4(mix(vec3(.30,.38,.45),vec3(.80,.86,.90),clamp(band+rim,0.,1.))*alpha,alpha);
       return;
     }
     discard;
@@ -111,9 +130,21 @@ void main(){
   bool seen=mine(iv)||mine(iv+vec2(e,0.))||mine(iv-vec2(e,0.))||mine(iv+vec2(0.,e))||mine(iv-vec2(0.,e));
   float lit=seen?smoothstep(.0,.16,n0.z-.06*vState.y+(1.-vState.y)):0.;
   float relight=1.+.34*(dot(n,L)-dot(n0,L));
-  vec3 col=mix(enamel(vId.y,n),paint.rgb*relight,lit);
+  vec3 base=enamel(vId.y,n), albedo=paint.rgb;
+  if(vId.y>9.5){
+    vec2 cv=(uv*2048.-vec2(700.,345.))/400.;
+    albedo=texture(uCrew,cv).rgb;
+    lit*=uCrewOn*step(0.,min(cv.x,cv.y))*step(max(cv.x,cv.y),1.);
+    // paint that disagrees with the surface under it is glass glare or a
+    // neighbour's edge: leave it off the mesh so nothing ghosts when parts move
+    vec3 dif=abs(albedo-enamel(vId.y,n0));
+    float off=smoothstep(.24,.42,max(dif.r,max(dif.g,dif.b)));
+    if(vId.y==14.) off*=1.-smoothstep(.10,.22,albedo.r-albedo.b); // the amber glint is the visor's own
+    lit*=1.-off;
+  }
+  vec3 col=mix(base,albedo*relight,lit);
   col=mix(mix(ink,col,step(n0.z,.02)),col,paint.a); // overshoot becomes contour ink
-  if(vId.y>5.5){
+  if(vId.y>5.5&&vId.y<9.5){
     float glow=uHeat*(.25+.75*smoothstep(.0,.68,n.z));
     col+=vec3(1.,.35,.08)*glow;
   }
@@ -388,7 +419,7 @@ export function mountMech(canvas, onTarget) {
   const ids = new THREE.WebGLRenderTarget(1024, 1024, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
   const blank = new THREE.DataTexture(new Uint8Array([200, 195, 185, 255]), 1, 1);
   blank.needsUpdate = true;
-  const shared = { uHeat: { value: 0 }, uBones: { value: boneTex }, uPaint: { value: blank }, uField: { value: blank }, uIds: { value: ids.texture }, uPx: { value: 1000 }, uWidth: { value: 1 } };
+  const shared = { uHeat: { value: 0 }, uBones: { value: boneTex }, uPaint: { value: blank }, uField: { value: blank }, uCrew: { value: blank }, uCrewOn: { value: 0 }, uIds: { value: ids.texture }, uPx: { value: 1000 }, uWidth: { value: 1 } };
   const raw = (vs, fs, uniforms, extra) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: vs, fragmentShader: fs, uniforms: { ...shared, ...uniforms }, blending: THREE.NoBlending, ...extra });
   const over = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.DoubleSide };
   const fillMat = raw(BODY_VS, BODY_FS, { uShell: { value: 0 }, uMode: { value: 0 } }, { side: THREE.DoubleSide, alphaToCoverage: true });
@@ -401,35 +432,8 @@ export function mountMech(canvas, onTarget) {
   const meshes = [body, new THREE.Mesh(bodyGeo, shellMat), new THREE.Mesh(shadowGeo, shadowMat), new THREE.Mesh(lineGeo, lineMat), new THREE.Mesh(dotGeo, dotMat)];
   for (const m of meshes) { m.frustumCulled = false; scene.add(m); }
 
-  // Three.js objects share the hierarchy driving the skinned armor. Keep the
-  // cockpit with its hood as the glass slides away and the frame separates.
   const localPoint = (name, plate) => new THREE.Vector3(...toWorld(plate)).sub(rig[index[name]].pivot);
-  const pilot = createPilot(THREE);
-  pilot.position.copy(localPoint('hood', [876, 565, 145]));
-  pilot.scale.setScalar(145 * S);
-  pilot.rotation.y = -.45;
-  R.hood.add(pilot);
-
-  // The console sits in front of the seat and tucks under the red sill.
-  const dash = new THREE.Group();
-  dash.position.copy(localPoint('hood', [843,563,226]));
-  dash.scale.setScalar(S);
-  dash.rotation.set(.3,-.38,0);
-  R.hood.add(dash);
-  const block = new THREE.BoxGeometry();
-  function panel(x,y,z,w,h,d,color) {
-    const obj = new THREE.Mesh(block,new THREE.MeshLambertMaterial({color}));
-    obj.position.set(x,y,z);
-    obj.scale.set(w,h,d);
-    dash.add(obj);
-  }
-  panel(0,0,0,108,39,32,0x36383e);
-  panel(0,17,0,105,11,35,0x565962);
-  panel(-9,23,0,44,3,22,0x68e6fa);
-  panel(29,23,-5,13,4,11,0xff6419);
-  const key = new THREE.DirectionalLight(0xfff3dc, 2.2);
-  key.position.set(-3, 5, 4);
-  scene.add(R.root, new THREE.HemisphereLight(0xfff9ef, 0x8b8591, 2), key);
+  scene.add(R.root); // carries the discharge; everything else is skinned
 
   // Only the glass triangles need a second pass, in front of the pilot.
   const pane = new THREE.BufferGeometry(), paneIndices = [];
@@ -448,10 +452,10 @@ export function mountMech(canvas, onTarget) {
   R.faR.add(sparks.group);
 
   const targets = {
-    pilot: [pilot, new THREE.Vector3(-.29,1.03,.22)],
+    pilot: [R.seat, localPoint('seat', [826, 458, 100])], // just left of the helmet
     intake: [R.podR, localPoint('podR', [1184, 344, -35])],
     armor: [R.pauL, localPoint('pauL', [564, 492, 90])],
-    sparks: [sparks.group, new THREE.Vector3(32, 22, 0)],
+    sparks: [sparks.group, new THREE.Vector3(30, 64, 0)],
     joint: [R.thL, localPoint('thL', [709, 1240, 148])],
   };
   const pins = Object.entries(targets), target = new THREE.Vector3();
@@ -644,9 +648,16 @@ export function mountMech(canvas, onTarget) {
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onBack);
 
-  const img = new Image();
+  const img = new Image(), crew = new Image();
+  let waiting = 2;
   const start = () => {
-    if (dead) return;
+    if (dead || --waiting) return;
+    if (crew.naturalWidth) {
+      const t = new THREE.Texture(crew);
+      t.flipY = false; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      t.needsUpdate = true;
+      shared.uCrew.value = t; shared.uCrewOn.value = 1;
+    }
     if (img.naturalWidth) {
       const [t, field] = keyPainting(img);
       field.minFilter = field.magFilter = THREE.LinearFilter;
@@ -662,7 +673,10 @@ export function mountMech(canvas, onTarget) {
   };
   img.onload = start;
   img.onerror = () => { console.warn('mech.webp failed to load, using procedural enamel'); start(); };
+  crew.onload = start;
+  crew.onerror = () => { console.warn('canopy.webp failed to load, using procedural enamel'); start(); };
   img.src = new URL('./mech.webp', import.meta.url).href;
+  crew.src = new URL('./canopy.webp', import.meta.url).href;
 
   return {
     setAssembly(v) {
@@ -688,13 +702,12 @@ export function mountMech(canvas, onTarget) {
       window.removeEventListener('resize', resize);
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onBack);
-      img.onload = img.onerror = null;
+      img.onload = img.onerror = crew.onload = crew.onerror = null;
       for (const g of [bodyGeo, lineGeo, dotGeo, shadowGeo]) g.dispose();
       for (const m of [fillMat, idMat, shellMat, lineMat, dotMat, shadowMat]) m.dispose();
       if (shared.uPaint.value !== blank) { shared.uPaint.value.dispose(); shared.uField.value.dispose(); }
+      if (shared.uCrew.value !== blank) shared.uCrew.value.dispose();
       blank.dispose(); boneTex.dispose(); ids.dispose();
-      pilot.traverse(obj => { if (obj.isMesh) { obj.geometry.dispose(); obj.material.dispose(); } });
-      block.dispose(); dash.children.forEach(obj => obj.material.dispose());
       sparks.dispose();
       pane.dispose(); paneMat.dispose();
       renderer.dispose();

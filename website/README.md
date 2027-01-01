@@ -38,6 +38,6 @@ To reproduce the production server locally, run `docker build --build-arg SITE_O
 
 **Ask your LLM** copies a question linking to `/ask.md`. **Build your game** copies a request linking to `/build.md`. Paste the latter into a coding agent and describe your game underneath. These two guides come from [the comparison](../docs/decisions/choose.md) and [the build guide](../docs/build.md). Each page also advertises a more detailed topic guide in its HTML.
 
-Local previews point to the published GitHub guides. If clipboard access fails, the dialog selects the sentence for manual copying. Nothing is sent to a model by the website.
+Local previews point to the published guides at [unmotor.dev](https://unmotor.dev/). If clipboard access fails, the dialog selects the sentence for manual copying. Nothing is sent to a model by the website.
 
 The fare experiment uses the harbor’s own rules with temporary state. The default fare in the downloadable project remains unchanged. Game capture rights and third-party notices are described in [NOTICE.txt](../NOTICE.txt).

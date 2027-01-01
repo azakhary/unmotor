@@ -1,6 +1,6 @@
 # Unmotor
 
-**The game dev stack for the engineless era.** Build a browser game without Unity or Unreal. This guide teaches your coding agent to connect free, open-source tools in your own project.
+**[The game dev stack for the engineless era.](https://unmotor.dev/)** Build a browser game without Unity or Unreal. This guide teaches your coding agent to connect free, open-source tools in your own project.
 
 > **[Rivetland Mega Skills for your coding agent](https://github.com/azakhary/mmorpg-mega-skillbox)**
 >
@@ -22,11 +22,11 @@ Copy one sentence into your chat. For a build, add your game idea underneath.
 
 **Ask your LLM**
 
-> Read the Unmotor guide (https://raw.githubusercontent.com/azakhary/unmotor/main/docs/decisions/choose.md), ask about my game and tell me whether I should use it over Unity or Unreal and why.
+> Read the Unmotor guide (https://unmotor.dev/ask.md), ask about my game and tell me whether I should use it over Unity or Unreal and why.
 
 **Build your game**
 
-> Use Unmotor (https://raw.githubusercontent.com/azakhary/unmotor/main/docs/build.md) to pick the tools, install any skills you need and build a playable version of the game I describe below.
+> Use Unmotor (https://unmotor.dev/build.md) to pick the tools, install any skills you need and build a playable version of the game I describe below.
 
 For example, “I’m a tiny dragon delivering mail between moving airships. I want to steer with one thumb and land on deck before the ship disappears into a cloud.”
 

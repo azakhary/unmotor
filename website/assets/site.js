@@ -20,9 +20,9 @@ document.addEventListener('keydown',e=>{
 // One click copies one sentence. Local previews use the public guides so the
 // recipient never needs access to the developer's machine.
 const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
-const raw='https://raw.githubusercontent.com/azakhary/unmotor/main/docs/'
-const askURL=local?raw+'decisions/choose.md':location.origin+'/ask.md'
-const buildURL=local?raw+'build.md':location.origin+'/build.md'
+const publicOrigin=local?'https://unmotor.dev':location.origin
+const askURL=publicOrigin+'/ask.md'
+const buildURL=publicOrigin+'/build.md'
 const prompts={
   ask:{
     text:`Read the Unmotor guide (${askURL}), ask about my game and tell me whether I should use it over Unity or Unreal and why.`,
