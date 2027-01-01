@@ -1,0 +1,24 @@
+{
+  "name": "unmotor-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node build.mjs && node serve.mjs",
+    "build": "node build.mjs",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "@fontsource-variable/space-grotesk": "^6.0.2",
+    "@fontsource/anton": "^6.0.2",
+    "lucide-static": "^1.98.0",
+    "markdown-it": "^15.3.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/azakhary/unmotor.git",
+    "directory": "website"
+  }
+}

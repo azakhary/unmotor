@@ -1,0 +1,20 @@
+Unmotor
+Copyright (c) 2027 Unmotor contributors
+
+The MIT license in LICENSE covers the project's original code, documentation
+and mech example, including its AI-assisted paint and poster.
+
+Game screenshots
+The website/assets/rivetland-*.webp and website/assets/everybody.webp files
+show development builds of Rivetland and Everybody Through. These images
+are included to illustrate the game studies. Their owners retain the rights
+to the games and artwork. The MIT grant does not cover these screenshots.
+
+Third-party components
+Three.js and PixiJS supply the graphics runtimes. The website includes
+Plus Jakarta Sans and Anton from Fontsource and Lucide icons. The build
+copies their license notices to the published assets directory. The
+standalone mech archive includes the notices for its own dependencies.
+
+Other packages and linked tools, models, data and artwork retain their
+respective licenses. A directory listing grants no redistribution rights.

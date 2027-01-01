@@ -1,0 +1,5 @@
+{
+  "fare": 3,
+  "crossingMs": 3600,
+  "piers": ["Pine Bay", "Sunset Quay"]
+}

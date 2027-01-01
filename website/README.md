@@ -1,0 +1,37 @@
+# Unmotor website
+
+The site builds from this folder and the [main guide](../README.md) in the same checkout. It includes a Three.js mech, the playable harbor, the tool directory and model benchmarks. No API keys are required.
+
+## Preview
+
+Run these commands at the **repository root** with Node 24, npm and a system `zip` command.
+
+```sh
+npm ci
+npm --prefix website ci
+npm run site
+```
+
+Open [the local preview](http://127.0.0.1:4178/). Rebuild after edits with `npm run build:site` and refresh. Use `npm run check:site` to check the generated pages and agent handoffs.
+
+## Static hosting
+
+Run both installs above. Then run `npm run build:site` and serve **website/dist** from the root of an HTTPS origin with directory indexes. The project uses root-relative routes. If your host uses a subpath, configure a custom domain or rewrite the routes first.
+
+To put absolute links in downloaded Markdown and agent briefs, set `SITE_ORIGIN` to the final origin at build time. Without it, generated links are root-relative and the local server resolves them against the current preview. For example, test with `SITE_ORIGIN=https://example.org npm run build:site`. Use your own host for a release.
+
+The checks workflow tests pushes and pull requests. Hosting is separate. A successful build creates files locally without deploying them.
+
+## What to edit
+
+- Add a guide in [docs](../docs/) and include it in [the index generator](../tools/index.mjs). Run `node tools/index.mjs` to regenerate the reading lists.
+- Propose a new tool in [the directory](../docs/tools.md). Maintainers can add its exact name to [selected-tools.txt](selected-tools.txt) in the same PR to feature it. Removing or renaming a featured tool requires updating both files.
+- Edit [benchmark tables and briefs](../docs/benchmarks.md) together. Keep the benchmark names in the tables and task headings identical. Link results to evidence.
+- Change the homepage and page templates in [build.mjs](build.mjs), short explanations in [topics.mjs](topics.mjs) and styling in [assets/style.css](assets/style.css).
+- [The mech guide](assets/mech/README.md) covers the slider, rig and projected paint. Drag from one end to the other, then return to the same middle position. The pose should match. Play resumes the loop. The source archive and standalone mech archive include license notices.
+
+## Ask your LLM
+
+The copy button includes the editable question and current page’s Markdown guide URL. On localhost it includes the guide text by default so hosted chats can read it. The browser never sends a message to another service.
+
+The fare experiment uses the harbor’s own rules with temporary state. The default fare in the downloadable project remains unchanged. Game capture rights and third-party notices are described in [NOTICE.txt](../NOTICE.txt).

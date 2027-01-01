@@ -1,0 +1,28 @@
+{
+  "name": "unmotor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite examples/harbor --host 127.0.0.1",
+    "build": "vite build examples/harbor --base ./",
+    "test": "node --test examples/harbor/*.test.js",
+    "docs:check": "node tools/check-links.js",
+    "build:site": "npm run build && npm --prefix website run build",
+    "site": "npm run build:site && npm --prefix website run serve",
+    "check:site": "node tools/check-site.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "pixi.js": "8.24.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.5"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/azakhary/unmotor.git"
+  },
+  "description": "The game dev stack for the engineless era. Open tools, guides for coding agents and a playable example."
+}

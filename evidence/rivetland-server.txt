@@ -1,0 +1,11 @@
+Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running unittests src/lib.rs (target/debug/deps/mmorpg-d4b8c4cfe2e39215)
+
+running 5 tests
+test transit::regional::passage::tests::no_ticket_means_back_on_the_departure_pier_even_at_the_last_moment ... ok
+test transit::regional::passage::tests::both_directions_reserve_until_departure_and_deliver_one_paid_leg ... ok
+test transit::regional::passage::tests::each_zip_finishes_one_course_after_its_own_launch ... ok
+test adventure::tickets::tests::only_the_correct_quay_sells_each_direction_and_each_crossing_takes_one ... ok
+test adventure::passage::tests::each_invitation_allows_one_departure_at_its_own_stop ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 301 filtered out; finished in 0.01s

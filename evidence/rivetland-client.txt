@@ -1,0 +1,47 @@
+✔ the clerk sells a personal one-way ticket, which only the right conductor can take (2.148833ms)
+✔ the foxes route reaches level six at the quay with posting 17 first (5.280584ms)
+✔ the pigs route reaches level six at the quay with posting 18 first (2.378666ms)
+✔ an early visitor can deliver lunch, return to Marit and later take the hamper without the orchard (0.622959ms)
+✔ Toby's route counts both observations once per attempt and leaves the south road open (1.552541ms)
+✔ a full bag keeps the coffee reward pending until a sale, then pays once (0.676292ms)
+✔ Kit, Ada, Cem and Leyla stock affordable supplies along the route (0.486584ms)
+✔ the first road never depends on a scheduled appearance or a hidden worker (2.436792ms)
+✔ grey sheep leave a clear east sign and have room to graze on both sides of the trail (0.206916ms)
+✔ delayed input and coalesced snapshots keep the arc moving at 100 ms RTT with ±30 ms jitter (1.945ms)
+✔ a lost sender cannot send a forecast through a low ceiling, wall or unknown ground (0.323042ms)
+✔ equal-sequence fallback consumes exactly the covered prefix, including an unsent partial batch (1.176333ms)
+✔ standing leap sends only the edge, steering and moving flight retain exact tick boundaries (0.278584ms)
+✔ a back-to-back launch still descends when the landing and next jump share a broadcast (0.229ms)
+✔ a budget counts what its modules import, once, and the files it names (0.892292ms)
+✔ groups add up, and a place does not pay for what the player already has (6.389666ms)
+✔ says what grew, what it is made of and which file holds the number (0.173ms)
+✔ a new place, a file that is gone and a wrong name cannot slip through (0.139583ms)
+✔ the start of the game loads nothing that belongs to one place (1385.703ms)
+✔ village globs keep local actors and their days behind the right lazy import (14.426292ms)
+✔ the people of a place with a drawer for them come out of it, with their days as addresses (14.632375ms)
+✔ a file belongs to the place that its path names (0.111542ms)
+✔ every place has its pack, and its assets carry its name (1.858708ms)
+✔ every place has a budget for what it brings (0.692708ms)
+✔ a place is fetched once, however many ask (0.218208ms)
+✔ painters receive a shared coat once, whether they arrive before or after its places (0.129917ms)
+✔ where everything is there from the start nothing is fetched (0.058292ms)
+✔ a place that did not arrive can be asked for again (0.280917ms)
+✔ something nearby stays between ask and drop (2.682792ms)
+✔ whoever turns back beyond drop gives up the download, and a late one is freed (0.320959ms)
+✔ a room unregisters its scripts on a failed visit and on release before another visit (0.423584ms)
+✔ a horse that grazed out of sight resumes on the same frame without posing while hidden (14.824709ms)
+✔ after mooring the oars resume at the same angles, handles and blade tips as resting in the boat (0.400292ms)
+✔ street art covers the coastal road and the city without enlarging either driving area (180.870625ms)
+✔ street models wait their turn, drop abandoned depots and retain unchanged parked matrices (4.307458ms)
+✔ Knock ships the approved component as inert data under a hashed name (626.554208ms)
+✔ only the latest visit can supply bodies, even after a return or disposal (1.44125ms)
+✔ a failed request backs off without keeping the previous village loaded (1.097542ms)
+✔ a distant shift releases its bodies and rejoins the compiled day at the current instant (7.157458ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15449.966792
