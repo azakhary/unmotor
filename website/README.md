@@ -20,7 +20,11 @@ Run both installs above. Then run `npm run build:site` and serve **website/dist*
 
 To put absolute links in downloaded Markdown and agent briefs, set `SITE_ORIGIN` to the final origin at build time. Without it, generated links are root-relative and the local server resolves them against the current preview. For example, test with `SITE_ORIGIN=https://example.org npm run build:site`. Use your own host for a release.
 
-The checks workflow tests pushes and pull requests. Hosting is separate. A successful build creates files locally without deploying them.
+## Railway
+
+Connect the repository root on `main` to a Railway service. Set `SITE_ORIGIN` to the public HTTPS origin in service variables and deploy. Railway builds the [Dockerfile](../Dockerfile), runs the checks and routes traffic to Caddy after the homepage responds. Caddy serves only the generated files. Changes to the public origin require a rebuild.
+
+To reproduce the production server locally, run `docker build --build-arg SITE_ORIGIN=http://localhost:8080 -t unmotor .` and `docker run --rm -p 127.0.0.1:8080:8080 unmotor`. Check [the agent index](http://localhost:8080/llms.txt). If the build cannot find the guide or the harbor, check that the build context is the repository root.
 
 ## What to edit
 

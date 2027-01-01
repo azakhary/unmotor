@@ -1,0 +1,9 @@
+.git
+**/node_modules
+**/dist
+**/dist-next
+**/dist-old
+**/.env*
+**/*.local
+**/*.log
+**/.DS_Store

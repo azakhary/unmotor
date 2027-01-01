@@ -23,6 +23,7 @@ const url=id=>id==='index'?'/docs/':'/docs/'+id+'/'
 const docs={}, meta={}
 const files=fs.globSync([
   'README.md','CONTRIBUTING.md','AGENTS.md','LICENSE','NOTICE.txt','llms.txt','.gitignore',
+  'Dockerfile','Caddyfile','.dockerignore','railway.json',
   '.github/pull_request_template.md','.github/workflows/*.yml','package.json','package-lock.json',
   'docs/**/*.md','evidence/*.{txt,md}','examples/harbor/*.{md,js,json,html}','tools/*.{mjs,js}',
   'website/{.gitignore,README.md,package.json,package-lock.json,selected-tools.txt}',
