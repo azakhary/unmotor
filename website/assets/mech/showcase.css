@@ -4,6 +4,13 @@
   position:absolute; inset:0; width:100%; height:100%;
   overflow:visible; pointer-events:none;
 }
+/* The transparent canvas occludes the backend branches as the legs move.
+   The opaque poster needs cuts at the two shins instead. */
+.ready .branches {z-index:-1}
+.model:not(.ready) .branches {
+  clip-path:polygon(-10% 150%, -10% 0, 32% 0, 32% 85%, 40% 85%, 40% 0,
+    58% 0, 58% 85%, 76% 85%, 76% 0, 110% 0, 110% 150%);
+}
 .annotations path {
   fill:none; stroke:#292927; stroke-width:1; vector-effect:non-scaling-stroke;
   filter:drop-shadow(0 1px .3px #fff9);
@@ -61,5 +68,5 @@
   .diagram .hud {top:auto; max-width:none; bottom:calc(50% + 3 * var(--step))}
   .diagram .hud .health {width:clamp(112px,33vw,150px)}
   .annotations circle {r:.92px}
-  .annotations:not(.positioned) {visibility:hidden}
+  .diagram:not(.positioned) .annotations {visibility:hidden}
 }

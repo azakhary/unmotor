@@ -37,21 +37,37 @@ function fallback(){
 }
 // The standalone download has no site links or leaders.
 function trackLabels(){
+  const diagram=box.querySelector('.diagram')
+  const backend=diagram.querySelector('[data-point="backend"]')
+  if(!backend)return
   const pins=new Map()
-  for(const label of box.querySelectorAll('[data-tool]')){
-    const key=label.dataset.tool
-    const group=box.querySelector('[data-point="'+key+'"]')
-    const path=group.querySelector('path'), dot=group.querySelector('circle')
-    for(const event of ['mouseenter','mouseleave','focus','blur']){
-      label.addEventListener(event,()=>group.classList.toggle('highlight',label.matches(':hover,:focus-visible')))
-    }
-    pins.set(key,{label,path,dot})
+  const branches=[]
+  function point(group){
+    return {path:group.querySelector('path'),dot:group.querySelector('circle')}
   }
-  if(!pins.size)return
+  const junction=point(backend)
+  for(const label of diagram.querySelectorAll('[data-tool]')){
+    const key=label.dataset.tool
+    const group=diagram.querySelector('[data-point="'+key+'"]')
+    const pin={label,...point(group)}
+    for(const event of ['mouseenter','mouseleave','focus','blur']){
+      label.addEventListener(event,()=>{
+        group.classList.toggle('highlight',label.matches(':hover,:focus-visible'))
+        if(!pin.dot)backend.classList.toggle('highlight',!!diagram.querySelector('.branches .highlight'))
+      })
+    }
+    if(!pin.dot)branches.push(pin)
+    pins.set(key,pin)
+  }
+
+  // Both backend labels join one vertical stem, halfway down to the ground.
+  function connect(x,y){
+    junction.path.setAttribute('d','M'+x+' '+y+' V76')
+    for(const branch of branches)branch.path.setAttribute('d',branch.stem+' H'+x)
+  }
   // The text can extend beyond the square on a phone. Only measure on resize.
-  const svg=box.querySelector('.annotations')
   const place=()=>{
-    const board=svg.getBoundingClientRect()
+    const board=diagram.getBoundingClientRect()
     if(!board.width)return
     const scale=100/board.width
     for(const pin of pins.values()){
@@ -60,19 +76,22 @@ function trackLabels(){
       const x=((left?rect.right:rect.left)-board.left)*scale
       const y=(rect.top+rect.height/2-board.top)*scale
       pin.stem='M'+x+' '+y+' H'+(x+(left?4:-4))
-      pin.path.setAttribute('d',pin.stem+' L'+pin.dot.getAttribute('cx')+' '+pin.dot.getAttribute('cy'))
+      if(pin.dot)pin.path.setAttribute('d',pin.stem+' L'+pin.dot.getAttribute('cx')+' '+pin.dot.getAttribute('cy'))
+      else pin.stem+=left?' L30 76':' L70 76'
     }
-    svg.classList.add('positioned')
+    connect(junction.dot.getAttribute('cx'),junction.dot.getAttribute('cy'))
+    diagram.classList.add('positioned')
   }
   place()
-  new ResizeObserver(place).observe(svg.parentElement)
+  new ResizeObserver(place).observe(diagram)
   return (name,x,y)=>{
-    const pin=pins.get(name)
+    const pin=name==='backend'?junction:pins.get(name)
     if(!pin)return
     const u=x.toFixed(2), v=y.toFixed(2)
     if(pin.u===u && pin.v===v)return
     pin.u=u;pin.v=v
-    pin.path.setAttribute('d',pin.stem+' L'+u+' '+v)
+    if(pin===junction)connect(u,v)
+    else pin.path.setAttribute('d',pin.stem+' L'+u+' '+v)
     pin.dot.setAttribute('cx',u)
     pin.dot.setAttribute('cy',v)
   }

@@ -137,24 +137,31 @@ const labels=[
   ['wrist', 'bitECS', 'Tracks game objects', 'rules', 5, 52, 16, 48],
   ['forearm', 'Suno', 'Generates music', 'audio', 94, 52, 81, 48],
   ['joint', 'Sculta', '3D modeling with AI agents', 'worlds', 15, 72, 37, 64],
-  ['leg', 'Capacitor', 'Builds iOS and Android apps', 'shipping', 85, 73, 71, 72],
-  ['ankle', 'Node.js', 'Runs game servers', 'multiplayer', 18, 89, 33, 82],
-  ['heel', 'SpacetimeDB', 'Keeps players in sync', 'multiplayer', 82, 89, 73, 80]
+  ['leg', 'Capacitor', 'Builds iOS and Android apps', 'shipping', 85, 73, 71, 72]
+]
+const backendLabels=[
+  ['node', 'Node.js', 'Runs game servers', 'multiplayer', 18, 89],
+  ['spacetime', 'SpacetimeDB', 'Keeps players in sync', 'multiplayer', 82, 89]
 ]
 // Phones space each pair of labels one row apart, centered on the canvas.
-const middleRow=(labels.length/2-1)/2
+const allLabels=[...labels,...backendLabels]
+const middleRow=(allLabels.length/2-1)/2
 const artboard=`<figure class="model" id="model" aria-label="Interactive mech assembly">
 <div class="diagram">
 <img id="poster" src="/assets/mech/poster.webp" alt="A helmeted pilot in an ivory and red mech with a wireframe leg and a glowing fusion core at the elbow" width="1300" height="1300">
 <canvas id="mech" aria-label="Animated 3D mech with a pilot under glass and a fusion core at the elbow. Use the Assemble slider to separate and reconnect its parts."></canvas>
 <svg class="annotations" viewBox="0 0 100 100" aria-hidden="true">
 ${labels.map(([key,,,,x,y,u,v])=>`<g data-point="${key}"><path d="M${x} ${y} H${x+(x<50?4:-4)} L${u} ${v}"/><circle cx="${u}" cy="${v}" r=".52"/></g>`).join('')}
+<g data-point="backend"><path d="M49 60 V76"/><circle cx="49" cy="60" r=".52"/></g>
+</svg>
+<svg class="annotations branches" viewBox="0 0 100 100" aria-hidden="true">
+${backendLabels.map(([key,,,,x,y])=>`<g data-point="${key}"><path d="M${x} ${y} H${x+(x<50?4:-4)} L${x<50?30:70} 76 H49"/></g>`).join('')}
 </svg>
 <a class="callout hud" href="/stack/ui/">
   <span class="health" aria-hidden="true"><b>HP</b><i></i><b>80</b></span>
   <strong>PixiJS UI</strong><span>Health bars and menus</span>
 </a>
-${labels.map(([key,tool,task,topic,x,y],i)=>`<a class="callout ${x<50?'left':'right'}" data-tool="${key}" href="/stack/${topic}/" style="--edge:${x<50?x:100-x}%;--y:${y}%;--row:${Math.floor(i/2)-middleRow}"><strong>${esc(tool)}</strong><span>${esc(task)}</span></a>`).join('')}
+${allLabels.map(([key,tool,task,topic,x,y],i)=>`<a class="callout ${x<50?'left':'right'}" data-tool="${key}" href="/stack/${topic}/" style="--edge:${x<50?x:100-x}%;--y:${y}%;--row:${Math.floor(i/2)-middleRow}"><strong>${esc(tool)}</strong><span>${esc(task)}</span></a>`).join('')}
 </div>
 <figcaption class="control" hidden><button type="button" id="motion" aria-label="Pause animation" title="Pause animation">${icon('pause')}${icon('play')}</button>
 <label for="assembly">Assemble</label>
