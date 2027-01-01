@@ -23,6 +23,19 @@ for(const page of pages){
     assert(existsSync(path.join(root,file,file.endsWith('/')?'index.html':'')),page+' links to '+file)
   }
 }
+// Each mech label, including the health bar, opens its own project in a new tab.
+const callouts=read('index.html').match(/<a\b[^>]*class="callout\b[^>]*>/g) ?? []
+assert.equal(callouts.length,13,'Expected all homepage mech links')
+const destinations=new Set()
+for(const tag of callouts){
+  const href=new URL(tag.match(/href="([^"]+)"/)?.[1])
+  assert.equal(href.protocol,'https:',tag)
+  assert.notEqual(href.hostname,'unmotor.dev',tag)
+  assert.match(tag,/target="_blank"/)
+  assert.match(tag,/rel="[^"]*\bnoopener\b/)
+  assert(!destinations.has(href.href),'Duplicate mech destination: '+href.href)
+  destinations.add(href.href)
+}
 // README readers and visitors should ask the same question, even without link access.
 const question=read('source/README.md').match(/\*\*Ask your LLM\*\*\n+> (.+)/)?.[1]
 assert(question?.includes('https://unmotor.dev/ask.md'),'README needs the public Ask prompt')

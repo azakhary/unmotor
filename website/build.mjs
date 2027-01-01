@@ -138,24 +138,25 @@ const otherGames=cases.slice(1).map(([id,name,type,text])=>`<a class="game" href
 // Label placement and non-WebGL targets are percentages of the poster.
 // Live targets follow projected bones in viewer.js.
 const labels=[
-  ['pilot', 'Humanoit', 'Human character editor', 'characters', 27, 4, 43, 24],
-  ['intake', 'Three.js', '3D rendering for the web', 'runtime', 73, 4, 61, 18],
-  ['armor', 'Blender', '3D modeling and rendering', 'worlds', 15, 20, 29, 25],
-  ['shoulder', 'WebGPU', 'Uses the graphics chip', 'runtime', 85, 20, 72, 25],
-  ['arm', 'ElevenLabs', 'Voices and sound effects', 'audio', 12, 36, 27, 39],
-  ['sparks', 'NixieFX', 'Particle effects and spells', 'effects', 88, 36, 78, 34],
-  ['wrist', 'bitECS', 'Tracks game objects', 'rules', 5, 52, 16, 48],
-  ['forearm', 'Suno', 'Generates music', 'audio', 94, 52, 81, 48],
-  ['joint', 'Sculta', '3D modeling with AI agents', 'worlds', 15, 72, 37, 64],
-  ['leg', 'Capacitor', 'Builds iOS and Android apps', 'shipping', 85, 73, 71, 72]
+  ['pilot', 'Humanoit', 'Human character editor', 'https://humanoit.dev/', 27, 4, 43, 24],
+  ['intake', 'Three.js', '3D rendering for the web', 'https://threejs.org/', 73, 4, 61, 18],
+  ['armor', 'Blender', '3D modeling and rendering', 'https://www.blender.org/', 15, 20, 29, 25],
+  ['shoulder', 'WebGPU', 'Uses the graphics chip', 'https://webgpu.org/', 85, 20, 72, 25],
+  ['arm', 'ElevenLabs', 'Voices and sound effects', 'https://elevenlabs.io/', 12, 36, 27, 39],
+  ['sparks', 'NixieFX', 'Particle effects and spells', 'https://nixiefx.com/', 88, 36, 78, 34],
+  ['wrist', 'bitECS', 'Tracks game objects', 'https://github.com/NateTheGreatt/bitECS', 5, 52, 16, 48],
+  ['forearm', 'Suno', 'Generates music', 'https://suno.com/', 94, 52, 81, 48],
+  ['joint', 'Sculta', '3D modeling with AI agents', 'https://github.com/wrong-nebula/sculta', 15, 72, 37, 64],
+  ['leg', 'Capacitor', 'Builds iOS and Android apps', 'https://capacitorjs.com/', 85, 73, 71, 72]
 ]
 const backendLabels=[
-  ['node', 'Node.js', 'Runs game servers', 'multiplayer', 18, 89],
-  ['spacetime', 'SpacetimeDB', 'Keeps players in sync', 'multiplayer', 82, 89]
+  ['node', 'Node.js', 'Runs game servers', 'https://nodejs.org/', 18, 89],
+  ['spacetime', 'SpacetimeDB', 'Keeps players in sync', 'https://spacetimedb.com/', 82, 89]
 ]
 // Phones space each pair of labels one row apart, centered on the canvas.
 const allLabels=[...labels,...backendLabels]
 const middleRow=(allLabels.length/2-1)/2
+const toolLink=href=>`href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-description="Opens in a new tab"`
 const artboard=`<figure class="model" id="model" aria-label="Interactive mech assembly">
 <div class="diagram">
 <img id="poster" src="/assets/mech/poster.webp" alt="A helmeted pilot in an ivory and red mech with a wireframe leg and a glowing fusion core at the elbow" width="1300" height="1300">
@@ -167,11 +168,11 @@ ${labels.map(([key,,,,x,y,u,v])=>`<g data-point="${key}"><path d="M${x} ${y} H${
 <svg class="annotations branches" viewBox="0 0 100 100" aria-hidden="true">
 ${backendLabels.map(([key,,,,x])=>`<g data-point="${key}"><path d="M${x<50?13:90} 85 L${x<50?45:55} 78 H49"/></g>`).join('')}
 </svg>
-<a class="callout hud" href="/stack/ui/">
+<a class="callout hud" ${toolLink('https://pixijs.com/')}>
   <span class="health" aria-hidden="true"><b>HP</b><i></i><b>80</b></span>
   <strong>PixiJS UI</strong><span>Health bars and menus</span>
 </a>
-${allLabels.map(([key,tool,task,topic,x,y],i)=>`<a class="callout ${x<50?'left':'right'}" data-tool="${key}" href="/stack/${topic}/" style="--edge:${x<50?x:100-x}%;--y:${y}%;--row:${Math.floor(i/2)-middleRow}"><strong>${esc(tool)}</strong><span>${esc(task)}</span></a>`).join('')}
+${allLabels.map(([key,tool,task,href,x,y],i)=>`<a class="callout ${x<50?'left':'right'}" data-tool="${key}" ${toolLink(href)} style="--edge:${x<50?x:100-x}%;--y:${y}%;--row:${Math.floor(i/2)-middleRow}"><strong>${esc(tool)}</strong><span>${esc(task)}</span></a>`).join('')}
 </div>
 <figcaption class="control" hidden><button type="button" id="motion" aria-label="Pause animation" title="Pause animation">${icon('pause')}${icon('play')}</button>
 <label for="assembly">Assemble</label>
