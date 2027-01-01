@@ -19,6 +19,7 @@ Unmotor collects free and open-source tools, agent skills and examples from real
 | Movement and collision | [Rapier and Recast](guides/production.md) for character movement, obstacles and walkable paths |
 | Combat and quests | [Hit timing and rewards](https://github.com/azakhary/mmorpg-mega-skillbox/blob/main/combat-and-progression/SKILL.md), [quest routes](https://github.com/azakhary/mmorpg-mega-skillbox/blob/main/designing-quest-routes/SKILL.md) and [branching dialogue](https://github.com/azakhary/mmorpg-mega-skillbox/blob/main/writing-quests/SKILL.md) |
 | Visual effects and sound | [NixieFX](guides/effects.md) for particles and spells, [Web Audio and animation timing](recipes/impact.md) for matching a sound to a hit |
+| Music, voices and sound effects | [Web Audio](guides/audio.md) for recordings and playback, with optional services Suno for music and ElevenLabs for voices and effects |
 | Multiplayer | [Node.js and Colyseus](guides/networking.md) for rooms, [SpacetimeDB](guides/persistent-worlds.md) for persistent worlds |
 | Saves and updates | [Save migrations](recipes/saves.md) for loading progress from older versions |
 | Performance | [Frame profiling](recipes/performance.md) for stutters, [region streaming](https://github.com/azakhary/mmorpg-mega-skillbox/blob/main/streaming-places/SKILL.md) for large worlds |

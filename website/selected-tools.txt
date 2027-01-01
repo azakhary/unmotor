@@ -12,6 +12,7 @@ Colyseus
 Draco
 Earcut
 Electron
+ElevenLabs
 Fastify
 fflate
 FFmpeg
@@ -59,6 +60,7 @@ Sharp
 Socket.IO
 SpacetimeDB
 Spector.js
+Suno
 Tauri
 three-mesh-bvh
 Three.js
@@ -73,5 +75,6 @@ Wagglet
 Wagglet Cursor plugin
 Web Audio API
 Web Workers
+WebGPU
 WebGPU samples
 ws

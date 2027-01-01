@@ -27,6 +27,7 @@
 
 ## Guides
 
+- [Music, character voices and sound effects](docs/guides/audio.md)
 - [Characters that survive the trip into the game](docs/guides/characters.md)
 - [The browser client](docs/guides/client.md)
 - [VFX that an agent can edit and a player can see](docs/guides/effects.md)

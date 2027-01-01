@@ -6,9 +6,11 @@ const range=box.querySelector('#assembly')
 const motion=box.querySelector('#motion')
 const dialog=document.querySelector('#handoff')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let drawHealth
 let mode=reduced.matches?'paused':'auto', visible=true, api
 function show(n){
   const percent=Math.round(n*100)
+  drawHealth?.(percent)
   range.style.setProperty('--progress',n*100+'%')
   range.setAttribute('aria-valuetext',percent+'% assembled')
   box.classList.toggle('separating',mode==='manual' && n<.63)
@@ -40,13 +42,30 @@ function trackLabels(){
     const key=label.dataset.tool
     const group=box.querySelector('[data-point="'+key+'"]')
     const path=group.querySelector('path'), dot=group.querySelector('circle')
-    const stem=path.getAttribute('d').split(' L')[0]
     for(const event of ['mouseenter','mouseleave','focus','blur']){
       label.addEventListener(event,()=>group.classList.toggle('highlight',label.matches(':hover,:focus-visible')))
     }
-    pins.set(key,{path,dot,stem})
+    pins.set(key,{label,path,dot})
   }
   if(!pins.size)return
+  // The text can extend beyond the square on a phone. Only measure on resize.
+  const svg=box.querySelector('.annotations')
+  const place=()=>{
+    const board=svg.getBoundingClientRect()
+    if(!board.width)return
+    const scale=100/board.width
+    for(const pin of pins.values()){
+      const left=pin.label.classList.contains('left')
+      const rect=pin.label.getBoundingClientRect()
+      const x=((left?rect.right:rect.left)-board.left)*scale
+      const y=(rect.top+rect.height/2-board.top)*scale
+      pin.stem='M'+x+' '+y+' H'+(x+(left?4:-4))
+      pin.path.setAttribute('d',pin.stem+' L'+pin.dot.getAttribute('cx')+' '+pin.dot.getAttribute('cy'))
+    }
+    svg.classList.add('positioned')
+  }
+  place()
+  new ResizeObserver(place).observe(svg.parentElement)
   return (name,x,y)=>{
     const pin=pins.get(name)
     if(!pin)return
@@ -59,10 +78,19 @@ function trackLabels(){
   }
 }
 async function start(){
+  const onTarget=trackLabels()
   const {mountMech}=await import('./mech/mech.js')
   const reveal=()=>{canvas.hidden=false;box.classList.add('ready');control.hidden=false}
   canvas.addEventListener('assembly',reveal,{once:true})
-  api=await mountMech(canvas, trackLabels())
+  api=await mountMech(canvas, onTarget)
+  const health=box.querySelector('.health')
+  if(health) import('./health.js')
+    .then(({mountHealth})=>mountHealth(health))
+    .then(draw=>{
+      drawHealth=draw
+      drawHealth(Math.round(range.valueAsNumber/10))
+    })
+    .catch(error=>console.warn('Using the static health bar.',error))
   canvas.addEventListener('assembly',e=>{
     if(mode==='manual')return
     range.valueAsNumber=Math.round(1000*e.detail)

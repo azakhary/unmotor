@@ -1,4 +1,4 @@
-/* The five links sit outside the silhouette. Their leader tips follow the rig. */
+/* Tool names sit outside the silhouette. Their leader tips follow the rig. */
 .diagram {container-type:inline-size}
 .annotations {
   position:absolute; inset:0; width:100%; height:100%;
@@ -13,35 +13,53 @@
   r:.42px;
 }
 .diagram .callout {
-  position:absolute; transform:translateY(-50%); padding:6px;
+  position:absolute; top:var(--y); transform:translateY(-50%); padding:5px;
   text-decoration:none; display:flex; flex-direction:column; gap:3px;
-  color:var(--ink); font-size:clamp(13px,2.2cqw,18px); line-height:1.1;
-  white-space:nowrap; letter-spacing:-.035em;
+  color:var(--ink); font-size:clamp(13px,2.6cqw,19px); line-height:1.12;
+  letter-spacing:-.035em; text-wrap:balance; width:max-content;
+  max-width:calc(var(--edge) + 10cqw);
 }
-.callout.left {text-align:right}
+.callout.left {right:calc(100% - var(--edge));text-align:right}
+.callout.right {left:calc(100% - var(--edge))}
 .callout strong {font-weight:750}
-.callout span {font-weight:500; color:var(--soft); font-size:clamp(10px,1.65cqw,14px); letter-spacing:-.015em}
+.callout span {font-weight:500; color:var(--soft); font-size:clamp(11px,2.05cqw,14px); line-height:1.25; letter-spacing:-.015em}
 .callout:is(:hover,:focus-visible) strong {color:#b52d1c; text-decoration:underline; text-underline-offset:3px}
 .annotations .highlight path {stroke:var(--hull); stroke-width:1.6}
 .annotations .highlight circle {r:.77px}
-.model.separating :is(.callout,.annotations) {opacity:0;visibility:hidden;pointer-events:none}
+.model.separating :is(.callout:not(.hud),.annotations) {opacity:0;visibility:hidden;pointer-events:none}
 .callout,.annotations {transition:opacity .18s,visibility .18s}
-.callout .part {display:none}
-@container (max-width:650px) {
-  .diagram .callout {padding:4px; min-height:42px; justify-content:center}
-  .callout span {display:none}
-  .callout .part {display:block; font-size:clamp(10px,2cqw,12px)}
-  .annotations circle {r:.57px}
-}
-@container (max-width:395px) {
-  .diagram .callout {font-size:12px;gap:2px}
-  .annotations circle {r:.68px}
-}
 
-.diagram .callout.backend {
-  top:82%;left:52%;transform:translateX(-50%);text-align:center;
+.diagram .hud {
+  bottom:92%; left:50%; transform:translateX(-50%); align-items:center;
+  text-align:center; max-width:40%; width:100%;
 }
-.callout.backend span {display:block;line-height:1.25}
-@container (max-width:520px) {
-  .diagram .callout.backend {gap:1px;min-height:0}
+.hud .health {
+  display:flex; align-items:center; gap:.55em; padding:.45em .9em;
+  width:clamp(94px,27cqw,190px); margin-bottom:3px;
+  font:700 clamp(10px,1.95cqw,14px)/1 var(--mono); color:white;
+  background:#22221f; clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+}
+.health i {
+  flex:1; height:.85em; transform:skew(-12deg);
+  background:linear-gradient(to right,#ff563e 80%,#65655f 80%);
+  mask:repeating-linear-gradient(to right,#000 0 calc(10% - 1.5px),transparent calc(10% - 1.5px) 10%);
+}
+.health canvas {display:block; flex:1; width:0; height:.85em}
+.health b:last-child {min-width:3ch;text-align:right}
+@container (max-width:500px) {
+  .diagram .callout {padding:4px; gap:2px; min-height:42px; justify-content:center}
+  .annotations circle {r:.63px}
+}
+@media (max-width:900px) {
+  .diagram .callout:not(.hud) {max-width:calc(var(--edge) + (100vw - 100cqw)/2 - 2vw)}
+}
+/* Reserve a full row for each pair even when the canvas is very small. */
+@media (max-width:590px) {
+  .diagram .callout {font-size:clamp(12px,3.2vw,14px); top:calc(50% + var(--row) * var(--step))}
+  .diagram [data-tool="arm"] {right:90%}
+  .diagram .callout span:not(.health) {font-size:clamp(10.5px,2.85vw,12px)}
+  .diagram .hud {top:auto; max-width:none; bottom:calc(50% + 3 * var(--step))}
+  .diagram .hud .health {width:clamp(112px,33vw,150px)}
+  .annotations circle {r:.92px}
+  .annotations:not(.positioned) {visibility:hidden}
 }

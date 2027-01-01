@@ -42,6 +42,8 @@ await build({
     builder.onResolve({filter:/^three$/},()=>({path:'three',external:true}))
   }}]
 })
+// Draw the health meter with the same PixiJS release as the playable harbor.
+await build({entryPoints:['assets/health.js'],bundle:true,minify:true,format:'esm',outfile:dist+'/assets/health.js'})
 fs.copyFileSync('node_modules/nixie-fx/LICENSE',dist+'/assets/mech/nixie-fx-license.txt')
 for(const [name,src] of Object.entries({body:'-variable/plus-jakarta-sans',display:'/anton'})){
   const base='node_modules/@fontsource'+src
@@ -126,22 +128,33 @@ const otherGames=cases.slice(1).map(([id,name,type,text])=>`<a class="game" href
 // Label placement and non-WebGL targets are percentages of the poster.
 // Live targets follow projected bones in viewer.js.
 const labels=[
-  ['pilot', 'Humanoit', 'Create the pilot', 'characters', 29, 6, 42, 23, 'Pilot'],
-  ['intake', 'Three.js', 'Animate the engine', 'runtime', 72, 6, 61, 16, 'Engine'],
-  ['armor', 'Blender', 'Model the armor', 'worlds', 16, 25, 30, 23, 'Armor'],
-  ['sparks', 'NixieFX', 'Ignite the core', 'effects', 86, 19.5, 78, 34, 'Fusion core'],
-  ['joint', 'Sculta', 'Shape the joint', 'worlds', 20, 74, 37, 65, 'Knee joint']
+  ['pilot', 'Humanoit', 'Human character editor', 'characters', 27, 4, 43, 24],
+  ['intake', 'Three.js', '3D rendering for the web', 'runtime', 73, 4, 61, 18],
+  ['armor', 'Blender', '3D modeling and rendering', 'worlds', 15, 20, 29, 25],
+  ['shoulder', 'WebGPU', 'Uses the graphics chip', 'runtime', 85, 20, 72, 25],
+  ['arm', 'ElevenLabs', 'Voices and sound effects', 'audio', 12, 36, 27, 39],
+  ['sparks', 'NixieFX', 'Particle effects and spells', 'effects', 88, 36, 78, 34],
+  ['wrist', 'bitECS', 'Tracks game objects', 'rules', 5, 52, 16, 48],
+  ['forearm', 'Suno', 'Generates music', 'audio', 94, 52, 81, 48],
+  ['joint', 'Sculta', '3D modeling with AI agents', 'worlds', 15, 72, 37, 64],
+  ['leg', 'Capacitor', 'Builds iOS and Android apps', 'shipping', 85, 73, 71, 72],
+  ['ankle', 'Node.js', 'Runs game servers', 'multiplayer', 18, 89, 33, 82],
+  ['heel', 'SpacetimeDB', 'Keeps players in sync', 'multiplayer', 82, 89, 73, 80]
 ]
+// Phones space each pair of labels one row apart, centered on the canvas.
+const middleRow=(labels.length/2-1)/2
 const artboard=`<figure class="model" id="model" aria-label="Interactive mech assembly">
 <div class="diagram">
 <img id="poster" src="/assets/mech/poster.webp" alt="A helmeted pilot in an ivory and red mech with a wireframe leg and a glowing fusion core at the elbow" width="1300" height="1300">
 <canvas id="mech" aria-label="Animated 3D mech with a pilot under glass and a fusion core at the elbow. Use the Assemble slider to separate and reconnect its parts."></canvas>
 <svg class="annotations" viewBox="0 0 100 100" aria-hidden="true">
 ${labels.map(([key,,,,x,y,u,v])=>`<g data-point="${key}"><path d="M${x} ${y} H${x+(x<50?4:-4)} L${u} ${v}"/><circle cx="${u}" cy="${v}" r=".52"/></g>`).join('')}
-<g data-point="backend"><path d="M52 82 V70 L49 59"/><circle cx="49" cy="59" r=".52"/></g>
 </svg>
-<a class="callout backend" data-tool="backend" href="/stack/multiplayer/"><strong>Backend</strong><span>Node.js<br>SpacetimeDB</span></a>
-${labels.map(([key,tool,task,topic,x,y,,,part])=>`<a class="callout ${x<50?'left':'right'}" data-tool="${key}" href="/stack/${topic}/" style="${x<50?'right:'+ (100-x):'left:'+x}%;top:${y}%"><strong>${tool}</strong><span>${task}</span><span class="part">${part}</span></a>`).join('')}
+<a class="callout hud" href="/stack/ui/">
+  <span class="health" aria-hidden="true"><b>HP</b><i></i><b>80</b></span>
+  <strong>PixiJS UI</strong><span>Health bars and menus</span>
+</a>
+${labels.map(([key,tool,task,topic,x,y],i)=>`<a class="callout ${x<50?'left':'right'}" data-tool="${key}" href="/stack/${topic}/" style="--edge:${x<50?x:100-x}%;--y:${y}%;--row:${Math.floor(i/2)-middleRow}"><strong>${esc(tool)}</strong><span>${esc(task)}</span></a>`).join('')}
 </div>
 <figcaption class="control" hidden><button type="button" id="motion" aria-label="Pause animation" title="Pause animation">${icon('pause')}${icon('play')}</button>
 <label for="assembly">Assemble</label>
@@ -163,7 +176,7 @@ ${md.render(mechNotes)}<div class="actions"><a class="btn" href="/mech.zip" down
 page('/','Unmotor',`<section class="hero"><div class="pitch">
 <h1>The engineless<br>era.</h1>
 <p class="claim">Build games without Unity or Unreal.</p>
-<p>Unmotor shows your AI how to build your game with free, open-source tools. You own the code and pay no engine royalties.</p>
+<p>Unmotor shows your AI how to build your game with open-source tools and optional services. You own the code and pay no engine royalties.</p>
 <div class="actions">${prompts}</div>
 <p class="copy-hint">Paste into your AI chat and add your game idea.</p>
 </div>${artboard}</section>

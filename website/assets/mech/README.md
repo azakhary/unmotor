@@ -8,7 +8,10 @@ A small project can have its own editor. On this page that editor has one contro
 - **Blender** and **Sculta** are two ways to model pieces like the shoulder plate and knee joint. The geometry in this demo is generated in [JavaScript](mech-parts.js).
 - **Three.js** draws the mech and moves each joint. The website tracks the projected position of the parts so the callouts move with them.
 - **NixieFX** drives the [reactor glow](nixie/effects/coupler-bloom.json) and [eruptions](nixie/effects/coupler-sparks.json). Open [the project](nixie/vfx-editor.prj) with both files in its effects folder to edit these layers. The [Three.js integration](sparks.js) adds the molten surface and solar loops. [Particle ribbons](veils.js) flow around the elbow, and [heat distortion](heat-haze.js) bends the armor lines behind them. All the layers follow the same five-second clock so the slider can play them backwards. To inspect the air gap, hide the reactor group in the draw function. The two [metal sockets](mech-parts.js) are separate meshes attached to different bones.
-- **Backend** points to the pelvis. Node.js and SpacetimeDB are options for a multiplayer game. This demo runs entirely in the browser.
+- **PixiJS** draws the health bar on the homepage. At 80% assembly, the robot has 80 health points. The bar uses a 2D canvas and only redraws when the number changes.
+- **ElevenLabs** can create character voices and sound effects. **Suno** can generate background music. The mech demo is silent.
+- **bitECS** can track the position and health of each robot. **Node.js** can run a multiplayer match. **SpacetimeDB** can save the world and keep it in sync for all players.
+- **WebGPU** gives a browser access to the graphics chip. **Capacitor** packages a web game for iOS and Android. This demo runs in the browser with WebGL 2.
 
 ## Run the model locally
 

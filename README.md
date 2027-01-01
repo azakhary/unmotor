@@ -36,11 +36,13 @@ Developers can [run the website](https://github.com/azakhary/unmotor/blob/main/w
 
 | Job | Our first choice | Use it for |
 |---|---|---|
-| Runtime | [Three.js](https://github.com/mrdoob/three.js), TypeScript and Vite | [3D world, camera, update loop](docs/guides/client.md) |
+| 3D graphics | [Three.js](https://github.com/mrdoob/three.js) with WebGL or [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) | [Draw a 3D world in the browser](docs/guides/client.md) |
+| Game logic | TypeScript, Vite and [bitECS](https://github.com/NateTheGreatt/bitECS) for large groups | [Track characters and objects](docs/games/rivetland.md) |
 | HUD | [PixiJS](https://github.com/pixijs/pixijs) and [Layout](https://github.com/pixijs/layout) | [Menus, touch and independent scaling](docs/recipes/interface.md) |
 | Modeling | [Sculta](https://github.com/wrong-nebula/sculta) and [Blender](https://www.blender.org/) | [Models and game-specific editors](docs/guides/geometry.md) |
 | People | [Humanoit](https://humanoit.dev/) | [Editable characters and GLB export](docs/guides/characters.md) |
-| Motion, sound and particles | [NixieFX](https://nixiefx.com/), animation clips and Web Audio | [A synchronized impact](docs/recipes/impact.md) |
+| Particle effects | [NixieFX](https://nixiefx.com/) | [Time sparks and spells to an animation](docs/recipes/impact.md) |
+| Music, voices and sound effects | Web Audio for playback. Optional services include [Suno](https://suno.com/) and [ElevenLabs](https://elevenlabs.io/). | [Create a soundtrack, voice a character and play effects](docs/guides/audio.md) |
 | Multiplayer | Node.js and [Colyseus](https://github.com/colyseus/colyseus) or [SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) | [Rooms](docs/guides/networking.md) and [persistent worlds](docs/guides/persistent-worlds.md) |
 | Mobile | [Capacitor](https://github.com/ionic-team/capacitor) | [Native services and store builds](docs/guides/shipping.md) |
 | Agent knowledge | [Rivetland Mega Skills](https://github.com/azakhary/mmorpg-mega-skillbox) | [Find a workflow by task](docs/guides/skill-map.md) |

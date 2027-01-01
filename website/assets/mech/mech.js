@@ -483,7 +483,13 @@ export function mountMech(canvas, onTarget) {
     intake: [R.podR, localPoint('podR', [1184, 344, -35])],
     armor: [R.pauL, localPoint('pauL', [564, 492, 90])],
     sparks: [R.uaR, localPoint('uaR', [1504, 651, 125])],
-    backend: [R.pelvis, localPoint('pelvis', [940, 1152, 145])],
+    shoulder: [R.pauR, localPoint('pauR', [1380, 490, 160])],
+    arm: [R.faL, localPoint('faL', [515, 748, 90])],
+    wrist: [R.haL, localPoint('haL', [282, 946, 50])],
+    forearm: [R.faRs, localPoint('faRs', [1570, 910, 148])],
+    leg: [R.snR, localPoint('snR', [1355, 1380, 112])],
+    ankle: [R.ftL, localPoint('ftL', [650, 1580, 145])],
+    heel: [R.ftR, localPoint('ftR', [1410, 1550, 105])],
     joint: [R.thL, localPoint('thL', [709, 1240, 148])],
   };
   const pins = Object.entries(targets), target = new THREE.Vector3();
