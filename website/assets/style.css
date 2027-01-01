@@ -173,6 +173,9 @@ fieldset input:focus-visible+span{outline:3px solid #fff;box-shadow:0 0 0 6px va
 .verdict p{font-size:19px;max-width:48ch}
 
 /* Footer */
+footer .privacy{margin-top:16px;font-size:14px;color:#c6d1e0}
+footer .privacy summary{cursor:pointer;width:fit-content}
+footer .privacy p{margin:10px 0}
 footer{background:var(--ink);color:#fff;padding:36px 0 40px}
 .bottom{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px}
 .bottom .brand{margin-right:auto}

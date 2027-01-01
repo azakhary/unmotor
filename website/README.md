@@ -41,3 +41,9 @@ To reproduce the production server locally, run `docker build --build-arg SITE_O
 Local previews point to the published guides at [unmotor.dev](https://unmotor.dev/). If clipboard access fails, the dialog selects the prompt for manual copying. Nothing is sent to a model by the website.
 
 The fare experiment uses the harbor’s own rules with temporary state. The default fare in the downloadable project remains unchanged. Game capture rights and third-party notices are described in [NOTICE.txt](../NOTICE.txt).
+
+## Site analytics
+
+Only the production origin sends empty POSTs to the Caddy routes under `/events/`. A visible page reports a view. The Build button reports a click and attempts to copy immediately. A resolved clipboard write counts as a copy. A rejected write counts as blocked. Retrying reports another outcome without another Build click. A manual copy gesture in the prompt field is separate because the browser cannot verify the result. Ask prompts send no action events.
+
+The fixed path records the homepage or another page, an action and a frequency. Local date markers distinguish the first event across the site each UTC day, the first in the second section, and repeats. When storage is unavailable the event contributes only to totals. No analytics cookie, visitor ID, referrer path or clipboard contents are sent. The footer opt-out, Global Privacy Control, Do Not Track and automated browser flag suppress these events. Ordinary hosting logs still cover requests, including direct Markdown reads. Browser counts are estimates and can miss blocked requests or count multiple devices separately.

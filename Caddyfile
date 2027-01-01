@@ -9,5 +9,12 @@
 	header X-Content-Type-Options nosniff
 	@text path *.md *.txt /LICENSE /source/LICENSE
 	header @text Content-Type "text/plain; charset=utf-8"
+	# The edge counts these fixed paths. No application database or request body.
+	@usage {
+		method POST
+		header Origin https://unmotor.dev
+		path_regexp ^/events/(home|other)/(view|build|copied|blocked|manual)/(first|section|repeat|unknown)$
+	}
+	respond @usage 204
 	file_server
 }
