@@ -54,6 +54,7 @@
 - [Build an editor for one question](docs/recipes/level-lab.md)
 - [Move one playable scene](docs/recipes/migrate.md)
 - [Find the real bottleneck](docs/recipes/performance.md)
+- [Hide repeating textures](docs/recipes/repeating-textures.md)
 - [Keep an old save working](docs/recipes/saves.md)
 
 ## Comparisons and evidence

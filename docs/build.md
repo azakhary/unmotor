@@ -20,6 +20,10 @@ Before you write code:
 2. **Read the linked page for every row your game needs.** That includes UI and sound, even when a first version could work without them.
 3. **Ask when you cannot get something they asked for.** A missing recording or a license problem is their decision. Do not replace it silently.
 
+Before you call it done:
+
+- **Look at every large surface from far away and from above.** That means water, sand, grass, rock and walls. If you can spot the same patch twice, [hide the repeat](recipes/repeating-textures.md).
+
 ## The full catalog
 
 Everything below is optional and can be combined with tools from anywhere. Unmotor collects free and open-source tools, agent skills and examples from real games.
@@ -37,6 +41,7 @@ Everything below is optional and can be combined with tools from anywhere. Unmot
 | 3D graphics and game logic | [Three.js, TypeScript and Vite](guides/client.md) for the browser client, [bitECS](games/rivetland.md) for tracking large groups of objects |
 | 2D graphics and interface | [PixiJS and PixiJS Layout](recipes/interface.md) for sprites, menus, health bars and touch controls |
 | Models and levels | [Sculta and Blender](guides/geometry.md) for 3D assets, [a custom level editor](recipes/level-lab.md) for placing and testing them |
+| Water, ground and large surfaces | [Hide repeating textures](recipes/repeating-textures.md) with hex tiling and large-scale variation, [terrain skill](../skills/shaping-terrain/SKILL.md) for landscape and water |
 | Characters and animation | [Humanoit](guides/characters.md) for editable characters, [motion capture](../skills/human-mocap/SKILL.md) for transferring movement to a rig |
 | Movement and collision | [Rapier and Recast](guides/production.md) for character movement, obstacles and walkable paths |
 | Combat and quests | [Hit timing and rewards](../skills/combat-and-progression/SKILL.md), [quest routes](../skills/designing-quest-routes/SKILL.md) and [branching dialogue](../skills/writing-quests/SKILL.md) |

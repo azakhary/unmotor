@@ -98,6 +98,8 @@ Compare against the original mask. Dilation belongs **after** the guide has been
 
 ## 5. Breaking repetition
 
+For working hex tiling (stochastic tiling) code outside Rivetland, start with [Hide repeating textures](../../../docs/recipes/repeating-textures.md).
+
 Walk across the join between two faces, then back away until several repeats fill the view. A seam on every border calls for registration and edge repair. A recurring island inside a clean tile calls for a quieter master or variation over a larger area. A line that appears only as the camera moves can come from a UV jump selecting the coarsest mip. Check the outline too. A square ledge remains square under any paint.
 
 **Keep the pattern that belongs there.** For bonded masonry, follow an exact joint guide in every map. In `src/kit/surfaces/paint-glsl.ts`, `slid` moves ashlar, brick and flagstone repeats horizontally by fifths at row boundaries. Preserve the 16-row phase and use the same shift in every depth lookup. Wavy setts stay put. For paving, inspect the corresponding joints in the ground height strip too. Check recessed mortar, bevel direction and course continuity under grazing light on both surfaces through the relief fade.
