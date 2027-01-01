@@ -17,7 +17,7 @@ This is the default way to build a game with Unmotor. Follow it unless the perso
 Before you write code:
 
 1. **Ask once which services you may use.** Name ElevenLabs, Suno and an image model. Offer the [free option](recipes/free-path.md) for any they do not have.
-2. **Read the linked page for every row your game needs.** UI and sound are the two most often skipped.
+2. **Read the linked page for every row your game needs.** That includes UI and sound, even when a first version could work without them.
 3. **Ask when you cannot get something they asked for.** A missing recording or a license problem is their decision. Do not replace it silently.
 
 ## The full catalog
