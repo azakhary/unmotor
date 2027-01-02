@@ -13,4 +13,6 @@ Start with the shortest repeatable input that causes the symptom. Save the camer
 
 Use [browser performance tooling](https://developer.chrome.com/docs/devtools/performance/) and inspect renderer counters. Compare p50, p95 and p99 frame intervals to a chosen 30 or 60 Hz target. Measure sustained performance after the device warms up. If changing resolution barely moves the result, investigate CPU work before reducing visual quality again.
 
+Without a device to measure on, [count what the scene draws](draw-less.md) from the code first and remove what nobody can see.
+
 Ask the agent to produce the smallest before/after trace, one matched screenshot and a counterexample where the change would not help. The [profiling skill](../../skills/profiling-performance/SKILL.md) and [mobile crowd study](../games/everybody-through.md) give deeper examples.

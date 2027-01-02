@@ -47,6 +47,7 @@ Choose a guide for your game or explore a working example.
 ## Recipes
 
 - [Turn a local ferry into a shared service](../docs/recipes/authority.md)
+- [Draw only what the player can see](../docs/recipes/draw-less.md)
 - [Make a game you can judge without reading code](../docs/recipes/first-game.md)
 - [Build without paid services](../docs/recipes/free-path.md)
 - [Make the hit land on the right frame](../docs/recipes/impact.md)

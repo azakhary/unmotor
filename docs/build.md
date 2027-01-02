@@ -23,6 +23,7 @@ Before you write code:
 Before you call it done:
 
 - **Look at every large surface from far away and from above.** That means water, sand, grass, rock and walls. If you can spot the same patch twice, [hide the repeat](recipes/repeating-textures.md).
+- **Count what you send to the GPU.** Multiply triangles by instances and by passes from a few real camera positions. Anything hidden, far away or behind the camera should cost little, so [draw only what the player can see](recipes/draw-less.md).
 
 ## The full catalog
 
@@ -49,7 +50,7 @@ Everything below is optional and can be combined with tools from anywhere. Unmot
 | Music, voices and sound effects | [Web Audio](guides/audio.md) for recordings and playback, with optional services Suno for music and ElevenLabs for voices and effects |
 | Multiplayer | [Node.js and Colyseus](guides/networking.md) for rooms, [SpacetimeDB](guides/persistent-worlds.md) for persistent worlds |
 | Saves and updates | [Save migrations](recipes/saves.md) for loading progress from older versions |
-| Performance | [Frame profiling](recipes/performance.md) for stutters, [region streaming](../skills/streaming-places/SKILL.md) for large worlds |
+| Performance | [Drawing less](recipes/draw-less.md) for culling, detail levels and passes, [frame profiling](recipes/performance.md) for stutters, [region streaming](../skills/streaming-places/SKILL.md) for large worlds |
 | Distribution | [Browser, mobile and desktop builds](guides/shipping.md), including Capacitor for iOS and Android |
 
 ## Working examples

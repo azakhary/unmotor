@@ -16,6 +16,8 @@ Keep the PC frame budget of 8.33 ms on each of CPU and GPU separate from the usu
 
 Before changing SpacetimeDB for performance, inspect the comparable query, indexes and client subscriptions in [BitCraftPublic](https://github.com/clockworklabs/BitCraftPublic) and follow [networking](../spacetime-networking/SKILL.md). Record which work your measurement actually attributes to them.
 
+For a game outside Rivetland, or a check by reading code alone, start with [Draw only what the player can see](../../docs/recipes/draw-less.md).
+
 ## Common mistakes
 
 - **Calling a fast start a pass.** A laptop can meet the cap while spending its thermal headroom. Even 30 FPS reached high pressure in prolonged play. Audit submitted work per frame and per second early, then check clocks, watts and cadence over the reported duration. Treat other jobs and power mode as controls. They cannot explain away repeat reports on different machines.
